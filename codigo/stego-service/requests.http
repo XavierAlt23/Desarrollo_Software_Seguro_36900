@@ -1,0 +1,79 @@
+### Variables
+@auth = http://localhost:3001
+@stego = http://localhost:8000
+
+### 1. Login en AUTH (obtiene el JWT)
+# @name login
+POST {{auth}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "identifier": "analista", "password": "CHANGE_ME" }
+
+###
+@token = {{login.response.body.accessToken}}
+
+### 2. Salud de STEGO
+GET {{stego}}/health
+
+### 3. Analizar imagen limpia (ADMIN/ANALYST) -> 201 sin_indicios
+POST {{stego}}/api/steganography/analyze
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="clean.png"
+Content-Type: image/png
+
+< ./samples/clean.png
+--B--
+
+### 4. Analizar imagen con LSB -> 201 sospechoso / cuarentena
+POST {{stego}}/api/steganography/analyze
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="lsb_25.png"
+Content-Type: image/png
+
+< ./samples/lsb_25.png
+--B--
+
+### 5. Sin token -> 401
+POST {{stego}}/api/steganography/analyze
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="clean.png"
+Content-Type: image/png
+
+< ./samples/clean.png
+--B--
+
+### 6. Token manipulado -> 401
+POST {{stego}}/api/steganography/analyze
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.manipulado.firma
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="clean.png"
+Content-Type: image/png
+
+< ./samples/clean.png
+--B--
+
+### 7. Formato no admitido (.jpg) -> 415
+POST {{stego}}/api/steganography/analyze
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="foto.jpg"
+Content-Type: image/jpeg
+
+< ./samples/clean.png
+--B--
+
+### 8. Consultar un resultado (reemplazar el id)
+GET {{stego}}/api/steganography/results/00000000-0000-4000-8000-000000000000
+Authorization: Bearer {{token}}

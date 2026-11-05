@@ -1,0 +1,51 @@
+# AUTH – pruebas unitarias (vitest) – 2026-11-04 08:51
+tsc --noEmit: sin errores de tipos
+ RUN  v4.1.12 C:/Users/MSI/Desktop/7mo Semestre/SW Seguro/ms-users-nestjs
+ ✓ src/auth/utils/active-roles.spec.ts > activeRoleNames > devuelve los roles activos sin repetir 3ms
+ ✓ src/auth/utils/active-roles.spec.ts > activeRoleNames > ignora asignaciones o roles desactivados 0ms
+ ✓ src/auth/utils/active-roles.spec.ts > activeRoleNames > tolera relaciones nulas y usuarios inexistentes 0ms
+ ✓ src/app.controller.spec.ts > AppController > health informa el estado del servicio 3ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – clave de servicio > acepta la clave correcta 2ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – clave de servicio > rechaza si falta la cabecera 1ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – clave de servicio > rechaza una clave distinta de igual longitud 0ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – clave de servicio > rechaza una clave de otra longitud 0ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – clave de servicio > rechaza la cabecera repetida (arreglo) 0ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – clave de servicio > rechaza todo si el servidor no tiene clave configurada 0ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – canal TLS con certificado de cliente (mTLS) > acepta clave + canal TLS autenticado con el CN esperado 0ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – canal TLS con certificado de cliente (mTLS) > rechaza la clave correcta si llega por el puerto HTTP sin TLS 0ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – canal TLS con certificado de cliente (mTLS) > rechaza la clave correcta si no hay socket 0ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – canal TLS con certificado de cliente (mTLS) > rechaza un certificado de cliente no autorizado por la CA 0ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – canal TLS con certificado de cliente (mTLS) > rechaza un certificado válido pero de otro servicio (CN distinto) 0ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – canal TLS con certificado de cliente (mTLS) > rechaza si llega por otro puerto TLS distinto del interno 0ms
+ ✓ src/authorization/guards/service-key.guard.spec.ts > ServiceKeyGuard – canal TLS con certificado de cliente (mTLS) > con el canal correcto pero sin clave de servicio, igual rechaza 0ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > decisión según los roles vigentes en la base de datos > ANALYST puede analizar 10ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > decisión según los roles vigentes en la base de datos > ADMIN puede consultar resultados 3ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > decisión según los roles vigentes en la base de datos > USER no puede analizar (403 lógico: allowed=false) 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > decisión según los roles vigentes en la base de datos > un usuario con dos roles obtiene el permiso del que lo concede 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > decisión según los roles vigentes en la base de datos > sin asignaciones (rol retirado) se deniega aunque el JWT siga vigente 3ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > decisión según los roles vigentes en la base de datos > una asignación desactivada no cuenta 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > decisión según los roles vigentes en la base de datos > un rol desactivado no cuenta 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > decisión según los roles vigentes en la base de datos > los roles incluidos en el JWT se ignoran 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > decisión según los roles vigentes en la base de datos > una acción fuera de la matriz se deniega 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > decisión según los roles vigentes en la base de datos > consulta a la base de datos en cada decisión 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > token inválido -> 401 > basura 1ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > token inválido -> 401 > firmado con otra clave RSA 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > token inválido -> 401 > vencido 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > token inválido -> 401 > emisor incorrecto 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > token inválido -> 401 > audiencia incorrecta 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > token inválido -> 401 > ataque de confusión de algoritmo: HS256 firmado con la clave pública 1ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > token inválido -> 401 > alg "none" sin firma 0ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > token inválido -> 401 > manipulado después de firmar (se cambia el sub) 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > token inválido -> 401 > typ distinto de "access" 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > sesión revocada o usuario no vigente -> 401 > usuario inexistente, desactivado o eliminado 2ms
+ ✓ src/authorization/authorization.service.spec.ts > AuthorizationService.check > sesión revocada o usuario no vigente -> 401 > tokenVersion distinto (cerró sesión) 2ms
+ ✓ src/authorization/dto/authorization-check.dto.spec.ts > AuthorizationCheckDto > acepta una petición válida 4ms
+ ✓ src/authorization/dto/authorization-check.dto.spec.ts > AuthorizationCheckDto > acepta resource_id con un UUID 1ms
+ ✓ src/authorization/dto/authorization-check.dto.spec.ts > AuthorizationCheckDto > rechaza una acción desconocida 1ms
+ ✓ src/authorization/dto/authorization-check.dto.spec.ts > AuthorizationCheckDto > rechaza propiedades no declaradas (p. ej. roles enviados por el cliente) 1ms
+ ✓ src/authorization/dto/authorization-check.dto.spec.ts > AuthorizationCheckDto > rechaza un token ausente o demasiado largo 1ms
+ ✓ src/authorization/dto/authorization-check.dto.spec.ts > AuthorizationCheckDto > rechaza resource_id con caracteres peligrosos 0ms
+ Test Files  5 passed (5)
+      Tests  44 passed (44)
+   Start at  08:51:39
+   Duration  1.41s (transform 383ms, setup 0ms, import 2.93s, tests 81ms, environment 1ms)

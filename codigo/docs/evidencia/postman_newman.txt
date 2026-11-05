@@ -1,0 +1,137 @@
+# Colección Postman ejecutada con Newman – 2026-11-04 08:56
+(node:10436) [DEP0176] DeprecationWarning: fs.F_OK is deprecated, use fs.constants.F_OK instead
+(Use `node --trace-deprecation ...` to show where the warning was created)
+newman
+KunturChat – AUTH + STEGO (Backend V1)
+□ 0. Autenticación (obtiene los JWT)
+└ Login ADMIN (jperez)
+  POST http://localhost:3001/api/v1/auth/login [200 OK, 1.98kB, 149ms]
+  √  HTTP 200
+  √  devuelve accessToken
+  ┌
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  └
+  √  el token no contiene roles
+└ Login ANALYST (mgomez)
+  POST http://localhost:3001/api/v1/auth/login [200 OK, 1.98kB, 109ms]
+  √  HTTP 200
+  √  devuelve accessToken
+  ┌
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  └
+  √  el token no contiene roles
+└ Login USER (lcastro)
+  POST http://localhost:3001/api/v1/auth/login [200 OK, 1.98kB, 93ms]
+  √  HTTP 200
+  √  devuelve accessToken
+  ┌
+  │ `Using "atob" is deprecated. Use "require('atob')" ins
+  │ tead.`
+  └
+  √  el token no contiene roles
+└ T02 · Contraseña inválida -> 401
+  POST http://localhost:3001/api/v1/auth/login [401 Unauthorized, 1.2kB, 91ms]
+  √  HTTP 401
+└ Perfil y roles vigentes (ADMIN)
+  GET http://localhost:3001/api/v1/auth/profile [200 OK, 1.13kB, 24ms]
+  √  HTTP 200
+  √  tiene rol ADMIN
+□ 1. AUTH · usuarios, roles y relación N:M
+└ Listar usuarios (ADMIN)
+  GET http://localhost:3001/api/v1/users?page=1&limit=50 [200 OK, 6.34kB, 46ms]
+  √  HTTP 200
+  √  la respuesta no contiene hashes
+└ T04 · Listar usuarios con rol USER -> 403
+  GET http://localhost:3001/api/v1/users [403 Forbidden, 1.2kB, 57ms]
+  √  HTTP 403
+└ Listar roles (ADMIN)
+  GET http://localhost:3001/api/v1/roles [200 OK, 1.9kB, 69ms]
+  √  HTTP 200
+└ T05 · Roles de cvega (dos roles)
+  GET http://localhost:3001/api/v1/user-roles/user/666c3985-f05d-4399-8e42-cc66407ca546 [200 OK, 2.12kB, 76ms]
+  √  HTTP 200
+  √  cvega tiene 2 roles
+└ T06 · Asignación duplicada -> 409
+  POST http://localhost:3001/api/v1/user-roles [409 Conflict, 1.2kB, 181ms]
+  √  HTTP 409
+└ Mass assignment (campo roles de más) -> 400
+  POST http://localhost:3001/api/v1/users [400 Bad Request, 1.18kB, 78ms]
+  √  HTTP 400
+□ 2. STEGO · análisis y control de acceso
+└ T09 · Imagen original (ANALYST) -> sin_indicios
+  POST http://localhost:8000/api/steganography/analyze (node:10436) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+[201 Created, 1.57kB, 393ms]
+  √  HTTP 201
+  √  sin indicios
+  √  registro con SHA-256
+└ T09 · Muestra con LSB (50 %) -> sospechoso
+  POST http://localhost:8000/api/steganography/analyze [201 Created, 1.58kB, 236ms]
+  √  HTTP 201
+  √  sospechoso + cuarentena
+  √  no expone la ruta de cuarentena
+└ Límite: mensaje corto oculto (carga pequeña) -> NO detectado
+  POST http://localhost:8000/api/steganography/analyze [201 Created, 1.58kB, 232ms]
+  √  HTTP 201
+  √  no se detecta (limitación documentada)
+└ T04 · Rol USER intenta analizar -> 403
+  POST http://localhost:8000/api/steganography/analyze [403 Forbidden, 309B, 61ms]
+  √  HTTP 403
+└ T03 · Sin token -> 401
+  POST http://localhost:8000/api/steganography/analyze [401 Unauthorized, 315B, 54ms]
+  √  HTTP 401
+└ T03 · Token manipulado -> 401
+  POST http://localhost:8000/api/steganography/analyze [401 Unauthorized, 319B, 19ms]
+  √  HTTP 401
+└ Consultar el resultado propio -> 200
+  GET http://localhost:8000/api/steganography/results/98d0699f-37c1-4049-8139-83ac4e7a304b [200 OK, 1.57kB, 61ms]
+  √  HTTP 200
+└ T11 · Rol USER consulta un análisis -> 403
+  GET http://localhost:8000/api/steganography/results/98d0699f-37c1-4049-8139-83ac4e7a304b [403 Forbidden, 309B, 68ms]
+  √  HTTP 403
+└ T11 · ADMIN consulta cualquier análisis -> 200
+  GET http://localhost:8000/api/steganography/results/98d0699f-37c1-4049-8139-83ac4e7a304b [200 OK, 1.57kB, 137ms]
+  √  HTTP 200
+□ 3. Revocación inmediata (T07) y cierre de sesión
+└ Asignaciones de mgomez
+  GET http://localhost:3001/api/v1/user-roles/user/fbc36488-27d1-46d6-a426-acec10fda2b6 [200 OK, 1.57kB, 51ms]
+  √  HTTP 200
+└ Antes de retirar el rol: mgomez analiza -> 201
+  POST http://localhost:8000/api/steganography/analyze [201 Created, 1.57kB, 243ms]
+  √  HTTP 201
+└ Retirar el rol ANALYST a mgomez
+  DELETE http://localhost:3001/api/v1/user-roles/c00cc45c-258c-449c-acbb-3bc22a922eed [204 No Content, 914B, 68ms]
+  √  HTTP 204
+└ Después, con el MISMO JWT -> 403
+  POST http://localhost:8000/api/steganography/analyze [403 Forbidden, 309B, 44ms]
+  √  HTTP 403
+└ Logout de lcastro
+  POST http://localhost:3001/api/v1/auth/logout [204 No Content, 914B, 27ms]
+  √  HTTP 204
+└ JWT anterior tras el logout -> 401
+  GET http://localhost:3001/api/v1/auth/profile [401 Unauthorized, 1.2kB, 55ms]
+  √  HTTP 401
+□ 4. Endpoint interno (no accesible desde el exterior)
+└ POST /internal/authorization/check por el puerto público -> 401
+  POST http://localhost:3001/internal/authorization/check [401 Unauthorized, 1.21kB, 24ms]
+  √  HTTP 401
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                 27 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                 27 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                  0 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 41 │                 0 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 5.3s                                         │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 20.18kB (approx)                            │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 101ms [min: 19ms, max: 393ms, s.d.: 85ms] │
+└──────────────────────────────────────────────────────────────────┘

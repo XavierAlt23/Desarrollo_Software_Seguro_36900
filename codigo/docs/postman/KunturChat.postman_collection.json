@@ -1,0 +1,1290 @@
+{
+  "info": {
+    "name": "KunturChat – AUTH + STEGO (Backend V1)",
+    "description": "Colección del Proyecto Integrador. Requiere el stack levantado (`docker compose up -d`) y las cuentas sembradas (`docker compose --profile seed run --rm auth-seed`).\n\nLas peticiones de carga de archivos usan rutas relativas (`stego-service/samples/...`): en Postman abra *Settings → Working directory* y apúntelo a la carpeta del proyecto. Ejecute las carpetas EN ORDEN con el Collection Runner; cada petición incluye pruebas automáticas.\n\nLa carpeta 3 retira un rol (T07): vuelva a sembrar para restaurarlo.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "auth_url",
+      "value": "http://localhost:3001"
+    },
+    {
+      "key": "stego_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "password",
+      "value": "ClaveSegura2026!"
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Autenticación (obtiene los JWT)",
+      "item": [
+        {
+          "name": "Login ADMIN (jperez)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"devuelve accessToken\", () => pm.expect(body.accessToken).to.be.a(\"string\").and.not.empty);",
+                  "pm.collectionVariables.set(\"admin_token\", body.accessToken);",
+                  "pm.test(\"el token no contiene roles\", () => { const p = JSON.parse(atob(body.accessToken.split(\".\")[1].replace(/-/g,\"+\").replace(/_/g,\"/\"))); pm.expect(p).to.not.have.property(\"roles\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"jperez\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/auth/login",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login ANALYST (mgomez)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"devuelve accessToken\", () => pm.expect(body.accessToken).to.be.a(\"string\").and.not.empty);",
+                  "pm.collectionVariables.set(\"analyst_token\", body.accessToken);",
+                  "pm.test(\"el token no contiene roles\", () => { const p = JSON.parse(atob(body.accessToken.split(\".\")[1].replace(/-/g,\"+\").replace(/_/g,\"/\"))); pm.expect(p).to.not.have.property(\"roles\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"mgomez\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/auth/login",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login USER (lcastro)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test(\"devuelve accessToken\", () => pm.expect(body.accessToken).to.be.a(\"string\").and.not.empty);",
+                  "pm.collectionVariables.set(\"user_token\", body.accessToken);",
+                  "pm.test(\"el token no contiene roles\", () => { const p = JSON.parse(atob(body.accessToken.split(\".\")[1].replace(/-/g,\"+\").replace(/_/g,\"/\"))); pm.expect(p).to.not.have.property(\"roles\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"lcastro\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/auth/login",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "T02 · Contraseña inválida -> 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"identifier\": \"jperez\",\n  \"password\": \"incorrecta-123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/auth/login",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Perfil y roles vigentes (ADMIN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"tiene rol ADMIN\", () => pm.expect(pm.response.json().roles).to.include(\"ADMIN\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/auth/profile",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "profile"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. AUTH · usuarios, roles y relación N:M",
+      "item": [
+        {
+          "name": "Listar usuarios (ADMIN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const users = pm.response.json().data;",
+                  "pm.collectionVariables.set(\"mgomez_id\", users.find(u => u.username === \"mgomez\").id);",
+                  "pm.collectionVariables.set(\"cvega_id\", users.find(u => u.username === \"cvega\").id);",
+                  "pm.test(\"la respuesta no contiene hashes\", () => pm.expect(pm.response.text()).to.not.match(/argon2/i));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/users?page=1&limit=50",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "50"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "T04 · Listar usuarios con rol USER -> 403",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/users",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar roles (ADMIN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"analyst_role_id\", pm.response.json().data.find(r => r.rol === \"ANALYST\").id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/roles",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "roles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "T05 · Roles de cvega (dos roles)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"cvega tiene 2 roles\", () => pm.expect(pm.response.json()).to.have.lengthOf(2));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/user-roles/user/{{cvega_id}}",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user-roles",
+                "user",
+                "{{cvega_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "T06 · Asignación duplicada -> 409",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{mgomez_id}}\",\n  \"roleId\": \"{{analyst_role_id}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/user-roles",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user-roles"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mass assignment (campo roles de más) -> 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cedula\": \"1700000098\",\n  \"nombres\": \"Mala\",\n  \"apellidos\": \"Intencion\",\n  \"fechaNacimiento\": \"1999-05-05\",\n  \"username\": \"malo\",\n  \"email\": \"malo@example.com\",\n  \"telefono\": \"0990000098\",\n  \"password\": \"ClaveNueva-2026!\",\n  \"roles\": [\n    \"ADMIN\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/users",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "users"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. STEGO · análisis y control de acceso",
+      "item": [
+        {
+          "name": "T09 · Imagen original (ANALYST) -> sin_indicios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.collectionVariables.set(\"analysis_id\", b.analysis_id);",
+                  "pm.test(\"sin indicios\", () => pm.expect(b.status).to.eql(\"sin_indicios\"));",
+                  "pm.test(\"registro con SHA-256\", () => pm.expect(b.sha256).to.have.lengthOf(64));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "stego-service/samples/clean.png"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analyst_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{stego_url}}/api/steganography/analyze",
+              "host": [
+                "{{stego_url}}"
+              ],
+              "path": [
+                "api",
+                "steganography",
+                "analyze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "T09 · Muestra con LSB (50 %) -> sospechoso",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const b = pm.response.json();",
+                  "pm.test(\"sospechoso + cuarentena\", () => { pm.expect(b.status).to.eql(\"sospechoso\"); pm.expect(b.action).to.eql(\"cuarentena\"); });",
+                  "pm.test(\"no expone la ruta de cuarentena\", () => pm.expect(pm.response.text()).to.not.include(\"quarantine\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "stego-service/samples/lsb_50.png"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analyst_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{stego_url}}/api/steganography/analyze",
+              "host": [
+                "{{stego_url}}"
+              ],
+              "path": [
+                "api",
+                "steganography",
+                "analyze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Límite: mensaje corto oculto (carga pequeña) -> NO detectado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"no se detecta (limitación documentada)\", () => pm.expect(pm.response.json().status).to.not.eql(\"sospechoso\"));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "stego-service/samples/lsb_text.png"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analyst_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{stego_url}}/api/steganography/analyze",
+              "host": [
+                "{{stego_url}}"
+              ],
+              "path": [
+                "api",
+                "steganography",
+                "analyze"
+              ]
+            },
+            "description": "Demuestra una limitación real del método: cargas de ~3 % de la capacidad no se detectan."
+          }
+        },
+        {
+          "name": "T04 · Rol USER intenta analizar -> 403",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "stego-service/samples/clean.png"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{stego_url}}/api/steganography/analyze",
+              "host": [
+                "{{stego_url}}"
+              ],
+              "path": [
+                "api",
+                "steganography",
+                "analyze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "T03 · Sin token -> 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "stego-service/samples/clean.png"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{stego_url}}/api/steganography/analyze",
+              "host": [
+                "{{stego_url}}"
+              ],
+              "path": [
+                "api",
+                "steganography",
+                "analyze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "T03 · Token manipulado -> 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIn0.firmafalsa"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "stego-service/samples/clean.png"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{stego_url}}/api/steganography/analyze",
+              "host": [
+                "{{stego_url}}"
+              ],
+              "path": [
+                "api",
+                "steganography",
+                "analyze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consultar el resultado propio -> 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analyst_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{stego_url}}/api/steganography/results/{{analysis_id}}",
+              "host": [
+                "{{stego_url}}"
+              ],
+              "path": [
+                "api",
+                "steganography",
+                "results",
+                "{{analysis_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "T11 · Rol USER consulta un análisis -> 403",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{stego_url}}/api/steganography/results/{{analysis_id}}",
+              "host": [
+                "{{stego_url}}"
+              ],
+              "path": [
+                "api",
+                "steganography",
+                "results",
+                "{{analysis_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "T11 · ADMIN consulta cualquier análisis -> 200",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{stego_url}}/api/steganography/results/{{analysis_id}}",
+              "host": [
+                "{{stego_url}}"
+              ],
+              "path": [
+                "api",
+                "steganography",
+                "results",
+                "{{analysis_id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Revocación inmediata (T07) y cierre de sesión",
+      "item": [
+        {
+          "name": "Asignaciones de mgomez",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set(\"assignment_id\", pm.response.json().find(r => r.role.rol === \"ANALYST\").id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/user-roles/user/{{mgomez_id}}",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user-roles",
+                "user",
+                "{{mgomez_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Antes de retirar el rol: mgomez analiza -> 201",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "stego-service/samples/clean.png"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analyst_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{stego_url}}/api/steganography/analyze",
+              "host": [
+                "{{stego_url}}"
+              ],
+              "path": [
+                "api",
+                "steganography",
+                "analyze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Retirar el rol ANALYST a mgomez",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{admin_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/user-roles/{{assignment_id}}",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user-roles",
+                "{{assignment_id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Después, con el MISMO JWT -> 403",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "stego-service/samples/clean.png"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{analyst_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{stego_url}}/api/steganography/analyze",
+              "host": [
+                "{{stego_url}}"
+              ],
+              "path": [
+                "api",
+                "steganography",
+                "analyze"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Logout de lcastro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/auth/logout",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "logout"
+              ]
+            }
+          }
+        },
+        {
+          "name": "JWT anterior tras el logout -> 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{user_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{auth_url}}/api/v1/auth/profile",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "profile"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Endpoint interno (no accesible desde el exterior)",
+      "item": [
+        {
+          "name": "POST /internal/authorization/check por el puerto público -> 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"subject_token\": \"{{admin_token}}\",\n  \"action\": \"steganography.analyze\",\n  \"resource_id\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "url": {
+              "raw": "{{auth_url}}/internal/authorization/check",
+              "host": [
+                "{{auth_url}}"
+              ],
+              "path": [
+                "internal",
+                "authorization",
+                "check"
+              ]
+            },
+            "description": "Aunque se tuviera X-Service-Key, solo responde por el puerto interno 3443 con TLS 1.3 y certificado de cliente."
+          }
+        }
+      ]
+    }
+  ]
+}

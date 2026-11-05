@@ -1,0 +1,13 @@
+Muestras limpias: 52 (26 fotos x 2 tamaños)
+Umbrales: sospechoso >= 0.12, no concluyente >= 0.06
+
+Falso positivo (limpia marcada sospechosa)       : 0.0%
+Bloqueo de limpias (sospechosa + no concluyente) : 15.4%   <- análogo a K07 (meta <= 10 %)
+Puntaje limpias: mín -0.000  mediana 0.020  máx 0.110
+
+Carga (fracción LSB) | detectada como sospechosa | falso negativo (no sospechosa) | fallo K06 (ni sospechosa ni dudosa)
+                0.05 |                      3.8% |                          96.2% |                                46.2%
+                0.10 |                     25.0% |                          75.0% |                                 3.8%
+                0.25 |                    100.0% |                           0.0% |                                 0.0%
+                0.50 |                    100.0% |                           0.0% |                                 0.0%
+                1.00 |                    100.0% |                           0.0% |                                 0.0%

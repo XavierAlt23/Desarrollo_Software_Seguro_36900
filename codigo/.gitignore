@@ -1,0 +1,12 @@
+# Secretos y material generado en local: NO versionar
+.env
+certs/
+auth-service/keys/
+
+node_modules/
+dist/
+__pycache__/
+.venv/
+.pytest_cache/
+storage/
+*.log

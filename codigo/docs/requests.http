@@ -1,0 +1,208 @@
+### Colección de peticiones – AUTH + STEGO
+### Requiere el stack levantado:  docker compose up -d  y  docker compose --profile seed run --rm auth-seed
+### Extensión «REST Client» de VS Code (o importar en Insomnia/JetBrains).
+### Contraseña de las cuentas de demostración: SEED_PASSWORD del .env
+
+@auth = http://localhost:3001
+@stego = http://localhost:8000
+@password = ClaveSegura2026!
+
+################ AUTH ################
+
+### 1. Login ADMIN
+# @name loginAdmin
+POST {{auth}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "identifier": "jperez", "password": "{{password}}" }
+
+###
+@admin = {{loginAdmin.response.body.accessToken}}
+
+### 2. Login ANALYST
+# @name loginAnalyst
+POST {{auth}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "identifier": "mgomez", "password": "{{password}}" }
+
+###
+@analyst = {{loginAnalyst.response.body.accessToken}}
+
+### 3. Login USER (sin permiso de análisis)
+# @name loginUser
+POST {{auth}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "identifier": "lcastro", "password": "{{password}}" }
+
+###
+@user = {{loginUser.response.body.accessToken}}
+
+### 4. Login con contraseña inválida -> 401
+POST {{auth}}/api/v1/auth/login
+Content-Type: application/json
+
+{ "identifier": "jperez", "password": "incorrecta-123456" }
+
+### 5. Perfil y roles vigentes
+GET {{auth}}/api/v1/auth/profile
+Authorization: Bearer {{admin}}
+
+### 6. Listar usuarios (ADMIN) -> 200
+GET {{auth}}/api/v1/users?page=1&limit=10
+Authorization: Bearer {{admin}}
+
+### 7. Listar usuarios con rol USER -> 403
+GET {{auth}}/api/v1/users
+Authorization: Bearer {{user}}
+
+### 8. Listar roles
+GET {{auth}}/api/v1/roles
+Authorization: Bearer {{admin}}
+
+### 9. Crear usuario (ADMIN)
+POST {{auth}}/api/v1/users
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{
+  "cedula": "1700000099",
+  "nombres": "Nuevo",
+  "apellidos": "Usuario",
+  "fechaNacimiento": "1999-05-05",
+  "username": "nuevo",
+  "email": "nuevo@example.com",
+  "telefono": "0990000099",
+  "password": "ClaveNueva-2026!"
+}
+
+### 10. Mass assignment (campo `roles` de más) -> 400
+POST {{auth}}/api/v1/users
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{
+  "cedula": "1700000098", "nombres": "Mala", "apellidos": "Intencion",
+  "fechaNacimiento": "1999-05-05", "username": "malo", "email": "malo@example.com",
+  "telefono": "0990000098", "password": "ClaveNueva-2026!", "roles": ["ADMIN"]
+}
+
+### 11. Asignar rol (reemplazar userId/roleId con los de las consultas 6 y 8)
+POST {{auth}}/api/v1/user-roles
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "userId": "00000000-0000-4000-8000-000000000000", "roleId": "00000000-0000-4000-8000-000000000000" }
+
+### 12. Roles de un usuario (devuelve el `id` de cada asignación)
+GET {{auth}}/api/v1/user-roles/user/00000000-0000-4000-8000-000000000000
+Authorization: Bearer {{admin}}
+
+### 13. Retirar una asignación (surte efecto de inmediato)
+DELETE {{auth}}/api/v1/user-roles/00000000-0000-4000-8000-000000000000
+Authorization: Bearer {{admin}}
+
+### 14. Logout (invalida los JWT anteriores del usuario)
+POST {{auth}}/api/v1/auth/logout
+Authorization: Bearer {{user}}
+
+################ ENDPOINT INTERNO (solo servicios) ################
+
+### 15. Sin X-Service-Key -> 401
+POST {{auth}}/internal/authorization/check
+Content-Type: application/json
+
+{ "subject_token": "{{analyst}}", "action": "steganography.analyze", "resource_id": null }
+
+################ STEGO ################
+
+### 16. Salud
+GET {{stego}}/health
+
+### 17. Imagen limpia (ANALYST) -> 201 sin_indicios
+POST {{stego}}/api/steganography/analyze
+Authorization: Bearer {{analyst}}
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="clean.png"
+Content-Type: image/png
+
+< ./stego-service/samples/clean.png
+--B--
+
+### 18. Imagen con LSB (50 %) -> 201 sospechoso / cuarentena
+POST {{stego}}/api/steganography/analyze
+Authorization: Bearer {{analyst}}
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="lsb_50.png"
+Content-Type: image/png
+
+< ./stego-service/samples/lsb_50.png
+--B--
+
+### 19. Mensaje de texto corto oculto (carga pequeña) -> NO detectado (límite del método)
+POST {{stego}}/api/steganography/analyze
+Authorization: Bearer {{analyst}}
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="lsb_text.png"
+Content-Type: image/png
+
+< ./stego-service/samples/lsb_text.png
+--B--
+
+### 20. Rol USER -> 403
+POST {{stego}}/api/steganography/analyze
+Authorization: Bearer {{user}}
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="clean.png"
+Content-Type: image/png
+
+< ./stego-service/samples/clean.png
+--B--
+
+### 21. Sin token -> 401
+POST {{stego}}/api/steganography/analyze
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="clean.png"
+Content-Type: image/png
+
+< ./stego-service/samples/clean.png
+--B--
+
+### 22. Token manipulado -> 401
+POST {{stego}}/api/steganography/analyze
+Authorization: Bearer eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIxIn0.firmafalsa
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="clean.png"
+Content-Type: image/png
+
+< ./stego-service/samples/clean.png
+--B--
+
+### 23. Extensión no admitida (.jpg) -> 415
+POST {{stego}}/api/steganography/analyze
+Authorization: Bearer {{analyst}}
+Content-Type: multipart/form-data; boundary=B
+
+--B
+Content-Disposition: form-data; name="file"; filename="foto.jpg"
+Content-Type: image/jpeg
+
+< ./stego-service/samples/clean.png
+--B--
+
+### 24. Consultar un resultado (reemplazar el id devuelto en 17/18)
+GET {{stego}}/api/steganography/results/00000000-0000-4000-8000-000000000000
+Authorization: Bearer {{analyst}}

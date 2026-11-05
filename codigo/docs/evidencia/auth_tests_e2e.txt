@@ -1,0 +1,56 @@
+# AUTH – pruebas e2e contra PostgreSQL real (esquema temporal) – 2026-11-04 08:51
+ RUN  v4.1.12 C:/Users/MSI/Desktop/7mo Semestre/SW Seguro/ms-users-nestjs
+ ✓ test/app.e2e-spec.ts > migración > el esquema creado por la migración coincide con las entidades 63ms
+ ✓ test/app.e2e-spec.ts > migración > user_roles tiene id, claves foráneas y UNIQUE(user_id, role_id) 3ms
+ ✓ test/app.e2e-spec.ts > T02 autenticación > login correcto entrega un JWT RS256 sin roles ni datos sensibles 121ms
+ ✓ test/app.e2e-spec.ts > T02 autenticación > contraseña incorrecta y usuario inexistente dan la misma respuesta 133ms
+ ✓ test/app.e2e-spec.ts > T02 autenticación > un intento de inyección SQL en el identificador no rompe nada 67ms
+ ✓ test/app.e2e-spec.ts > T02 autenticación > limita los intentos de login (5 por minuto) 348ms
+ ✓ test/app.e2e-spec.ts > T03 token ausente, manipulado o falsificado -> 401 > sin token 5ms
+ ✓ test/app.e2e-spec.ts > T03 token ausente, manipulado o falsificado -> 401 > token basura 4ms
+ ✓ test/app.e2e-spec.ts > T03 token ausente, manipulado o falsificado -> 401 > JWT con el payload alterado 76ms
+ ✓ test/app.e2e-spec.ts > T03 token ausente, manipulado o falsificado -> 401 > profile devuelve el usuario y sus roles vigentes; /me es un alias 85ms
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > el ADMIN crea usuarios; la respuesta no incluye la contraseña 328ms
+stdout | test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > username duplicado -> 409
+query failed: INSERT INTO "e2e_4437a0ed"."users"("id", "cedula", "nombres", "apellidos", "fecha_nacimiento", "username", "email", "telefono", "password", "estado", "token_version", "version", "fecha_creacion", "fecha_actualizacion", "fecha_eliminacion") VALUES (DEFAULT, $1, $2, $3, $4, $5, $6, $7, $8, DEFAULT, DEFAULT, 1, DEFAULT, DEFAULT, DEFAULT) RETURNING "id", "estado", "token_version", "version", "fecha_creacion", "fecha_actualizacion", "fecha_eliminacion" -- PARAMETERS: ["1700000019","Prueba","E2E analista1","1995-01-01","analista1","analista1@example.com","0990000019","$argon2id$v=19$m=65536,p=4,t=3$hTyq4Ou1ODY/V5JQuJLCgA$IpxlDrRrVzSa1jZGcMSN6TznjhvB4XJ+4aCjYNcoHi8"]
+error: error: duplicate key value violates unique constraint "UQ_users_username"
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > username duplicado -> 409 76ms
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > mass assignment: enviar roles/estado de más al crear usuario -> 400 7ms
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > contraseña corta -> 400 7ms
+stdout | test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > T06: repetir una asignación -> 409 y no se duplica
+query failed: INSERT INTO "e2e_4437a0ed"."user_roles"("id", "user_id", "role_id", "fecha_asignacion", "estado", "version", "fecha_actualizacion") VALUES (DEFAULT, $1, $2, DEFAULT, DEFAULT, 1, DEFAULT) RETURNING "id", "fecha_asignacion", "estado", "version", "fecha_actualizacion" -- PARAMETERS: ["5eacc4cc-09de-48d8-a214-a1e4bd6887ca","c0546e68-ef48-4e61-97d6-827eeb7d2753"]
+error: error: duplicate key value violates unique constraint "UQ_user_roles_user_role"
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > un usuario recibe DOS roles 66ms
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > un rol se asigna a DOS usuarios 32ms
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > T06: repetir una asignación -> 409 y no se duplica 15ms
+stdout | test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > la base de datos también impide el duplicado (restricción UNIQUE)
+query failed: INSERT INTO "e2e_4437a0ed".user_roles (user_id, role_id, version) VALUES ($1,$2,1) -- PARAMETERS: ["5eacc4cc-09de-48d8-a214-a1e4bd6887ca","c0546e68-ef48-4e61-97d6-827eeb7d2753"]
+error: error: duplicate key value violates unique constraint "UQ_user_roles_user_role"
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > la base de datos también impide el duplicado (restricción UNIQUE) 4ms
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > asignar a un usuario o rol inexistente -> 404 9ms
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > T04: ni ANALYST ni USER pueden usar las operaciones administrativas (403) 216ms
+stdout | test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > crear y actualizar roles
+query failed: INSERT INTO "e2e_4437a0ed"."roles"("id", "rol", "descripcion", "estado", "version", "fecha_creacion", "fecha_actualizacion", "fecha_eliminacion") VALUES (DEFAULT, $1, DEFAULT, DEFAULT, 1, DEFAULT, DEFAULT, DEFAULT) RETURNING "id", "estado", "version", "fecha_creacion", "fecha_actualizacion", "fecha_eliminacion" -- PARAMETERS: ["AUDITOR"]
+error: error: duplicate key value violates unique constraint "UQ_roles_rol"
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > un ADMIN lista usuarios y roles con paginación 34ms
+ ✓ test/app.e2e-spec.ts > T04 / T05 / T06 administración y relación N:M > crear y actualizar roles 47ms
+ ✓ test/app.e2e-spec.ts > endpoint interno /internal/authorization/check > sin X-Service-Key -> 401 3ms
+ ✓ test/app.e2e-spec.ts > endpoint interno /internal/authorization/check > con una clave de servicio incorrecta -> 401 3ms
+ ✓ test/app.e2e-spec.ts > endpoint interno /internal/authorization/check > el JWT de un usuario NO sirve para llamar al endpoint interno 3ms
+ ✓ test/app.e2e-spec.ts > endpoint interno /internal/authorization/check > ANALYST y ADMIN -> allowed=true con los roles vigentes 15ms
+ ✓ test/app.e2e-spec.ts > endpoint interno /internal/authorization/check > USER -> allowed=false 7ms
+ ✓ test/app.e2e-spec.ts > endpoint interno /internal/authorization/check > acción desconocida o petición con campos de más -> 400 7ms
+ ✓ test/app.e2e-spec.ts > endpoint interno /internal/authorization/check > token manipulado -> 401 3ms
+ ✓ test/app.e2e-spec.ts > endpoint interno /internal/authorization/check > la ruta interna no cuelga de /api/v1 y solo acepta POST 6ms
+ ✓ test/app.e2e-spec.ts > T07 retirar un rol invalida de inmediato el permiso (el JWT sigue vigente) > antes allowed=true, después de DELETE /user-roles/:id allowed=false 290ms
+ ✓ test/app.e2e-spec.ts > T07 retirar un rol invalida de inmediato el permiso (el JWT sigue vigente) > volver a asignar el rol restablece el permiso con el mismo token 206ms
+ ✓ test/app.e2e-spec.ts > T07 retirar un rol invalida de inmediato el permiso (el JWT sigue vigente) > desactivar el rol (estado=false) también revoca el permiso 260ms
+ ✓ test/app.e2e-spec.ts > sesiones y usuarios desactivados > logout invalida los JWT anteriores (profile y endpoint interno) 210ms
+ ✓ test/app.e2e-spec.ts > sesiones y usuarios desactivados > desactivar un usuario revoca su acceso con el mismo token 288ms
+ ✓ test/app.e2e-spec.ts > T12 salud, cabeceras y OpenAPI > health es público 3ms
+ ✓ test/app.e2e-spec.ts > T12 salud, cabeceras y OpenAPI > las respuestas llevan X-Request-Id y cabeceras de seguridad 3ms
+ ✓ test/app.e2e-spec.ts > T12 salud, cabeceras y OpenAPI > el OpenAPI documenta login, internal y user-roles 3ms
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+   Start at  08:51:43
+   Duration  6.88s (transform 467ms, setup 0ms, import 820ms, tests 5.75s, environment 0ms)

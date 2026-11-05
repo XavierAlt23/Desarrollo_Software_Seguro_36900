@@ -1,0 +1,964 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "operationId": "AppController_health_v1",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "App"
+        ]
+      }
+    },
+    "/api/v1/users": {
+      "post": {
+        "operationId": "UsersController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Users"
+        ]
+      },
+      "get": {
+        "operationId": "UsersController_findAll_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/cedula/{cedula}": {
+      "get": {
+        "operationId": "UsersController_findByCedula_v1",
+        "parameters": [
+          {
+            "name": "cedula",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/users/{id}": {
+      "get": {
+        "operationId": "UsersController_findOne_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Users"
+        ]
+      },
+      "patch": {
+        "operationId": "UsersController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Users"
+        ]
+      },
+      "delete": {
+        "operationId": "UsersController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/v1/roles": {
+      "post": {
+        "operationId": "RolesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Roles"
+        ]
+      },
+      "get": {
+        "operationId": "RolesController_findAll_v1",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "default": 1,
+              "type": "number"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Roles"
+        ]
+      }
+    },
+    "/api/v1/roles/{id}": {
+      "get": {
+        "operationId": "RolesController_findOne_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Roles"
+        ]
+      },
+      "patch": {
+        "operationId": "RolesController_update_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Roles"
+        ]
+      },
+      "delete": {
+        "operationId": "RolesController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "Roles"
+        ]
+      }
+    },
+    "/api/v1/user-roles": {
+      "post": {
+        "operationId": "UserRolesController_create_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRoleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          },
+          "404": {
+            "description": "Usuario o rol inexistente"
+          },
+          "409": {
+            "description": "El usuario ya posee este rol"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "User roles (N:M)"
+        ]
+      }
+    },
+    "/api/v1/user-roles/user/{userId}": {
+      "get": {
+        "operationId": "UserRolesController_findByUser_v1",
+        "parameters": [
+          {
+            "name": "userId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "User roles (N:M)"
+        ]
+      }
+    },
+    "/api/v1/user-roles/{id}": {
+      "delete": {
+        "operationId": "UserRolesController_remove_v1",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          },
+          "403": {
+            "description": "Requiere el rol ADMIN"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "User roles (N:M)"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "description": "Respuesta: { accessToken, tokenType, expiresIn, user }. El token no contiene roles.",
+        "operationId": "AuthController_login_v1",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Autenticado"
+          },
+          "401": {
+            "description": "Credenciales inválidas"
+          },
+          "429": {
+            "description": "Más de 5 intentos por minuto"
+          }
+        },
+        "summary": "Inicia sesión y entrega un JWT (RS256)",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/profile": {
+      "get": {
+        "operationId": "AuthController_profile[0]_v1",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Perfil del usuario autenticado con sus roles vigentes",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/me": {
+      "get": {
+        "operationId": "AuthController_profile[1]_v1",
+        "parameters": [],
+        "responses": {
+          "401": {
+            "description": "Token ausente, inválido o revocado"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Perfil del usuario autenticado con sus roles vigentes",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout_v1",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cierra la sesión e invalida todos los JWT anteriores del usuario",
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/internal/authorization/check": {
+      "post": {
+        "operationId": "AuthorizationController_check",
+        "parameters": [
+          {
+            "name": "x-request-id",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-service-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorizationCheckDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorizationDecisionDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Servicio no autenticado, o JWT inválido, vencido o revocado"
+          }
+        },
+        "summary": "Decisión de autorización vigente (solo servicios internos)",
+        "tags": [
+          "Internal"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "AUTH Service",
+    "description": "Autenticación (JWT RS256) y autorización (RBAC) de KunturChat",
+    "version": "1.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      }
+    },
+    "schemas": {
+      "CreateUserDto": {
+        "type": "object",
+        "properties": {
+          "cedula": {
+            "type": "string",
+            "example": "1712345675",
+            "pattern": "^[0-9]{10}$"
+          },
+          "nombres": {
+            "type": "string",
+            "example": "Juan Carlos",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "apellidos": {
+            "type": "string",
+            "example": "Pérez López",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "fechaNacimiento": {
+            "type": "string",
+            "example": "1990-05-15",
+            "format": "date"
+          },
+          "username": {
+            "type": "string",
+            "example": "jperez",
+            "minLength": 4,
+            "maxLength": 50,
+            "pattern": "^[a-z0-9._-]+$"
+          },
+          "email": {
+            "type": "string",
+            "example": "jperez@example.com",
+            "maxLength": 150
+          },
+          "telefono": {
+            "type": "string",
+            "example": "0991000001",
+            "pattern": "^[0-9]{10}$"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 12,
+            "maxLength": 128,
+            "description": "Se almacena con Argon2id; nunca se devuelve"
+          },
+          "estado": {
+            "type": "boolean",
+            "default": true,
+            "description": "Estado de la cuenta (false = desactivada)"
+          }
+        },
+        "required": [
+          "cedula",
+          "nombres",
+          "apellidos",
+          "fechaNacimiento",
+          "username",
+          "email",
+          "telefono",
+          "password"
+        ]
+      },
+      "UpdateUserDto": {
+        "type": "object",
+        "properties": {
+          "nombres": {
+            "type": "string",
+            "example": "Juan Carlos",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "apellidos": {
+            "type": "string",
+            "example": "Pérez López",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "fechaNacimiento": {
+            "type": "string",
+            "example": "1990-05-15",
+            "format": "date"
+          },
+          "username": {
+            "type": "string",
+            "example": "jperez",
+            "minLength": 4,
+            "maxLength": 50,
+            "pattern": "^[a-z0-9._-]+$"
+          },
+          "email": {
+            "type": "string",
+            "example": "jperez@example.com",
+            "maxLength": 150
+          },
+          "telefono": {
+            "type": "string",
+            "example": "0991000001",
+            "pattern": "^[0-9]{10}$"
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "minLength": 12,
+            "maxLength": 128,
+            "description": "Se almacena con Argon2id; nunca se devuelve"
+          },
+          "estado": {
+            "type": "boolean",
+            "default": true,
+            "description": "Estado de la cuenta (false = desactivada)"
+          }
+        }
+      },
+      "CreateRoleDto": {
+        "type": "object",
+        "properties": {
+          "rol": {
+            "type": "string",
+            "example": "ANALYST",
+            "description": "Se normaliza a mayúsculas",
+            "pattern": "^[A-Z0-9_]+$",
+            "minLength": 2,
+            "maxLength": 50
+          },
+          "descripcion": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "estado": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "rol"
+        ]
+      },
+      "UpdateRoleDto": {
+        "type": "object",
+        "properties": {
+          "rol": {
+            "type": "string",
+            "example": "ANALYST",
+            "description": "Se normaliza a mayúsculas",
+            "pattern": "^[A-Z0-9_]+$",
+            "minLength": 2,
+            "maxLength": 50
+          },
+          "descripcion": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "estado": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      },
+      "CreateUserRoleDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Usuario que recibe el rol"
+          },
+          "roleId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Rol que se asigna"
+          }
+        },
+        "required": [
+          "userId",
+          "roleId"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "identifier": {
+            "type": "string",
+            "description": "Nombre de usuario o correo electrónico",
+            "example": "jperez",
+            "minLength": 4,
+            "maxLength": 150
+          },
+          "password": {
+            "type": "string",
+            "format": "password",
+            "example": "ClaveSegura2026!",
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "identifier",
+          "password"
+        ]
+      },
+      "AuthorizationCheckDto": {
+        "type": "object",
+        "properties": {
+          "subject_token": {
+            "type": "string",
+            "description": "JWT del usuario que realiza la operación"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "steganography.analyze",
+              "steganography.results.read"
+            ]
+          },
+          "resource_id": {
+            "type": "object",
+            "nullable": true,
+            "description": "Identificador del recurso, cuando aplique"
+          }
+        },
+        "required": [
+          "subject_token",
+          "action"
+        ]
+      },
+      "AuthorizationDecisionDto": {
+        "type": "object",
+        "properties": {
+          "subject_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "steganography.analyze",
+              "steganography.results.read"
+            ]
+          },
+          "allowed": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "example": "active_role_grants_permission",
+            "description": "active_role_grants_permission | no_active_role_grants_permission"
+          },
+          "roles": {
+            "description": "Roles vigentes del usuario según PostgreSQL",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "subject_id",
+          "action",
+          "allowed",
+          "reason",
+          "roles"
+        ]
+      }
+    }
+  }
+}

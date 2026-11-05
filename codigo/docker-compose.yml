@@ -1,0 +1,181 @@
+# KunturChat – Backend V1: AUTH + STEGO
+#
+#   cp .env.example .env        (editar valores)
+#   (cd auth-service && npm run keys:generate)    # una sola vez (JWT)
+#   ./scripts/generate-certs.sh                      # una sola vez (TLS AUTH<->STEGO)
+#   docker compose up -d --build
+#   docker compose --profile seed run --rm auth-seed # cuentas de demostración
+#
+# Redes:
+#   auth-net    AUTH  <-> auth-db       (STEGO no puede llegar a la BD de AUTH)
+#   stego-net   STEGO <-> stego-db
+#   backend-net AUTH  <-> STEGO         (decisiones de autorización)
+#
+# Cada servicio se inicia, detiene y despliega por separado:
+#   docker compose up -d auth auth-db        docker compose stop stego
+
+name: kuntur-chat
+
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+
+x-auth-env: &auth-env
+  PORT: "3001"
+  DB_HOST: auth-db
+  DB_PORT: "5432"
+  DB_USERNAME: auth_app
+  DB_PASSWORD: ${AUTH_DB_PASSWORD:?Defina AUTH_DB_PASSWORD en .env}
+  DB_DATABASE: auth_db
+  DB_SSL: "false"
+  DB_MIGRATIONS_RUN: "true"
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+  JWT_PRIVATE_KEY_PATH: /run/secrets/jwt_private
+  JWT_PUBLIC_KEY_PATH: /run/secrets/jwt_public
+  JWT_ISSUER: ${JWT_ISSUER:-auth-service}
+  JWT_AUDIENCE: ${JWT_AUDIENCE:-kuntur-chat-api}
+  SERVICE_API_KEY_STEGO: ${SERVICE_API_KEY:?Defina SERVICE_API_KEY en .env}
+  INTERNAL_TLS_PORT: "3443"
+  INTERNAL_TLS_CERT_PATH: /run/secrets/tls_auth_cert
+  INTERNAL_TLS_KEY_PATH: /run/secrets/tls_auth_key
+  INTERNAL_TLS_CA_PATH: /run/secrets/tls_ca
+  INTERNAL_TLS_CLIENT_CN: stego-service
+
+services:
+
+  # ---------------------------------------------------------------- AUTH
+  auth-db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_DB: auth_db
+      POSTGRES_USER: auth_app
+      POSTGRES_PASSWORD: ${AUTH_DB_PASSWORD:?Defina AUTH_DB_PASSWORD en .env}
+    volumes:
+      - auth_db_data:/var/lib/postgresql
+    networks: [auth-net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auth_app -d auth_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  auth:
+    build: ./auth-service
+    <<: *hardening
+    depends_on:
+      auth-db:
+        condition: service_healthy
+    environment:
+      <<: *auth-env
+      NODE_ENV: production
+    secrets: [jwt_private, jwt_public, tls_auth_cert, tls_auth_key, tls_ca]
+    ports:
+      - "127.0.0.1:${AUTH_HOST_PORT:-3001}:3001"   # 3443 (mTLS) NO se publica
+    networks: [auth-net, backend-net]
+
+  # Cuentas de demostración: docker compose --profile seed run --rm auth-seed
+  auth-seed:
+    build: ./auth-service
+    profiles: [seed]
+    depends_on:
+      auth-db:
+        condition: service_healthy
+    environment:
+      <<: *auth-env
+      NODE_ENV: development
+      INTERNAL_TLS_PORT: ""
+      SEED_PASSWORD: ${SEED_PASSWORD:?Defina SEED_PASSWORD en .env}
+    secrets: [jwt_private, jwt_public]
+    command: ["node", "dist/database/seed.js"]
+    networks: [auth-net]
+
+  # --------------------------------------------------------------- STEGO
+  stego-db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_DB: stego_db
+      POSTGRES_USER: stego_user
+      POSTGRES_PASSWORD: ${STEGO_DB_PASSWORD:?Defina STEGO_DB_PASSWORD en .env}
+    volumes:
+      - stego_db_data:/var/lib/postgresql
+    networks: [stego-net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stego_user -d stego_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  stego:
+    build: ./stego-service
+    <<: *hardening
+    depends_on:
+      stego-db:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+psycopg://stego_user:${STEGO_DB_PASSWORD}@stego-db:5432/stego_db
+      AUTH_SERVICE_URL: https://auth:3443
+      AUTH_REQUIRE_TLS: "true"
+      AUTH_CA_CERT_PATH: /run/secrets/tls_ca
+      AUTH_CLIENT_CERT_PATH: /run/secrets/tls_stego_cert
+      AUTH_CLIENT_KEY_PATH: /run/secrets/tls_stego_key
+      SERVICE_API_KEY: ${SERVICE_API_KEY:?Defina SERVICE_API_KEY en .env}
+      JWT_PUBLIC_KEY_PATH: /run/secrets/jwt_public
+      JWT_ALGORITHMS: RS256
+      JWT_ISSUER: ${JWT_ISSUER:-auth-service}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-kuntur-chat-api}
+      STORAGE_DIR: /data/storage
+      ENABLE_DOCS: "false"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    secrets: [jwt_public, tls_ca, tls_stego_cert, tls_stego_key]
+    volumes:
+      - stego_storage:/data/storage
+    ports:
+      - "127.0.0.1:${STEGO_HOST_PORT:-8000}:8000"
+    networks: [stego-net, backend-net]
+
+networks:
+  auth-net:
+    internal: true
+  stego-net:
+    internal: true
+  backend-net:
+    # Sin 'internal': los puertos publicados al host necesitan salida; las BD
+    # viven en redes internas y no se publican.
+
+volumes:
+  auth_db_data:
+  stego_db_data:
+  stego_storage:
+
+# Cada servicio recibe solo los secretos que necesita (ni jwt_private ni auth.key llegan a STEGO;
+# ca.key no se monta en ninguno).
+secrets:
+  jwt_private:
+    file: ./auth-service/keys/jwt-private.pem
+  jwt_public:
+    file: ./auth-service/keys/jwt-public.pem
+  tls_ca:
+    file: ./certs/ca.crt
+  tls_auth_cert:
+    file: ./certs/auth.crt
+  tls_auth_key:
+    file: ./certs/auth.key
+  tls_stego_cert:
+    file: ./certs/stego.crt
+  tls_stego_key:
+    file: ./certs/stego.key
