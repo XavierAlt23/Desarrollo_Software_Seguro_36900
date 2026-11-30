@@ -17,10 +17,10 @@
 ```mermaid
 flowchart LR
     TR["train.csv (498 filas)"] --> TAB["Tablas descriptivas\n(pandas / numpy)"]
-    TR --> FIG["5 Graficos obligatorios\n(matplotlib)"]
+    TR --> FIG["5 graficos obligatorios + 2 histogramas\nPNG a 300 DPI"]
     TAB --> DEC["Decisiones para Modify y Model\n(L2 TF-IDF, class_weight, OneVsRest)"]
     FIG --> DEC
-    TE["test.csv (114 filas)"] -. solo verificacion de 0 solapamiento .-> IND["Independencia de splits"]
+    TE["test.csv (114 filas)"] -. solo metadatos de identidad .-> IND["Independencia de splits"]
 ```
 
 ---
@@ -99,9 +99,27 @@ flowchart LR
 
 - **¿Por qué analizamos los datos ANTES de entrenar?**
   1. Confirmamos **0** errores de calidad (`NaN`, vacíos, duplicados o inconsistencias) en `train.csv`.
-  2. Comprobamos empíricamente que los patrones sintácticos aparecen tanto en fragmentos vulnerables como seguros, justificando la arquitectura híbrida `TF-IDF + StaticFeatureExtractor` frente a reglas fijas.
+  2. Comprobamos que los **10 de 10 patrones** contados aparecen tanto en fragmentos vulnerables como seguros, justificando la arquitectura híbrida `TF-IDF + StaticFeatureExtractor` frente a reglas fijas.
   3. Verificamos **54 casos multietiqueta simultáneos** en `train.csv`, justificando `MultiLabelBinarizer` + `OneVsRestClassifier`.
   4. Cuantificamos el desbalance `7.75x`, justificando `class_weight="balanced"` y `F1-macro`.
+
+---
+
+## Lectura de las siete figuras ejecutadas
+
+Las cinco primeras cumplen las visualizaciones mínimas de la sección 7.2. Cada archivo es una figura independiente con paleta pastel, títulos, ejes y valores visibles; los siete PNG se guardaron a **300 DPI**.
+
+| Archivo | Qué representa | Lectura real |
+| :--- | :--- | :--- |
+| `01_distribucion_categorias_owasp.png` | Conteo por categoría y estándar | 12 categorías con soporte; `A05:2025` = 93 y `API7:2023` = 12. |
+| `02_vulnerables_vs_no_vulnerables.png` | Clases binarias | 262 vulnerables (52.61%) y 236 controles (47.39%). |
+| `03_registros_por_lenguaje.png` | Lenguaje/tipo separado por clase | Python = 246, Java = 212, configuración = 40; cada grupo contiene positivos y controles. |
+| `04_frecuencia_patrones_sintacticos.png` | Diez patrones descriptivos, por clase | Los diez aparecen tanto en ejemplos vulnerables como seguros; su presencia no confirma una vulnerabilidad. |
+| `05_desbalance_entre_clases.png` | Positivos por categoría | IR `93 / 12 = 7.75`; el balance binario no elimina el desbalance multietiqueta. |
+| `06_histograma_lineas.png` | Frecuencia de longitudes en líneas | Media 35.54; mediana 34; rango 2–124. |
+| `07_histograma_caracteres.png` | Frecuencia de longitudes en caracteres | Media 1156.07; mediana 794; rango 48–5203. |
+
+El notebook muestra un par controlado real de `train` con una fila vulnerable y otra de control del mismo origen. Los histogramas añaden contexto sobre tamaño; ningún fragmento se eliminó por ser largo.
 
 ---
 

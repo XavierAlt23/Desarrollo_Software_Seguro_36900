@@ -1,19 +1,27 @@
-# Conclusiones de la Fase 2 (SEMMA — Explore) para el Informe Técnico
+# Conclusiones - Explore (PDF 7.2)
 
-## 1. Calidad e Integridad del Conjunto de Entrenamiento (`train.csv`)
-- **Volumen analizado**: `498` registros x `21` columnas (respetando aislamiento estricto de `val.csv` y `test.csv`).
-- **Calidad verificada**: `0` valores `NaN`, `0` códigos vacíos, `0` duplicados exactos y `0` inconsistencias entre `is_vulnerable`, `cwe_id` y etiquetas OWASP.
-- **Independencia entre particiones**: `0` solapamientos de `code_hash`, `origin_unit` y `source_group` entre `train`, `val` y `test`.
+## Resultados reproducibles sobre train.csv
+- 498 registros x 21 columnas; 262 vulnerables y 236 controles.
+- Calidad: {'nulos_reales_nan': 0, 'codigos_vacios': 0, 'duplicados_exactos_code_hash': 0, 'inconsistencia_seguro_con_owasp': 0, 'inconsistencia_vuln_sin_owasp': 0, 'inconsistencia_seguro_con_cwe': 0, 'inconsistencia_vuln_sin_cwe': 0}; sin valores NaN/código vacío, duplicados exactos ni contradicciones detectadas.
+- Categorías: 12 representadas; IR 7.75x (93 frente a 12); ambos estándares coexisten en 54 registros.
+- Fuentes train: OWASP BenchmarkJava v1.2: 174, OWASP BenchmarkPython v0.1: 193, VulnMiner Controlled Microservice Cases: 120, erev0s/VAmPI: 11; benchmarks = 73.7% del conjunto.
+- Líneas: media 35.54, mediana 34.0; caracteres: media 1156.07, mediana 794.0.
+- Patrones sintácticos descriptivos se observan en ambas clases; no son reglas de clasificación.
 
-## 2. Hallazgos Clave que Guían las Fases *Modify* y *Model*
-1. **Equilibrio binario vs. desbalance por categoría**: A nivel binario `train.csv` es equilibrado (`262` vulnerables = `52.6%` vs. `236` seguros = `47.4%`), pero entre las 12 categorías OWASP existe un **Imbalance Ratio de `7.75x`** (`A05:2025` = `93` vs. `API7:2023` = `12`). **Decisión**: aplicar `class_weight='balanced'` y priorizar `F1-macro` y `Recall` por categoría.
-2. **Coexistencia multietiqueta confirmada**: `54` registros en `train.csv` (`10.8%`) pertenecen simultáneamente a `OWASP Top 10:2025` y `OWASP API 2023` (`A01+API1`, `A01+API7`, `A07+API2`, `A02+API8`). **Decisión**: emplear `MultiLabelBinarizer` + `OneVsRestClassifier`.
-3. **Variabilidad de longitud entre lenguajes**: Media global de `35.54` líneas (mediana `34.0`, desv. estándar `25.4`). **Decisión**: usar normalización `L2` en `TF-IDF` y escalado numérico para características estáticas.
-4. **Insuficiencia de reglas estáticas aisladas**: Los patrones sintácticos clave (SQL, REST, JWT, criptografía, HTTP saliente) aparecen tanto en fragmentos vulnerables como en controles seguros. **Decisión**: arquitectura híbrida `FeatureUnion(TF-IDF + StaticFeatureExtractor)` donde el clasificador supervisado aprende el contexto completo.
+## Representatividad y límites
+- Python, Java y configuración tienen positivos y controles; configuración es el grupo menor.
+- Las fuentes incluyen benchmarks y casos controlados. La mezcla de fuentes/familias limita la generalización a proyectos y tecnologías no observados.
+- Se representan 12 de 20 categorías oficiales; 8 siguen `No evaluada`. El EDA no mide rendimiento del clasificador.
+- No se ajustó el modelo ni se usaron etiquetas de val/test.
 
-## 3. Gráficos Exportados (`docs/figuras/explore/`)
-- `01_distribucion_categorias_owasp.png`
-- `02_vulnerables_vs_no_vulnerables.png`
-- `03_registros_por_lenguaje.png`
-- `04_frecuencia_patrones_sintacticos.png`
-- `05_desbalance_entre_clases.png`
+## Independencia
+Hashes, orígenes y familias no se solapan entre pares de train/val/test según la verificación incluida en el notebook.
+
+## Figuras exportadas (300 DPI)
+- 01_distribucion_categorias_owasp.png
+- 02_vulnerables_vs_no_vulnerables.png
+- 03_registros_por_lenguaje.png
+- 04_frecuencia_patrones_sintacticos.png
+- 05_desbalance_entre_clases.png
+- 06_histograma_lineas.png
+- 07_histograma_caracteres.png

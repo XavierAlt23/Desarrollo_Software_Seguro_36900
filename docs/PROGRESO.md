@@ -4,8 +4,8 @@
 - **Fase Model verificada**: commit `0da3bf4` (`feat: complete SEMMA Model phase`); modelo, umbrales, notebook y guía serializados/documentados antes de abrir `test`.
 - **Fase Assess completada**: evaluación reproducible sobre `test` (`114` filas) y análisis de errores documentados.
 - **Fase actual**: **Fase 6: Integración CLI — COMPLETADA Y VERIFICADA** (descubrimiento de microservicios, segmentación AST/ventanas, inferencia sin reentrenamiento, reportes JSON/HTML/consola y pruebas E2E).
-- **Revisión de notebooks SEMMA**: Fase 1 Sample completada en esta revisión; las fases 2–5 están pendientes de revisión individual y nuevos commits.
-- **Última actualización**: 2026-11-30 — revisión integral de Sample en curso por notebooks, tras completar la integración CLI.
+- **Revisión de notebooks SEMMA**: Fases 1 Sample y 2 Explore revisadas y ejecutadas; las fases 3–5 siguen pendientes de revisión individual.
+- **Última actualización**: 2026-11-30 — revisión integral de Explore con resultados, figuras a 300 DPI y pruebas específicas.
 
 ---
 
@@ -29,29 +29,19 @@
 - **Limpieza y Git**: Scripts temporales eliminados y primer commit local realizado.
 
 ### Fase 2: Explore (SEMMA) — COMPLETADA Y VERIFICADA
-- **Notebook ejecutado**: `notebooks/02_explore.ipynb` orientado exclusivamente sobre `train.csv` (`498` filas x `21` columnas) para evitar *data leakage* indirecto, consultando `val.csv`/`test.csv` solo por metadatos de trazabilidad para confirmar 0 solapamiento.
-- **Calidad de `train.csv`**: `0` `NaN`, `0` códigos vacíos, `0` duplicados exactos, `0` inconsistencias entre `is_vulnerable`, `cwe_id` y etiquetas OWASP.
-- **Equilibrio binario vs. desbalance por categoría**:
-  - Binario en `train`: `262` vulnerables (`52.6%`) vs. `236` no vulnerables (`47.4%`).
-  - Lenguajes en `train`: `python` `246` (`129`/`117`), `java` `212` (`108`/`104`), `config` `40` (`25`/`15`).
-  - **Desbalance entre las 12 categorías OWASP**: `IR = 7.75x` (`A05:2025` = `93` vs. `API7:2023` = `12`; media = `26.33`).
-  - **Coexistencia multietiqueta**: `54` registros en `train.csv` pertenecen simultáneamente a `OWASP Top 10:2025` y `OWASP API 2023`.
-- **Longitud de fragmentos (`train.csv`)**:
-  - `line_count`: media `35.54`, mediana `34.00`, desv. estándar `25.40`, rango `[2, 124]`, `11` outliers IQR.
-  - `char_count`: media `1156.07`, mediana `794.00`, desv. estándar `1075.90`, rango `[48, 5203]`, `25` outliers IQR.
-- **Artefactos exportados para Informe Técnico**:
-  - `docs/figuras/explore/01_distribucion_categorias_owasp.png`
-  - `docs/figuras/explore/02_vulnerables_vs_no_vulnerables.png`
-  - `docs/figuras/explore/03_registros_por_lenguaje.png`
-  - `docs/figuras/explore/04_frecuencia_patrones_sintacticos.png`
-  - `docs/figuras/explore/05_desbalance_entre_clases.png`
-  - `docs/figuras/explore/explore_summary.json`
-  - `docs/EXPLORE_CONCLUSIONES.md`
+- **Notebook revisado y ejecutado**: `notebooks/02_explore.ipynb` contiene 39 celdas, 15/15 celdas de código ejecutadas y sin errores. El EDA usa `train.csv` (`498 × 21`); de `val.csv`/`test.csv` solo lee metadatos de identidad para independencia, sin cargar sus etiquetas.
+- **Calidad y duplicados**: `0` NaN, `0` códigos vacíos, `0` hashes exactos repetidos, `0` inconsistencias de clase/CWE/OWASP; el sondeo no destructivo de casi duplicados restantes en `train` reporta `0`.
+- **Distribuciones reales**: binario `262` vulnerables (`52.61%`) y `236` controles (`47.39%`); Python `246` (`129`/`117`), Java `212` (`108`/`104`), configuración `40` (`25`/`15`). Los diez patrones sintácticos descriptivos evaluados aparecen en ambas clases.
+- **Representatividad de `train`**: OWASP BenchmarkJava aporta `174` filas, BenchmarkPython `193`, los casos controlados `120` y VAmPI `11`; benchmarks suman `73.7%` del entrenamiento, limitando la extrapolación a fuentes no observadas.
+- **Multietiqueta/desbalance**: `54` registros de train tienen etiquetas de ambos estándares. Las 12 categorías representadas tienen `IR=7.75` (`A05:2025=93`, `API7:2023=12`; promedio `26.33`). Las ocho categorías sin soporte suficiente siguen `No evaluada`.
+- **Longitudes**: `line_count` media `35.54`, mediana `34.00`, desv. estándar `25.40`, rango `[2,124]`, `11` outliers IQR; `char_count` media `1156.07`, mediana `794.00`, desv. estándar `1075.90`, rango `[48,5203]`, `25` outliers IQR.
+- **Figuras y artefactos**: cinco visualizaciones mínimas de la sección PDF 7.2 más dos histogramas individuales, todas verificadas a 300 DPI en `docs/figuras/explore/`; `explore_summary.json` y `docs/EXPLORE_CONCLUSIONES.md` se regeneraron desde la ejecución.
+- **Prueba específica**: `pytest tests/test_explore_artifacts.py -q` — `3 passed`.
 
 ### Comandos ejecutados en Fase 2 (Explore)
 ```powershell
 .\.venv\Scripts\jupyter nbconvert --to notebook --execute --inplace notebooks/02_explore.ipynb
-.\.venv\Scripts\pytest -v
+.\.venv\Scripts\pytest.exe tests\test_explore_artifacts.py -q
 ```
 
 ### Fase 4: Model (SEMMA) — COMPLETADA CON LIMITACIÓN PREDICTIVA DOCUMENTADA
@@ -113,6 +103,10 @@
 | Separar train/val/test evitando duplicados y fugas | 7.1, Actividad 6 | `notebooks/01_sample.ipynb`, `src/vulnminer/ml/splitting.py`, `tests/test_sample_dataset.py` | 498/112/114; cero hash/familia/origen compartidos; Jaccard máximo 0.5492 | Cumplido según auditoría |
 | Dataset ≥500, ≥100 controles; recomendación aproximada 70/15/15 | 7.1, Condiciones mínimas | CSVs de Sample y `sources_manifest.json` | 724 filas; 331 controles; 68.78%/15.47%/15.75% | Cumplido |
 | Entregar dataset, diccionario, fuentes, justificación y tabla CWE–OWASP | 7.1, Entregables | CSV, `docs/DICCIONARIO_DATOS.md`, manifiesto, script y mapping CSV | Archivos presentes y analizados en el notebook ejecutado | Cumplido |
+| Describir clases, categorías y frecuencias, incluidos extremos y categorías menos representadas | 7.2, Actividades 1–3 | `notebooks/02_explore.ipynb`, `docs/figuras/explore/01_distribucion_categorias_owasp.png`, `02_vulnerables_vs_no_vulnerables.png` | Tablas de conteos y gráfico; train = 262/236, 12 categorías; mayor 93 y menor 12 | Cumplido |
+| Analizar lenguajes y atributos de fragmentos (longitud y patrones sintácticos) | 7.2, Actividades 4–5 | `notebooks/02_explore.ipynb`, figuras `03_registros_por_lenguaje.png`, `04_frecuencia_patrones_sintacticos.png`, `06_histograma_lineas.png`, `07_histograma_caracteres.png` | Conteos por lenguaje/clase, estadísticas por longitud y 10/10 patrones en ambas clases | Cumplido |
+| Examinar duplicados, valores faltantes e inconsistencias | 7.2, Actividad 6 | `notebooks/02_explore.ipynb`, `docs/figuras/explore/explore_summary.json` | NaN, vacíos, duplicados exactos/cercanos residuales e inconsistencias reportan cero en train | Cumplido |
+| Presentar las cinco visualizaciones mínimas y conclusiones de calidad/representatividad | 7.2, Actividad 7 y Entregables | `notebooks/02_explore.ipynb`, `docs/figuras/explore/`, `docs/EXPLORE_CONCLUSIONES.md`, `docs/aprendizaje/02_Explore.md` | Cinco gráficos mínimos más dos histogramas; siete PNG verificados a 300 DPI; `pytest tests/test_explore_artifacts.py -q` (3 passed) | Cumplido |
 
 ---
 
@@ -124,4 +118,5 @@
 - [x] **Fase 5: Assess** — Evaluación con test independiente, notebook ejecutado, métricas/figuras/análisis de errores exportados y guía visual completada. Los umbrales permanecen congelados; los proyectos externos se validarán al existir CLI.
 - [x] **Fase 6: CLI completa** — Implementados `src/vulnminer/discovery/`, `src/vulnminer/ml/inference.py`, `src/vulnminer/reporting/`, CLI `vulnminer scan`, pruebas E2E (`tests/test_cli_integration.py`), `README.md` y `docs/aprendizaje/06_CLI.md`.
 - [x] **Revisión notebook Sample** — `notebooks/01_sample.ipynb` ejecutado con outputs preservados; guía, figuras, trazabilidad PDF 7.1 y commit local actualizados.
-- [ ] **Revisión notebooks Explore, Modify, Model y Assess** — pendiente de inspección, ejecución y commit individual por notebook.
+- [x] **Revisión notebook Explore** — `notebooks/02_explore.ipynb` ejecutado con outputs; siete figuras a 300 DPI; guía, conclusiones, pruebas y trazabilidad PDF 7.2 actualizadas; commit local individual.
+- [ ] **Revisión notebooks Modify, Model y Assess** — pendiente de inspección, ejecución y commit individual por notebook.
