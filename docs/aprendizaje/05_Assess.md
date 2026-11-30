@@ -147,6 +147,27 @@ etiqueta-registro. Una misma fila puede contribuir errores en varias categorías
 
 ---
 
+## Visualizaciones ejecutadas
+
+La notebook conserva **18 PNG individuales**, cada uno a 300 DPI. Las doce matrices no se agrupan
+en una figura de paneles; cada matriz tiene sus conteos, etiquetas Real/Predicho y una interpretación
+concreta debajo de la salida.
+
+| Figura | Contenido |
+|---|---|
+| `01_metricas_val_test.png` | Precision, Recall y F1 macro/micro de validación y test |
+| `02_hamming_loss_val_test.png` | Hamming Loss de validación frente a test |
+| `02_confusion_<categoría>_test.png` (12 PNG) | Una matriz `[[TN, FP], [FN, TP]]` por categoría OWASP |
+| `03_f1_por_categoria_test.png` | F1 por clase con su soporte test |
+| `04_fp_fn_por_categoria_test.png` | Falsos positivos y falsos negativos por clase |
+| `05_tp_fn_por_categoria_test.png` | Positivos acertados frente a positivos omitidos |
+| `06_tn_fp_por_categoria_test.png` | Controles acertados frente a falsas alarmas |
+
+Cada gráfico usa una paleta pastel uniforme, títulos, ejes y valores visibles. Las barras de aciertos
+y errores complementan las matrices, sin reemplazarlas.
+
+---
+
 ## Lectura por categoría
 
 | Categoría | Soporte test | FP | FN | F1 |
@@ -194,6 +215,18 @@ predicción cambia bastante su métrica.
 
 **No se modificaron** hiperparámetros ni umbrales tras consultar test. Un ajuste futuro requeriría una
 nueva validación y un test independiente no usado para tomar esa decisión.
+
+---
+
+## Pruebas funcionales CLI
+
+La notebook ejecuta la prueba unitaria de métricas/matrices (`1 passed`) y
+`tests/test_cli_integration.py` (`3 passed`), con escenarios vulnerables, benignos e inválidos.
+Estos son fixtures sintéticos que no pertenecen al entrenamiento; no sustituyen una evaluación
+documentada sobre repositorios externos reales.
+
+La notebook lee el reporte de Assess ya generado y no vuelve a ejecutar el runner que lo escribe.
+Así conserva la marca temporal y los resultados existentes mientras verifica sus referencias.
 
 ---
 

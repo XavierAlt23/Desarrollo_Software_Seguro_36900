@@ -4,8 +4,8 @@
 - **Fase Model verificada**: commit `0da3bf4` (`feat: complete SEMMA Model phase`); modelo, umbrales, notebook y guía serializados/documentados antes de abrir `test`.
 - **Fase Assess completada**: evaluación reproducible sobre `test` (`114` filas) y análisis de errores documentados.
 - **Fase actual**: **Fase 6: Integración CLI — COMPLETADA Y VERIFICADA** (descubrimiento de microservicios, segmentación AST/ventanas, inferencia sin reentrenamiento, reportes JSON/HTML/consola y pruebas E2E).
-- **Revisión de notebooks SEMMA**: Fases 1 Sample, 2 Explore, 3 Modify y 4 Model revisadas y ejecutadas; Assess sigue pendiente de revisión individual.
-- **Última actualización**: 2026-11-30 — revisión integral de Model con notebook ejecutado, figuras a 300 DPI y pruebas específicas.
+- **Revisión de notebooks SEMMA**: Fases 1 Sample, 2 Explore, 3 Modify, 4 Model y 5 Assess revisadas y ejecutadas.
+- **Última actualización**: 2026-11-30 — revisión integral de Assess con resultados preservados, matrices por categoría y figuras a 300 DPI.
 
 ---
 
@@ -69,10 +69,15 @@
 - **Métricas reales de test**: precision macro `0.6788`, recall macro `0.7415`, F1 macro `0.6710`; precision micro `0.6747`, recall micro `0.7089`, F1 micro `0.6914`; Hamming loss `0.0365`.
 - **Comparación con validación**: F1 macro bajó de `0.7702` a `0.6710` (`-0.0992`); F1 micro bajó de `0.7662` a `0.6914` (`-0.0748`); Hamming loss subió de `0.0268` a `0.0365` (`+0.0097`). Es una brecha observada compatible con posible menor generalización, no prueba concluyente de sobreajuste; no se dispone aquí de métricas comparables sobre train.
 - **Errores**: `27` falsos positivos y `23` falsos negativos por decisión etiqueta-registro. A04 y A05 acumularon `8` FN cada una; A01 tuvo `9` FP. A07, API2 y API8 tuvieron F1 `0.4000` con soporte de solo `3` casos por clase; deben interpretarse con cautela.
-- **Entregables**: `notebooks/05_assess.ipynb` ejecutado sin errores; `artifacts/model_metrics_test.json`; CSV de métricas por clase, matrices de confusión y análisis FP/FN; cuatro figuras en `docs/figuras/assess/`; guía `docs/aprendizaje/05_Assess.md`.
+- **Entregables existentes**: reporte de métricas y CSV por categoría, matrices y errores se conservaron; el modelo y umbrales permanecen intactos.
+- **Revisión integral de Assess**: `notebooks/05_assess.ipynb` estructurado según las siete actividades del PDF 7.5; 29 celdas, 10/10 celdas de código ejecutadas sin errores. La notebook lee resultados persistidos y no ejecuta el runner que reescribe `model_metrics_test.json`.
+- **Visualizaciones**: 18 PNG individuales en `docs/figuras/assess/`, todos a 300 DPI: comparación val-test, Hamming Loss, 12 matrices de confusión separadas, F1 por clase y barras de FP/FN, TP/FN y TN/FP. Las matrices muestran sus cuatro conteos y reciben interpretación debajo de cada salida.
+- **Pruebas reproducibles desde la notebook**: prueba unitaria de métricas/matrices — `1 passed`; `tests/test_cli_integration.py -q` — `3 passed` (fixtures vulnerables, benignos e inválidos).
+- **Alcance de prueba externa**: los escenarios E2E son fixtures sintéticos de microservicios no incluidos en entrenamiento; no se afirma evaluación en repositorios externos reales.
+- **Guía actualizada**: `docs/aprendizaje/05_Assess.md` documenta los resultados, las 18 figuras y sus interpretaciones, además del alcance de las pruebas E2E.
 - **Pruebas completas**: `.\.venv\Scripts\pytest.exe -v` — `27 passed, 1 failed` de `28`. El único fallo continúa siendo la aserción predictiva A05 del test de Model; no fue alterada por Assess.
-- **Cumplimiento de rúbrica (PDF, sección 7.5)**: evaluación independiente, métricas multilabel, matrices y análisis de errores por categoría, comparación val-test y limitaciones quedan implementadas. La actividad de ejecutar la herramienta sobre proyectos externos no se puede certificar hasta completar CLI en Fase 6; se mantiene explícitamente pendiente, no se inventa evidencia.
-- **Estado**: Assess sobre el test reservado completado. No se avanza a integración CLI en esta tarea.
+- **Cumplimiento de rúbrica (PDF, sección 7.5)**: evaluación independiente, métricas multilabel, matrices y análisis de errores por categoría, comparación val-test, limitaciones y prueba funcional CLI quedan documentadas. La demostración E2E usa proyectos sintéticos; la generalización a repositorios externos reales permanece sin evaluar.
+- **Estado**: revisión de Assess completada. No se ajustó el modelo a partir de test.
 
 ### Fase 6: Integración CLI — COMPLETADA Y VERIFICADA
 - **Descubrimiento y segmentación (`src/vulnminer/discovery/`)**: `discover_project` identifica microservicios por subdirectorios, lenguajes (`python`, `java`, `config`) y manifiestos (`pom.xml`, `requirements.txt`, `Dockerfile`, `application.yml`, `docker-compose.yml`), omitiendo con trazabilidad archivos vacíos, binarios o con UTF-8 inválido. `segment_file` segmenta Python vía `ast` y Java/configuración por ventanas de líneas.
@@ -98,7 +103,7 @@
 | **RF07 / CA04 / CA05** | **Aprobado** | `pyproject.toml`, `requirements.txt`, `src/vulnminer/cli/main.py`, `src/vulnminer/ml/inference.py` | `tests/test_fase0b_base.py`, `tests/test_cli_integration.py` | `vulnminer scan <target> --standards ... --format ... --output ...` sin reentrenar; E2E cubre 5 categorías OWASP y 4 API |
 | **RF08 / CA07** | **Aprobado** | `src/vulnminer/domain/models.py`, `src/vulnminer/ml/inference.py` | `tests/test_fase0b_base.py`, `tests/test_cli_integration.py` | `Finding` con los 13+ campos mínimos (servicio, archivo, línea, evidencia, CWE, confianza, severidad, remediación, estado) |
 | **RF09 / CA09** | **Aprobado** | `src/vulnminer/reporting/report_builder.py`, `src/vulnminer/reporting/exporters.py` | `tests/test_cli_integration.py` (3 tests PASSED) | Exportación consola, `analisis.json` y `analisis.html` (Jinja2 con autoescape) por microservicio y categoría OWASP |
-| **RF10 / CA10** | **Aprobado (Assess + E2E CLI)** | `src/vulnminer/ml/evaluation.py`, `scripts/run_model_assessment.py`, `notebooks/05_assess.ipynb`, `artifacts/model_metrics_test.json`, `tests/test_cli_integration.py` | `tests/test_model_assessment.py` (2 PASSED); `tests/test_cli_integration.py` (3 PASSED); suite total (`30 passed, 1 fallo predictivo previo`) | Métricas en `test`, matrices, errores, límites y validación E2E CLI sobre proyectos sintéticos; 1 falso positivo observado en el escenario benigno |
+| **RF10 / CA10** | **Aprobado (Assess + E2E CLI)** | `src/vulnminer/ml/evaluation.py`, `scripts/run_model_assessment.py`, `notebooks/05_assess.ipynb`, `artifacts/model_metrics_test.json`, `tests/test_cli_integration.py` | Prueba unitaria de métricas/matrices (1 passed); `tests/test_cli_integration.py` (3 passed); suite histórica (`30 passed, 1 fallo predictivo`) | Métricas en `test`, 12 matrices individuales, errores, límites y validación E2E CLI en fixtures sintéticos; generalización en repositorios externos reales no evaluada |
 
 ### Trazabilidad explícita de notebooks frente al PDF
 
@@ -124,6 +129,9 @@
 | Seleccionar dos algoritmos, entrenar y ajustar hiperparámetros con validación | 7.4, Actividades 1–3 | `src/vulnminer/ml/training.py`, `scripts/run_model_training.py`, `notebooks/04_model.ipynb` | Diez experimentos Logistic Regression/Random Forest OvR; ajuste/selección en `val`; notebook no reentrena ni carga `test` | Cumplido |
 | Comparar desempeño y asignar etiquetas OWASP | 7.4, Actividades 4–5 | `artifacts/model_metrics_val.json`, `model_comparison_val.csv`, `per_class_metrics_val.csv`, `notebooks/04_model.ipynb` | F1 macro/micro, Hamming Loss y métricas por clase; 12 umbrales guardados; cuatro gráficos individuales a 300 DPI | Cumplido |
 | Seleccionar con justificación; serializar modelo y pipeline | 7.4, Actividades 6–7 y Entregables | `model_metadata.json`, `artifacts/model.joblib`, `artifacts/feature_pipeline.joblib`, `docs/aprendizaje/04_Model.md` | `logreg_balanced_C5.0`; F1 macro `0.7702`, criterio y umbrales en `val`; inferencia serializada verificada; 2 pruebas pasan y 1 limitación predictiva queda documentada | Cumplido con limitación predictiva documentada |
+| Evaluar con conjunto de prueba independiente y calcular métricas | 7.5, Actividades 1–2 y Métricas obligatorias | `artifacts/model_metrics_test.json`, `notebooks/05_assess.ipynb`, `per_class_metrics_test.csv` | 114 filas `test`; Precision/Recall/F1 macro-micro y Hamming Loss; métricas de test conservadas y comparadas con `val` | Cumplido |
+| Elaborar matrices, analizar FP/FN y evaluar categorías OWASP | 7.5, Actividades 3–5 y Entregables | `confusion_matrices_test.csv`, `error_analysis_test.csv`, `docs/figuras/assess/`, `docs/aprendizaje/05_Assess.md` | 12 matrices 2×2 individuales; 27 FP y 23 FN; tablas por clase y barras de aciertos/errores; 18 PNG a 300 DPI | Cumplido |
+| Identificar generalización/sobreajuste y probar CLI en proyectos no usados en entrenamiento | 7.5, Actividades 6–7 | `notebooks/05_assess.ipynb`, `tests/test_model_assessment.py`, `tests/test_cli_integration.py` | Brecha val-test documentada sin atribuir causalidad; prueba unitaria (1 passed), E2E (3 passed) sobre fixtures sintéticos; repositorios externos reales no evaluados | Cumplido con alcance delimitado |
 
 ---
 
@@ -138,4 +146,4 @@
 - [x] **Revisión notebook Explore** — `notebooks/02_explore.ipynb` ejecutado con outputs; siete figuras a 300 DPI; guía, conclusiones, pruebas y trazabilidad PDF 7.2 actualizadas; commit local individual.
 - [x] **Revisión notebook Modify** — `notebooks/03_modify.ipynb` ejecutado con outputs; 17 celdas de código, seis figuras a 300 DPI, guía y trazabilidad PDF 7.3 actualizadas; validación focal `7 passed`.
 - [x] **Revisión notebook Model** — `notebooks/04_model.ipynb` organizado por actividades 7.4 y ejecutado (8 celdas de código); cuatro figuras a 300 DPI; guía y trazabilidad actualizadas; prueba focal `2 passed, 1 fallo predictivo documentado`.
-- [ ] **Revisión notebook Assess** — pendiente de inspección, ejecución y commit individual.
+- [x] **Revisión notebook Assess** — `notebooks/05_assess.ipynb` ejecutado (10 celdas de código); métricas preexistentes preservadas; 12 matrices individuales y 18 PNG a 300 DPI; guía y trazabilidad PDF 7.5 actualizadas; pruebas unitarias/E2E `1 + 3 passed`.
