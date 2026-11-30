@@ -141,9 +141,21 @@ no una medición de VulnMiner.
 
 ## Ejecución reproducible y límite de la fase
 
-El notebook `notebooks/04_model.ipynb` presenta la tabla de diez experimentos, métricas reales de
-validación, tablas por clase, dos gráficos e inferencia con los artefactos existentes. No vuelve a
-entrenar ni carga la matriz `test`.
+El notebook `notebooks/04_model.ipynb` sigue las siete actividades del PDF 7.4 y presenta la tabla
+de diez experimentos, métricas reales de validación, tablas por clase, cuatro gráficos e inferencia
+con los artefactos existentes. No vuelve a entrenar ni carga la matriz `test`.
+
+### Visualizaciones ejecutadas
+
+| PNG (300 DPI) | Representación | Lectura real |
+|---|---|---|
+| `01_comparacion_experimentos_val.png` | F1 macro y micro de los diez candidatos | `logreg_balanced_C5.0` lidera en F1 macro (`0.7702`); `C2.0` queda cerca (`0.7674`). |
+| `02_f1_por_categoria_val.png` | F1 por cada categoría OWASP | A02 obtiene `0.2727`; API8, `0.5000`. |
+| `03_hamming_loss_experimentos_val.png` | Hamming Loss por candidato | El seleccionado alcanza `0.0268`; menor es mejor. |
+| `04_metricas_por_categoria_val.png` | Precision, Recall y F1 por categoría | Incluye el soporte de validación para contextualizar categorías con pocos casos. |
+
+Cada gráfico se exporta como figura individual, con valores visibles y paleta pastel uniforme. La notebook
+se ejecutó con 25 celdas, incluidas 8 celdas de código; los resultados y salidas quedaron guardados.
 
 | Datos / partición | Uso en Model |
 |---|---|
