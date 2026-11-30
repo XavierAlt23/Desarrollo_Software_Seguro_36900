@@ -84,7 +84,7 @@ flowchart LR
   - **Etiquetas (*Labels*, $y$)** = Respuesta objetivo que el modelo debe aprender a predecir.
 
 > **Dato real de `VulnMiner` (`data/processed/dataset_v1.csv`)**:
-> Nuestro dataset tiene **724 registros** y **20 columnas** (`record_id`, `split`, `language`, `cwe_id`, `owasp_2025`, `owasp_api_2023`, `code`, etc.).
+> Nuestro dataset tiene **724 registros** y **21 columnas** (`record_id`, `split`, `language`, `cwe_id`, `owasp_2025`, `owasp_api_2023`, `code`, etc.).
 
 ---
 
@@ -94,7 +94,7 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | **Binaria** | Exactamente 1 de 2 opciones (`0` o `1`). | `bool` (`True` / `False`) | ¿Es vulnerable? (`is_vulnerable`: `1` o `0`). |
 | **Multiclase** | Exactamente 1 de $K \ge 3$ opciones excluyentes. | `Enum` (`Language.JAVA`) | *Ejemplo didáctico*: elegir si el archivo es `java`, `python` o `config`. |
-| **Multietiqueta** | **Cero, una o varias** etiquetas a la vez. | `set[str]` (`{"A01:2025", "API1:2023"}`) | **Dato real**: **65 registros** tienen etiquetas simultáneas de OWASP 2025 y API 2023. |
+| **Multietiqueta** | **Cero, una o varias** etiquetas a la vez. | `set[str]` (`{"A01:2025", "API1:2023"}`) | **Dato real**: **80 registros** tienen etiquetas simultáneas de OWASP 2025 y API 2023. |
 
 - **¿Qué podría preguntarme el docente?** *¿Por qué `VulnMiner` necesita clasificación multietiqueta y no solo multiclase?* (Porque el PDF establece que una misma vulnerabilidad en una API REST puede violar simultáneamente `OWASP Top 10:2025` y `OWASP API Security Top 10:2023`, y un fragmento sano tiene el conjunto vacío de etiquetas).
 
@@ -201,4 +201,4 @@ Supón que tienes 2 endpoints del mismo microservicio `billing-svc` con código 
 2. **(Básico–Intermedio)** ¿Por qué combinamos repositorios públicos (*OWASP BenchmarkJava*, *OWASP BenchmarkPython*, *VAmPI*) con casos controlados documentados, y cómo mantenemos la transparencia académica de cada fuente?
 3. **(Intermedio)** Explica con un ejemplo real de nuestro dataset por qué usamos **clasificación multietiqueta** y cómo se relaciona `CWE` con `OWASP Top 10:2025` y `OWASP API Security Top 10:2023`.
 4. **(Intermedio–Avanzado)** ¿Por qué no basta con eliminar duplicados exactos por hash `SHA-256` en datasets de código como OWASP Benchmark, y qué problema resuelve nuestra deduplicación por **similitud de Jaccard sobre 4-gramas**?
-5. **(Avanzado)** ¿Qué es la **fuga de datos por grupo (*group data leakage*)** y cómo demuestra `tests/test_sample_dataset.py` que nuestras particiones `train` (503), `val` (111) y `test` (110) son independientes?
+5. **(Avanzado)** ¿Qué es la **fuga de datos por grupo (*group data leakage*)** y cómo demuestra `tests/test_sample_dataset.py` que nuestras particiones `train` (498), `val` (112) y `test` (114) son independientes?

@@ -4,7 +4,8 @@
 - **Fase Model verificada**: commit `0da3bf4` (`feat: complete SEMMA Model phase`); modelo, umbrales, notebook y guía serializados/documentados antes de abrir `test`.
 - **Fase Assess completada**: evaluación reproducible sobre `test` (`114` filas) y análisis de errores documentados.
 - **Fase actual**: **Fase 6: Integración CLI — COMPLETADA Y VERIFICADA** (descubrimiento de microservicios, segmentación AST/ventanas, inferencia sin reentrenamiento, reportes JSON/HTML/consola y pruebas E2E).
-- **Última actualización**: 2026-11-30 — integración CLI completa, `README.md` y guía `06_CLI.md`.
+- **Revisión de notebooks SEMMA**: Fase 1 Sample completada en esta revisión; las fases 2–5 están pendientes de revisión individual y nuevos commits.
+- **Última actualización**: 2026-11-30 — revisión integral de Sample en curso por notebooks, tras completar la integración CLI.
 
 ---
 
@@ -13,6 +14,8 @@
 ### Fase 0B (Entorno y Estructura Base) y Fase 1: Sample — APROBADAS
 - Entorno `.venv` Python `3.12.10` con versiones exactas en `requirements.txt` y CLI instalable editable `vulnminer`.
 - Dataset auditado `data/processed/dataset_v1.csv`: **724** registros (`393` vulnerables / `331` no vulnerables), **278** familias disjuntas (`Union-Find`, `Jaccard < 0.55` entre splits), `0` fugas léxicas y particiones `train` (`498`), `val` (`112`), `test` (`114`).
+- **Notebook 01 revisado y ejecutado**: `notebooks/01_sample.ipynb` presenta la sección PDF 7.1 por actividades, fuentes con commits/licencias, correspondencias CWE–OWASP, diccionario validado de 21 columnas, muestreo/deduplicación y auditoría de independencia. Exporta cinco figuras individuales de Sample a 300 DPI. Se corrigieron cifras contradictorias en la guía: 80 registros (dataset completo) con etiquetas de ambos estándares; splits reales `498/112/114`.
+- **Evidencia ejecutada**: 12 celdas de código sin errores; 0 solapamientos de hash, familia u origen; Jaccard máximo `train–test=0.5492`; 5 PNG en `docs/figuras/sample/`.
 
 ### Fase 3: Modify (SEMMA) — COMPLETADA Y VERIFICADA
 - **Corrección aplicada**: `dynamic_query_concat` en `src/vulnminer/features/static_extractor.py` actualizado para detectar f-strings y concatenaciones SQL en líneas separadas, con pruebas positivas y negativas en `tests/test_modify_pipeline.py`.
@@ -98,6 +101,19 @@
 | **RF09 / CA09** | **Aprobado** | `src/vulnminer/reporting/report_builder.py`, `src/vulnminer/reporting/exporters.py` | `tests/test_cli_integration.py` (3 tests PASSED) | Exportación consola, `analisis.json` y `analisis.html` (Jinja2 con autoescape) por microservicio y categoría OWASP |
 | **RF10 / CA10** | **Aprobado (Assess + E2E CLI)** | `src/vulnminer/ml/evaluation.py`, `scripts/run_model_assessment.py`, `notebooks/05_assess.ipynb`, `artifacts/model_metrics_test.json`, `tests/test_cli_integration.py` | `tests/test_model_assessment.py` (2 PASSED); `tests/test_cli_integration.py` (3 PASSED); suite total (`30 passed, 1 fallo predictivo previo`) | Métricas en `test`, matrices, errores, límites y validación E2E CLI sobre proyectos sintéticos; 1 falso positivo observado en el escenario benigno |
 
+### Trazabilidad explícita de notebooks frente al PDF
+
+| Requisito del PDF | Sección | Archivo / entregable | Evidencia comprobada | Estado |
+| :--- | :---: | :--- | :--- | :---: |
+| Identificar repositorios públicos con ejemplos vulnerables y seguros | 7.1, Actividad 1 | `notebooks/01_sample.ipynb`, `data/processed/sources_manifest.json` | 4 fuentes con URL/referencia, licencia, commit y conteos de extracción/retención | Cumplido |
+| Seleccionar fragmentos de código/configuración de aplicaciones y API | 7.1, Actividad 2 | `scripts/build_sample_dataset.py`, `data/processed/dataset_v1.csv` | Benchmark estratificado, unidades VAmPI seleccionadas y casos controlados | Cumplido |
+| Registrar lenguaje, procedencia, tipo de vulnerabilidad y categoría | 7.1, Actividad 3 | `data/processed/dataset_v1.csv`, `docs/DICCIONARIO_DATOS.md` | 21 columnas reales, incluyendo lenguaje, origen, CWE y etiquetas OWASP | Cumplido |
+| Construir dataset etiquetado vulnerable/no vulnerable | 7.1, Actividad 4 | `data/processed/dataset_v1.csv` | 724 registros: 393 positivos y 331 controles | Cumplido |
+| Documentar correspondencia CWE–OWASP | 7.1, Actividad 5 | `data/processed/cwe_owasp_mapping.csv` | 25 correspondencias con referencias CWE/OWASP; ejemplos CWE-639 y CWE-918 visibles | Cumplido |
+| Separar train/val/test evitando duplicados y fugas | 7.1, Actividad 6 | `notebooks/01_sample.ipynb`, `src/vulnminer/ml/splitting.py`, `tests/test_sample_dataset.py` | 498/112/114; cero hash/familia/origen compartidos; Jaccard máximo 0.5492 | Cumplido según auditoría |
+| Dataset ≥500, ≥100 controles; recomendación aproximada 70/15/15 | 7.1, Condiciones mínimas | CSVs de Sample y `sources_manifest.json` | 724 filas; 331 controles; 68.78%/15.47%/15.75% | Cumplido |
+| Entregar dataset, diccionario, fuentes, justificación y tabla CWE–OWASP | 7.1, Entregables | CSV, `docs/DICCIONARIO_DATOS.md`, manifiesto, script y mapping CSV | Archivos presentes y analizados en el notebook ejecutado | Cumplido |
+
 ---
 
 ## 3. Pendientes
@@ -107,3 +123,5 @@
 - [x] **Fase 4: Model** — notebook ejecutado, guía visual y trazabilidad actualizadas; 25/26 pruebas pasan. La expectativa de predicción A05 del caso SQL/f-string no coincide con la probabilidad/umbral del modelo y se documentó sin alterar test ni umbrales.
 - [x] **Fase 5: Assess** — Evaluación con test independiente, notebook ejecutado, métricas/figuras/análisis de errores exportados y guía visual completada. Los umbrales permanecen congelados; los proyectos externos se validarán al existir CLI.
 - [x] **Fase 6: CLI completa** — Implementados `src/vulnminer/discovery/`, `src/vulnminer/ml/inference.py`, `src/vulnminer/reporting/`, CLI `vulnminer scan`, pruebas E2E (`tests/test_cli_integration.py`), `README.md` y `docs/aprendizaje/06_CLI.md`.
+- [x] **Revisión notebook Sample** — `notebooks/01_sample.ipynb` ejecutado con outputs preservados; guía, figuras, trazabilidad PDF 7.1 y commit local actualizados.
+- [ ] **Revisión notebooks Explore, Modify, Model y Assess** — pendiente de inspección, ejecución y commit individual por notebook.
