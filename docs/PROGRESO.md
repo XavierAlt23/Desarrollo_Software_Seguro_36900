@@ -1,11 +1,10 @@
 # Bitácora de Progreso y Trazabilidad — VulnMiner
 
 ## Estado Actual
-- **Última fase completada**: **Fase 4: Model (SEMMA)** — diez experimentos existentes, notebook ejecutado, guía visual completada y artefactos comparativos conservados.
-- **Control de versiones**: Último commit `9544595` en `master` (Fases 0–3).
-- **Siguiente fase recomendada**: **Fase 5: Assess**. No iniciada; el conjunto `test` permanece reservado.
-- **Fases pendientes**: 5 (Assess), 6 (CLI completa).
-- **Última actualización**: 2026-11-30 — cierre documentado de Fase 4: Model.
+- **Fase Model verificada**: commit `0da3bf4` (`feat: complete SEMMA Model phase`); modelo, umbrales, notebook y guía serializados/documentados antes de abrir `test`.
+- **Fase actual**: **Fase 5: Assess (SEMMA)** — evaluación reproducible realizada sobre `test` (114 filas), con resultados, análisis de errores y notebook ejecutado.
+- **Pendiente tras Assess**: integración CLI y pruebas funcionales sobre proyectos externos; requieren completar la Fase 6.
+- **Última actualización**: 2026-11-30 — evaluación de test y documentación de Assess.
 
 ---
 
@@ -63,6 +62,16 @@
 - **Cumplimiento de rúbrica Model (PDF, sección 7.4)**: comparar y entrenar dos algoritmos, ajustar mediante validación, comparar métricas, asignar categorías OWASP, justificar la selección y serializar modelo/pipeline. Evidencia: módulo de entrenamiento, artefactos, notebook ejecutado y esta documentación. La condición 10.1.3 (comparar al menos dos algoritmos y justificar el modelo final) queda cubierta.
 - **Alcance**: Fase 4 cerrada; detener el trabajo aquí. Evaluación de test y proyectos no vistos corresponde a Assess.
 
+### Fase 5: Assess (SEMMA) — TEST INDEPENDIENTE EVALUADO
+- **Integridad del procedimiento**: se verificó el cierre de Model en el commit local `0da3bf4`. Assess usó únicamente `X_test`/`y_test` (`114` filas) para las predicciones y métricas; no entrenó ni recalibró. Se conservaron `C=5.0`, `class_weight=balanced`, `max_iter=2000` y los 12 umbrales guardados en `model_metadata.json`.
+- **Métricas reales de test**: precision macro `0.6788`, recall macro `0.7415`, F1 macro `0.6710`; precision micro `0.6747`, recall micro `0.7089`, F1 micro `0.6914`; Hamming loss `0.0365`.
+- **Comparación con validación**: F1 macro bajó de `0.7702` a `0.6710` (`-0.0992`); F1 micro bajó de `0.7662` a `0.6914` (`-0.0748`); Hamming loss subió de `0.0268` a `0.0365` (`+0.0097`). Es una brecha observada compatible con posible menor generalización, no prueba concluyente de sobreajuste; no se dispone aquí de métricas comparables sobre train.
+- **Errores**: `27` falsos positivos y `23` falsos negativos por decisión etiqueta-registro. A04 y A05 acumularon `8` FN cada una; A01 tuvo `9` FP. A07, API2 y API8 tuvieron F1 `0.4000` con soporte de solo `3` casos por clase; deben interpretarse con cautela.
+- **Entregables**: `notebooks/05_assess.ipynb` ejecutado sin errores; `artifacts/model_metrics_test.json`; CSV de métricas por clase, matrices de confusión y análisis FP/FN; cuatro figuras en `docs/figuras/assess/`; guía `docs/aprendizaje/05_Assess.md`.
+- **Pruebas completas**: `.\.venv\Scripts\pytest.exe -v` — `27 passed, 1 failed` de `28`. El único fallo continúa siendo la aserción predictiva A05 del test de Model; no fue alterada por Assess.
+- **Cumplimiento de rúbrica (PDF, sección 7.5)**: evaluación independiente, métricas multilabel, matrices y análisis de errores por categoría, comparación val-test y limitaciones quedan implementadas. La actividad de ejecutar la herramienta sobre proyectos externos no se puede certificar hasta completar CLI en Fase 6; se mantiene explícitamente pendiente, no se inventa evidencia.
+- **Estado**: Assess sobre el test reservado completado. No se avanza a integración CLI en esta tarea.
+
 ---
 
 ## 2. Matriz de Trazabilidad Viva
@@ -70,7 +79,7 @@
 | Req / Condición | Estado | Módulos / Artefactos Reales | Pruebas (`pytest`) | Evidencia Verificada |
 | :--- | :---: | :--- | :--- | :--- |
 | **RF01 / CA02** | **Aprobado** | `scripts/build_sample_dataset.py`, `scripts/audit_sample_dataset.py`, `src/vulnminer/data/controlled_cases.py`, `src/vulnminer/ml/splitting.py`, `data/processed/dataset_v1.csv`, `docs/DICCIONARIO_DATOS.md` | `tests/test_sample_dataset.py` (7 tests PASSED) | 724 registros, 278 familias disjuntas (`Jaccard < 0.55`), 0 fugas léxicas |
-| **RF02 / CA01** | **En progreso (4/5)** | `notebooks/01_sample.ipynb`–`04_model.ipynb`, `docs/figuras/`, `docs/EXPLORE_CONCLUSIONES.md`, `docs/aprendizaje/01_Sample.md`–`04_Model.md` | Pruebas por fase; notebook Model ejecutado sin errores | Sample, Explore, Modify y Model documentados; Assess permanece pendiente |
+| **RF02 / CA01** | **Cinco fases SEMMA documentadas** | `notebooks/01_sample.ipynb`–`05_assess.ipynb`, `docs/figuras/`, `docs/EXPLORE_CONCLUSIONES.md`, `docs/aprendizaje/01_Sample.md`–`05_Assess.md` | Pruebas por fase; notebook Assess ejecutado sin errores | Fases Sample–Assess con código, artefactos y documentación; pruebas funcionales del CLI sobre proyectos externos quedan pendientes de Fase 6 |
 | **RF03 / CA03** | **Implementado y documentado (Model)** | `src/vulnminer/ml/training.py`, `scripts/run_model_training.py`, `notebooks/04_model.ipynb`, `artifacts/model.joblib`, `artifacts/model_metadata.json`, `artifacts/model_metrics_val.json` | `tests/test_model_training.py` (2 tests PASSED; 1 integración con expectativa predictiva fallida) | Diez experimentos de Regresión Logística y Random Forest OvR; selección en `val`: F1 macro optimizado `0.7702`; modelo/pipeline serializados; notebook ejecutado sin errores |
 | **RF04** | **Implementado y verificado (Modify)** | `src/vulnminer/features/` (`code_tokenizer.py`, `static_extractor.py`, `dataset_cleaner.py`, `label_encoder.py`, `pipeline_builder.py`) | `tests/test_modify_pipeline.py` (7 tests PASSED) | 26 señales estáticas + 3000 TF-IDF = 3026 features; `fit()` exclusivo en `train` |
 | **RF05 / CA08** | **Catálogo y Sample/Explore listos** | `src/vulnminer/catalog/owasp_catalog.py` (Representada vs Evaluada vs No evaluada) | `tests/test_fase0b_base.py`, `tests/test_sample_dataset.py` | 12 categorías representadas (`7` OWASP 2025 + `5` API 2023), 8 `No evaluada` |
@@ -78,7 +87,7 @@
 | **RF07 / CA04 / CA05** | **Base lista** | `pyproject.toml`, `requirements.txt` (versiones `==`), `src/vulnminer/cli/main.py` | `tests/test_fase0b_base.py` (6 tests PASSED) | Dependencias fijadas + `vulnminer --help` |
 | **RF08 / CA07** | **Contrato listo** | `src/vulnminer/domain/models.py` (`Finding` con 13 campos) | `tests/test_fase0b_base.py` | Serialización verificada |
 | **RF09 / CA09** | Pendiente (Fase 6) | `src/vulnminer/reporting/` | Por implementar | — |
-| **RF10 / CA10** | Pendiente (Fase 5/7) | `src/vulnminer/ml/evaluation.py`, `notebooks/05_assess.ipynb` | Por implementar | — |
+| **RF10 / CA10** | **Assess implementado; validación externa pendiente de CLI** | `src/vulnminer/ml/evaluation.py`, `scripts/run_model_assessment.py`, `notebooks/05_assess.ipynb`, `artifacts/model_metrics_test.json`, `data/processed/features/*_test.csv` | `tests/test_model_assessment.py` (2 PASSED); suite total (27 PASSED, 1 fallo predictivo previo) | Métricas multilabel en test, 12 matrices de confusión, errores por registro, comparación val-test y límites documentados; la prueba funcional sobre proyectos externos requiere CLI |
 
 ---
 
@@ -87,5 +96,5 @@
 - [x] **Limpiar** scripts temporales `scripts/_patch_regex.py` y `scripts/_test_regex.py` y verificar `.gitignore` antes del commit.
 - [x] **Primer commit Git** — respaldar todo el trabajo verificado de Fases 0–3.
 - [x] **Fase 4: Model** — notebook ejecutado, guía visual y trazabilidad actualizadas; 25/26 pruebas pasan. La expectativa de predicción A05 del caso SQL/f-string no coincide con la probabilidad/umbral del modelo y se documentó sin alterar test ni umbrales.
-- [ ] **Fase 5: Assess** — Implementar `src/vulnminer/ml/evaluation.py`, `notebooks/05_assess.ipynb`.
+- [x] **Fase 5: Assess** — Evaluación con test independiente, notebook ejecutado, métricas/figuras/análisis de errores exportados y guía visual completada. Los umbrales permanecen congelados; los proyectos externos se validarán al existir CLI.
 - [ ] **Fase 6: CLI completa** — Implementar `src/vulnminer/discovery/`, `src/vulnminer/reporting/`, reporte HTML/JSON.

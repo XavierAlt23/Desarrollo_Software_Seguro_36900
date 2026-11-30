@@ -1,0 +1,51 @@
+record_id,language,source_name,source_file,vulnerability_type,error_type,owasp_category,true_labels,predicted_labels,probability,threshold
+VM-0033,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00209.java,cwe_327_negative_trap,false_positive,A01:2025,,A01:2025,0.471358,0.3
+VM-0036,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00211.java,cwe_327_negative_trap,false_positive,A01:2025,,A01:2025,0.37279,0.3
+VM-0037,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00444.java,cwe_327_negative_trap,false_positive,A01:2025,,A01:2025,0.309096,0.3
+VM-0039,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest01018.java,cwe_327_positive,false_negative,A04:2025,A04:2025,,0.430934,0.45
+VM-0040,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00691.java,cwe_327_positive,false_negative,A04:2025,A04:2025,,0.391548,0.45
+VM-0041,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00258.java,cwe_327_positive,false_negative,A04:2025,A04:2025,,0.305251,0.45
+VM-0042,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00610.java,cwe_327_positive,false_negative,A04:2025,A04:2025,,0.248665,0.45
+VM-0043,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest02292.java,cwe_327_positive,false_negative,A04:2025,A04:2025,,0.335997,0.45
+VM-0045,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest01317.java,cwe_327_positive,false_negative,A04:2025,A04:2025,,0.36472,0.45
+VM-0049,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00229.java,cwe_328_negative_trap,false_positive,A01:2025,,A01:2025,0.720947,0.3
+VM-0050,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00075.java,cwe_328_negative_trap,false_positive,A01:2025,,A01:2025,0.309748,0.3
+VM-0058,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest00009.java,cwe_328_negative_trap,false_positive,A01:2025,,A01:2025,0.521851,0.3
+VM-0065,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest02392.java,cwe_328_positive,false_negative,A04:2025,A04:2025,,7.6e-05,0.45
+VM-0067,java,OWASP BenchmarkJava v1.2,BenchmarkJava/BenchmarkTest02219.java,cwe_328_positive,false_negative,A04:2025,A04:2025,,6.4e-05,0.45
+VM-0366,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest01193.py,cwe_90_positive,false_negative,A05:2025,A05:2025,,0.48074,0.75
+VM-0367,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest00824.py,cwe_90_positive,false_negative,A05:2025,A05:2025,,0.278854,0.75
+VM-0368,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest00427.py,cwe_90_positive,false_negative,A05:2025,A05:2025,,0.48331,0.75
+VM-0369,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest01200.py,cwe_90_positive,false_negative,A05:2025,A05:2025,,0.497942,0.75
+VM-0372,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest00506.py,cwe_90_positive,false_negative,A05:2025,A05:2025,,0.636514,0.75
+VM-0437,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest00283.py,cwe_89_positive,false_negative,A05:2025,A05:2025,,0.650422,0.75
+VM-0439,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest00284.py,cwe_89_positive,false_negative,A05:2025,A05:2025,,0.722009,0.75
+VM-0528,python,OWASP BenchmarkPython v0.1,BenchmarkPython/BenchmarkTest00515.py,cwe_79_positive,false_negative,A05:2025,A05:2025,,0.337489,0.75
+VM-0551,python,VulnMiner Controlled Microservice Cases,hotel/reservations.py,bola_cancel_booking,false_positive,A07:2025,A01:2025|API1:2023,A01:2025|A07:2025|API1:2023|API2:2023,0.684883,0.65
+VM-0551,python,VulnMiner Controlled Microservice Cases,hotel/reservations.py,bola_cancel_booking,false_positive,API2:2023,A01:2025|API1:2023,A01:2025|A07:2025|API1:2023|API2:2023,0.684883,0.65
+VM-0584,java,VulnMiner Controlled Microservice Cases,WebSecurityConfiguration.java,spring_permitall_api,false_positive,A02:2025,A07:2025|API2:2023,A02:2025|API8:2023,1.0,0.45
+VM-0584,java,VulnMiner Controlled Microservice Cases,WebSecurityConfiguration.java,spring_permitall_api,false_negative,A07:2025,A07:2025|API2:2023,A02:2025|API8:2023,0.037909,0.65
+VM-0584,java,VulnMiner Controlled Microservice Cases,WebSecurityConfiguration.java,spring_permitall_api,false_negative,API2:2023,A07:2025|API2:2023,A02:2025|API8:2023,0.037909,0.65
+VM-0584,java,VulnMiner Controlled Microservice Cases,WebSecurityConfiguration.java,spring_permitall_api,false_positive,API8:2023,A07:2025|API2:2023,A02:2025|API8:2023,1.0,0.65
+VM-0587,java,VulnMiner Controlled Microservice Cases,TerminalPinController.java,master_pin_override,false_positive,A01:2025,A07:2025|API2:2023,A01:2025|API1:2023,0.94832,0.3
+VM-0587,java,VulnMiner Controlled Microservice Cases,TerminalPinController.java,master_pin_override,false_negative,A07:2025,A07:2025|API2:2023,A01:2025|API1:2023,0.040866,0.65
+VM-0587,java,VulnMiner Controlled Microservice Cases,TerminalPinController.java,master_pin_override,false_positive,API1:2023,A07:2025|API2:2023,A01:2025|API1:2023,0.972132,0.5
+VM-0587,java,VulnMiner Controlled Microservice Cases,TerminalPinController.java,master_pin_override,false_negative,API2:2023,A07:2025|API2:2023,A01:2025|API1:2023,0.040866,0.65
+VM-0594,java,VulnMiner Controlled Microservice Cases,ResourceServerConfig.java,control_spring_oauth2_rbac,false_positive,A02:2025,,A02:2025|API8:2023,0.982228,0.45
+VM-0594,java,VulnMiner Controlled Microservice Cases,ResourceServerConfig.java,control_spring_oauth2_rbac,false_positive,API8:2023,,A02:2025|API8:2023,0.990549,0.65
+VM-0634,java,VulnMiner Controlled Microservice Cases,AsyncExportController.java,new_thread_per_request_loop,false_negative,API4:2023,API4:2023,,0.535994,0.65
+VM-0637,java,VulnMiner Controlled Microservice Cases,PagedStockController.java,control_spring_capped_page,false_positive,A01:2025,,A01:2025|API1:2023|API4:2023,0.769795,0.3
+VM-0637,java,VulnMiner Controlled Microservice Cases,PagedStockController.java,control_spring_capped_page,false_positive,API1:2023,,A01:2025|API1:2023|API4:2023,0.900325,0.5
+VM-0637,java,VulnMiner Controlled Microservice Cases,PagedStockController.java,control_spring_capped_page,false_positive,API4:2023,,A01:2025|API1:2023|API4:2023,0.781492,0.65
+VM-0660,config,VulnMiner Controlled Microservice Cases,notification-service/application.properties,management_ssl_off_heapdump,false_positive,A03:2025,A02:2025|API8:2023,A02:2025|A03:2025|API8:2023,0.900129,0.8
+VM-0661,config,VulnMiner Controlled Microservice Cases,infra/docker-compose.yml,postgres_trust_public_port,false_negative,API8:2023,A02:2025|API8:2023,A02:2025,0.327961,0.65
+VM-0676,config,VulnMiner Controlled Microservice Cases,analytics-service/Dockerfile,dockerfile_world_writable,false_positive,A03:2025,A02:2025,A02:2025|A03:2025|API8:2023,0.985555,0.8
+VM-0676,config,VulnMiner Controlled Microservice Cases,analytics-service/Dockerfile,dockerfile_world_writable,false_positive,API8:2023,A02:2025,A02:2025|A03:2025|API8:2023,0.768685,0.65
+VM-0688,config,VulnMiner Controlled Microservice Cases,search-service/Dockerfile,dockerfile_add_http_binary,false_positive,A02:2025,A03:2025,A02:2025|A03:2025,0.637112,0.45
+VM-0692,python,VulnMiner Controlled Microservice Cases,updater/plugin_installer.py,runtime_pip_install_untrusted,false_positive,A01:2025,A03:2025,A01:2025|A03:2025,0.335565,0.3
+VM-0694,config,VulnMiner Controlled Microservice Cases,loyalty-service/build.gradle,gradle_plus_versions_and_http,false_positive,A02:2025,A03:2025,A02:2025|A03:2025|API8:2023,0.955901,0.45
+VM-0694,config,VulnMiner Controlled Microservice Cases,loyalty-service/build.gradle,gradle_plus_versions_and_http,false_positive,API8:2023,A03:2025,A02:2025|A03:2025|API8:2023,0.834866,0.65
+VM-0695,config,VulnMiner Controlled Microservice Cases,analytics-service/pip.conf,pip_conf_http_extra_index,false_negative,A03:2025,A03:2025,,0.725152,0.8
+VM-0712,config,VulnMiner Controlled Microservice Cases,analytics-service/Dockerfile.release,control_python_slim_nonroot,false_positive,A02:2025,,A02:2025,0.673379,0.45
+VM-0720,config,VulnMiner Controlled Microservice Cases,notification-service/application-tls.properties,control_tls_enabled_minimal_actuator,false_positive,A02:2025,,A02:2025|API8:2023,0.82815,0.45
+VM-0720,config,VulnMiner Controlled Microservice Cases,notification-service/application-tls.properties,control_tls_enabled_minimal_actuator,false_positive,API8:2023,,A02:2025|API8:2023,0.764849,0.65
