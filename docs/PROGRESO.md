@@ -1,11 +1,11 @@
 # Bitácora de Progreso y Trazabilidad — VulnMiner
 
 ## Estado Actual
-- **Última fase completada y verificada**: **Fase 3: Modify (SEMMA)** — Extractor `dynamic_query_concat` corregido, artefactos regenerados, `notebooks/03_modify.ipynb` ejecutado (`11/11` celdas + `3` gráficos en `docs/figuras/modify/`), `docs/aprendizaje/03_Modify.md` completado y `23/23` pruebas pasando en `pytest`.
-- **Control de versiones**: Primer commit local realizado en `master` respaldando Fases 0–3.
-- **Siguiente fase recomendada**: **Fase 4: Model** (esperando autorización del estudiante).
-- **Fases pendientes**: 4 (Model), 5 (Assess), 6 (CLI completa).
-- **Última actualización**: 2026-11-30 — Cierre completo de Fase 3: Modify.
+- **Última fase completada**: **Fase 4: Model (SEMMA)** — diez experimentos existentes, notebook ejecutado, guía visual completada y artefactos comparativos conservados.
+- **Control de versiones**: Último commit `9544595` en `master` (Fases 0–3).
+- **Siguiente fase recomendada**: **Fase 5: Assess**. No iniciada; el conjunto `test` permanece reservado.
+- **Fases pendientes**: 5 (Assess), 6 (CLI completa).
+- **Última actualización**: 2026-11-30 — cierre documentado de Fase 4: Model.
 
 ---
 
@@ -52,6 +52,17 @@
 .\.venv\Scripts\pytest -v
 ```
 
+### Fase 4: Model (SEMMA) — COMPLETADA CON LIMITACIÓN PREDICTIVA DOCUMENTADA
+- **Reutilización de experimentos**: no se reentrenó. `artifacts/model_metrics_val.json` y `data/processed/features/model_comparison_val.csv` conservan diez candidatos (Regresión Logística y Random Forest OvR) evaluados en `val`.
+- **Selección**: `logreg_balanced_C5.0`, según máximo `f1_macro_opt` de validación (desempate por `f1_micro_opt` y menor `hamming_loss_opt`); hiperparámetros `C=5.0`, `class_weight=balanced`, `max_iter=2000`.
+- **Métricas reales en `val` con umbrales optimizados**: precision macro `0.8028`, recall macro `0.7887`, F1 macro `0.7702`; precision micro `0.7763`, recall micro `0.7564`, F1 micro `0.7662`; Hamming loss `0.0268`. Con umbral fijo 0.50: F1 macro `0.6456`.
+- **Integridad de datos**: el entrenamiento y selección respetan `train`/`val`; no se cargó ni evaluó `test` en notebook ni en el diagnóstico.
+- **Notebook**: `notebooks/04_model.ipynb` ejecutado sin errores, con salidas guardadas; contiene tabla comparativa de los 10 experimentos, métricas por clase, selección e inferencia serializada. Exporta `docs/figuras/model/01_comparacion_experimentos_val.png` y `02_f1_por_categoria_val.png`.
+- **Inferencia del caso de prueba**: `model.joblib` y `feature_pipeline.joblib` cargan y transforman correctamente. Para el fragmento SQL/f-string, probabilidad A05 `0.0638` queda por debajo del umbral serializado `0.75`, así que no se emite A05. Es una limitación predictiva respecto de la expectativa de la prueba, no un fallo de integración; la prueba y el umbral permanecen intactos.
+- **Pruebas completas**: `.\.venv\Scripts\pytest.exe -v` — `25 passed, 1 failed` de `26`. El único fallo es `tests/test_model_training.py::test_serialized_model_artifacts_load_and_infer_for_cli`, que exige que ese ejemplo prediga A05.
+- **Cumplimiento de rúbrica Model (PDF, sección 7.4)**: comparar y entrenar dos algoritmos, ajustar mediante validación, comparar métricas, asignar categorías OWASP, justificar la selección y serializar modelo/pipeline. Evidencia: módulo de entrenamiento, artefactos, notebook ejecutado y esta documentación. La condición 10.1.3 (comparar al menos dos algoritmos y justificar el modelo final) queda cubierta.
+- **Alcance**: Fase 4 cerrada; detener el trabajo aquí. Evaluación de test y proyectos no vistos corresponde a Assess.
+
 ---
 
 ## 2. Matriz de Trazabilidad Viva
@@ -59,8 +70,8 @@
 | Req / Condición | Estado | Módulos / Artefactos Reales | Pruebas (`pytest`) | Evidencia Verificada |
 | :--- | :---: | :--- | :--- | :--- |
 | **RF01 / CA02** | **Aprobado** | `scripts/build_sample_dataset.py`, `scripts/audit_sample_dataset.py`, `src/vulnminer/data/controlled_cases.py`, `src/vulnminer/ml/splitting.py`, `data/processed/dataset_v1.csv`, `docs/DICCIONARIO_DATOS.md` | `tests/test_sample_dataset.py` (7 tests PASSED) | 724 registros, 278 familias disjuntas (`Jaccard < 0.55`), 0 fugas léxicas |
-| **RF02 / CA01** | **En progreso (2/5)** | `notebooks/01_sample.ipynb`, `notebooks/02_explore.ipynb`, `docs/figuras/explore/*.png`, `docs/EXPLORE_CONCLUSIONES.md`, `docs/aprendizaje/01_Sample.md`, `02_Explore.md` | `tests/test_sample_dataset.py`, `tests/test_explore_artifacts.py` (3 tests PASSED) | Sample aprobado; Explore ejecutado con los 5 gráficos mínimos y 10 análisis |
-| **RF03 / CA03** | Pendiente (Fase 4) | `src/vulnminer/ml/training.py`, `notebooks/04_model.ipynb` | Por implementar | — |
+| **RF02 / CA01** | **En progreso (4/5)** | `notebooks/01_sample.ipynb`–`04_model.ipynb`, `docs/figuras/`, `docs/EXPLORE_CONCLUSIONES.md`, `docs/aprendizaje/01_Sample.md`–`04_Model.md` | Pruebas por fase; notebook Model ejecutado sin errores | Sample, Explore, Modify y Model documentados; Assess permanece pendiente |
+| **RF03 / CA03** | **Implementado y documentado (Model)** | `src/vulnminer/ml/training.py`, `scripts/run_model_training.py`, `notebooks/04_model.ipynb`, `artifacts/model.joblib`, `artifacts/model_metadata.json`, `artifacts/model_metrics_val.json` | `tests/test_model_training.py` (2 tests PASSED; 1 integración con expectativa predictiva fallida) | Diez experimentos de Regresión Logística y Random Forest OvR; selección en `val`: F1 macro optimizado `0.7702`; modelo/pipeline serializados; notebook ejecutado sin errores |
 | **RF04** | **Implementado y verificado (Modify)** | `src/vulnminer/features/` (`code_tokenizer.py`, `static_extractor.py`, `dataset_cleaner.py`, `label_encoder.py`, `pipeline_builder.py`) | `tests/test_modify_pipeline.py` (7 tests PASSED) | 26 señales estáticas + 3000 TF-IDF = 3026 features; `fit()` exclusivo en `train` |
 | **RF05 / CA08** | **Catálogo y Sample/Explore listos** | `src/vulnminer/catalog/owasp_catalog.py` (Representada vs Evaluada vs No evaluada) | `tests/test_fase0b_base.py`, `tests/test_sample_dataset.py` | 12 categorías representadas (`7` OWASP 2025 + `5` API 2023), 8 `No evaluada` |
 | **RF06 / CA06** | Pendiente (Fase 6) | `src/vulnminer/discovery/` | Por implementar | — |
@@ -75,6 +86,6 @@
 - [x] **Ejecutar** `notebooks/03_modify.ipynb` y generar gráficos en `docs/figuras/modify/`.
 - [x] **Limpiar** scripts temporales `scripts/_patch_regex.py` y `scripts/_test_regex.py` y verificar `.gitignore` antes del commit.
 - [x] **Primer commit Git** — respaldar todo el trabajo verificado de Fases 0–3.
-- [ ] **Fase 4: Model** — Implementar `src/vulnminer/ml/training.py`, `notebooks/04_model.ipynb`.
+- [x] **Fase 4: Model** — notebook ejecutado, guía visual y trazabilidad actualizadas; 25/26 pruebas pasan. La expectativa de predicción A05 del caso SQL/f-string no coincide con la probabilidad/umbral del modelo y se documentó sin alterar test ni umbrales.
 - [ ] **Fase 5: Assess** — Implementar `src/vulnminer/ml/evaluation.py`, `notebooks/05_assess.ipynb`.
 - [ ] **Fase 6: CLI completa** — Implementar `src/vulnminer/discovery/`, `src/vulnminer/reporting/`, reporte HTML/JSON.
