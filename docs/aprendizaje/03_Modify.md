@@ -354,6 +354,23 @@ flowchart TD
 
 ---
 
+## Resultados del notebook y visualizaciones ejecutadas
+
+El notebook muestra ejemplos reales de entrada → normalización/tokenización → matriz. También separa un ejemplo didáctico de consulta dinámica de los resultados observados en el dataset.
+
+| PNG (300 DPI) | Qué muestra | Resultado que se interpreta |
+|---|---|---|
+| `01_desbalance_clases_modify.png` | Positivos por categoría OWASP | `A05:2025` = 93; `API7:2023` = 12. |
+| `05_ratio_desbalance_modify.png` | Negativos por positivo, One-vs-Rest | Rango real `4.35:1`–`40.50:1`. |
+| `02_composicion_features.png` | Cantidad por rama del pipeline | 3000 TF-IDF y 26 señales estáticas, total 3026. |
+| `03_distribucion_idf_modify.png` | Distribución IDF de términos de train | Describe pesos del vocabulario, no rendimiento del clasificador. |
+| `03_senales_estaticas_diferencia.png` | Diferencia de medias en 12 señales estáticas | Comparación descriptiva vulnerable/control en `train`; escalas distintas no implican causalidad. |
+| `04_tfidf_ejemplo_fragmento.png` | Doce términos de mayor peso en un fragmento real | Los valores son TF-IDF L2, no probabilidades de vulnerabilidad. |
+
+Verificación real del notebook: 40 celdas, 17/17 celdas de código ejecutadas, sin errores. La reproducción coincide con las matrices y etiquetas guardadas; ninguna figura se construye con un panel de cuatro o más gráficas.
+
+---
+
 ## Pruebas automatizadas de la Fase 3
 
 | Test | Qué verifica |
@@ -366,7 +383,7 @@ flowchart TD
 | `test_serialized_joblib_pipeline_works_directly_for_cli_snippets` | Pipeline .joblib cargable y funcional para CLI |
 | `test_modify_artifacts_and_feature_dictionary_exist` | Todos los artefactos existen y tienen dimensiones correctas |
 
-**Resultado**: 23/23 tests PASSED (suite completa del proyecto).
+**Validación de esta revisión**: `pytest tests/test_modify_pipeline.py -q` — **7 passed**. La suite global histórica de 23 pruebas corresponde a un estado anterior a la integración Model/Assess/CLI y no se presenta como conteo actual.
 
 ---
 

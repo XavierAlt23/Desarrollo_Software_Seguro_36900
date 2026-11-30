@@ -4,8 +4,8 @@
 - **Fase Model verificada**: commit `0da3bf4` (`feat: complete SEMMA Model phase`); modelo, umbrales, notebook y guía serializados/documentados antes de abrir `test`.
 - **Fase Assess completada**: evaluación reproducible sobre `test` (`114` filas) y análisis de errores documentados.
 - **Fase actual**: **Fase 6: Integración CLI — COMPLETADA Y VERIFICADA** (descubrimiento de microservicios, segmentación AST/ventanas, inferencia sin reentrenamiento, reportes JSON/HTML/consola y pruebas E2E).
-- **Revisión de notebooks SEMMA**: Fases 1 Sample y 2 Explore revisadas y ejecutadas; las fases 3–5 siguen pendientes de revisión individual.
-- **Última actualización**: 2026-11-30 — revisión integral de Explore con resultados, figuras a 300 DPI y pruebas específicas.
+- **Revisión de notebooks SEMMA**: Fases 1 Sample, 2 Explore y 3 Modify revisadas y ejecutadas; las fases 4–5 siguen pendientes de revisión individual.
+- **Última actualización**: 2026-11-30 — revisión integral de Modify con salidas reproducibles, figuras a 300 DPI y pruebas específicas.
 
 ---
 
@@ -25,7 +25,12 @@
 - **Features**: 3026 total = 3000 TF-IDF (837 unigramas + 2163 bigramas) + 26 estáticas escaladas.
 - **Desbalance**: ratio 4.35x a 40.5x — `class_weight='balanced'` justificado.
 - **Pruebas**: `23/23` PASSED (`pytest tests/ -v`).
-- **Notebook y Documentación**: `notebooks/03_modify.ipynb` ejecutado limpiamente (`11/11` celdas), 3 gráficos exportados en `docs/figuras/modify/` y guía `docs/aprendizaje/03_Modify.md` completada.
+- **Notebook revisado y ejecutado**: `notebooks/03_modify.ipynb` contiene 40 celdas y 17/17 celdas de código ejecutadas sin errores. Explica las siete actividades del PDF 7.3, muestra código/tokenización y transformaciones reales, y distingue un ejemplo didáctico.
+- **Reproducción de artefactos**: las matrices y etiquetas reconstruidas en memoria coinciden con `X_train/val/test.npz` y `y_train/val/test.npy`; se valida el pipeline serializado con una entrada CLI `(1,3026)`. No se reescribieron matrices ni artefactos existentes.
+- **Visualizaciones**: seis PNG individuales de paleta pastel en `docs/figuras/modify/`, todos verificados a 300 DPI: soporte OWASP, razón negativo/positivo, composición TF-IDF/estáticas, IDF, diferencias de señales y ejemplo TF-IDF real.
+- **Independencia**: cero solapamientos de hash, origen y familia entre los tres pares; Jaccard máximo `0.5492`, con divisiones heredadas de Sample.
+- **Prueba específica de revisión**: `pytest tests/test_modify_pipeline.py -q` — `7 passed`. La ejecución histórica de `23/23` corresponde al estado anterior a Model/Assess/CLI.
+- **Documentación**: `docs/aprendizaje/03_Modify.md` mantiene la explicación técnica y preguntas/ejercicios; se añadió la tabla de interpretación de las seis figuras y el resultado actual de pruebas.
 - **Limpieza y Git**: Scripts temporales eliminados y primer commit local realizado.
 
 ### Fase 2: Explore (SEMMA) — COMPLETADA Y VERIFICADA
@@ -107,6 +112,11 @@
 | Analizar lenguajes y atributos de fragmentos (longitud y patrones sintácticos) | 7.2, Actividades 4–5 | `notebooks/02_explore.ipynb`, figuras `03_registros_por_lenguaje.png`, `04_frecuencia_patrones_sintacticos.png`, `06_histograma_lineas.png`, `07_histograma_caracteres.png` | Conteos por lenguaje/clase, estadísticas por longitud y 10/10 patrones en ambas clases | Cumplido |
 | Examinar duplicados, valores faltantes e inconsistencias | 7.2, Actividad 6 | `notebooks/02_explore.ipynb`, `docs/figuras/explore/explore_summary.json` | NaN, vacíos, duplicados exactos/cercanos residuales e inconsistencias reportan cero en train | Cumplido |
 | Presentar las cinco visualizaciones mínimas y conclusiones de calidad/representatividad | 7.2, Actividad 7 y Entregables | `notebooks/02_explore.ipynb`, `docs/figuras/explore/`, `docs/EXPLORE_CONCLUSIONES.md`, `docs/aprendizaje/02_Explore.md` | Cinco gráficos mínimos más dos histogramas; siete PNG verificados a 300 DPI; `pytest tests/test_explore_artifacts.py -q` (3 passed) | Cumplido |
+| Limpiar duplicados/incompletos/inconsistentes y normalizar datos/etiquetas | 7.3, Actividades 1–2 | `notebooks/03_modify.ipynb`, `src/vulnminer/features/dataset_cleaner.py`, `label_encoder.py` | Reproducción train/val/test sin filas eliminadas; vectores `498/112/114 × 12` | Cumplido |
+| Tokenizar código y extraer características de seguridad | 7.3, Actividades 3–4 y Características sugeridas | `notebooks/03_modify.ipynb`, `code_tokenizer.py`, `static_extractor.py` | Ejemplo real antes/después; tokenizador conserva símbolos; 26 señales numéricas sin asignar etiquetas OWASP | Cumplido como extractor complementario |
+| Construir TF-IDF y matriz numérica híbrida | 7.3, Actividad 5 y Entregables | `pipeline_builder.py`, `feature_dictionary.csv`, `X_*.npz`, `notebooks/03_modify.ipynb` | 3000 TF-IDF + 26 estáticas; matrices `(498,3026)`, `(112,3026)`, `(114,3026)`; identidad verificada contra artefactos | Cumplido |
+| Tratar desbalance cuando resulte necesario | 7.3, Actividad 6 | `class_weights_train.csv`, `notebooks/03_modify.ipynb`, figuras `01_desbalance_clases_modify.png` y `05_ratio_desbalance_modify.png` | Razón negativo/positivo `4.35`–`40.50`; pesos documentados para uso en Model, sin remuestreo artificial | Cumplido |
+| Conservar independencia de train/val/test; entregar scripts/pipeline/matriz/justificación | 7.3, Actividad 7 y Entregables | `scripts/run_modify_pipeline.py`, artefactos `.joblib`, `X_*/y_*`, `notebooks/03_modify.ipynb`, `docs/aprendizaje/03_Modify.md` | Cero overlaps de hash/origen/familia; Jaccard máximo `0.5492`; seis PNG individuales a 300 DPI; `pytest tests/test_modify_pipeline.py -q` (7 passed) | Cumplido |
 
 ---
 
@@ -119,4 +129,5 @@
 - [x] **Fase 6: CLI completa** — Implementados `src/vulnminer/discovery/`, `src/vulnminer/ml/inference.py`, `src/vulnminer/reporting/`, CLI `vulnminer scan`, pruebas E2E (`tests/test_cli_integration.py`), `README.md` y `docs/aprendizaje/06_CLI.md`.
 - [x] **Revisión notebook Sample** — `notebooks/01_sample.ipynb` ejecutado con outputs preservados; guía, figuras, trazabilidad PDF 7.1 y commit local actualizados.
 - [x] **Revisión notebook Explore** — `notebooks/02_explore.ipynb` ejecutado con outputs; siete figuras a 300 DPI; guía, conclusiones, pruebas y trazabilidad PDF 7.2 actualizadas; commit local individual.
-- [ ] **Revisión notebooks Modify, Model y Assess** — pendiente de inspección, ejecución y commit individual por notebook.
+- [x] **Revisión notebook Modify** — `notebooks/03_modify.ipynb` ejecutado con outputs; 17 celdas de código, seis figuras a 300 DPI, guía y trazabilidad PDF 7.3 actualizadas; validación focal `7 passed`.
+- [ ] **Revisión notebooks Model y Assess** — pendiente de inspección, ejecución y commit individual por notebook.
