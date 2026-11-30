@@ -2,9 +2,9 @@
 
 ## Estado Actual
 - **Fase Model verificada**: commit `0da3bf4` (`feat: complete SEMMA Model phase`); modelo, umbrales, notebook y guía serializados/documentados antes de abrir `test`.
-- **Fase actual**: **Fase 5: Assess (SEMMA)** — evaluación reproducible realizada sobre `test` (114 filas), con resultados, análisis de errores y notebook ejecutado.
-- **Pendiente tras Assess**: integración CLI y pruebas funcionales sobre proyectos externos; requieren completar la Fase 6.
-- **Última actualización**: 2026-11-30 — evaluación de test y documentación de Assess.
+- **Fase Assess completada**: evaluación reproducible sobre `test` (`114` filas) y análisis de errores documentados.
+- **Fase actual**: **Fase 6: Integración CLI — COMPLETADA Y VERIFICADA** (descubrimiento de microservicios, segmentación AST/ventanas, inferencia sin reentrenamiento, reportes JSON/HTML/consola y pruebas E2E).
+- **Última actualización**: 2026-11-30 — integración CLI completa, `README.md` y guía `06_CLI.md`.
 
 ---
 
@@ -72,6 +72,15 @@
 - **Cumplimiento de rúbrica (PDF, sección 7.5)**: evaluación independiente, métricas multilabel, matrices y análisis de errores por categoría, comparación val-test y limitaciones quedan implementadas. La actividad de ejecutar la herramienta sobre proyectos externos no se puede certificar hasta completar CLI en Fase 6; se mantiene explícitamente pendiente, no se inventa evidencia.
 - **Estado**: Assess sobre el test reservado completado. No se avanza a integración CLI en esta tarea.
 
+### Fase 6: Integración CLI — COMPLETADA Y VERIFICADA
+- **Descubrimiento y segmentación (`src/vulnminer/discovery/`)**: `discover_project` identifica microservicios por subdirectorios, lenguajes (`python`, `java`, `config`) y manifiestos (`pom.xml`, `requirements.txt`, `Dockerfile`, `application.yml`, `docker-compose.yml`), omitiendo con trazabilidad archivos vacíos, binarios o con UTF-8 inválido. `segment_file` segmenta Python vía `ast` y Java/configuración por ventanas de líneas.
+- **Inferencia sin reentrenamiento (`src/vulnminer/ml/inference.py`)**: `load_model_bundle` y `infer_findings` reutilizan `feature_pipeline.joblib`, `model.joblib` y los 12 umbrales calibrados de `model_metadata.json` (`predict_with_artifacts`), sin ejecutar `fit()`. Diferencian explícitamente **hallazgos potenciales** (`Requiere verificacion` / `Pendiente de revision`) de **vulnerabilidades confirmadas** (`0` automáticas), separando confianza del modelo y severidad del catálogo OWASP.
+- **Reportes (`src/vulnminer/reporting/`)**: genera salida en consola (Sección 8.3.1), `analisis.json` y `analisis.html` (Jinja2 con `autoescape`), permitiendo inspeccionar hallazgos por microservicio y por las 20 categorías OWASP (`12 Evaluada` + `8 No evaluada`), e incluyendo advertencia explícita de que la ausencia de hallazgos no es garantía de seguridad.
+- **Cobertura funcional de aceptación**: el proyecto vulnerable E2E produjo cinco categorías OWASP (`A01`, `A02`, `A03`, `A07`, `A08`) y cuatro API (`API1`, `API2`, `API4`, `API8`), superando los mínimos del proyecto sin alterar artefactos ni umbrales. Resultado: `3` microservicios, `7` archivos, `7` hallazgos potenciales, `0` confirmadas.
+- **Escenario benigno**: `1` hallazgo potencial (`API4:2023`) observado como falso positivo; el reporte mantuvo la advertencia de que ausencia de hallazgos no garantiza seguridad. Se verificó también error explícito ante carpeta de artefactos inexistente.
+- **Pruebas E2E (`tests/test_cli_integration.py`)**: `3/3 PASSED` (escenarios vulnerable, benigno e inválido). Suite completa: `30 passed, 1 failed` de `31`. El único fallo continúa siendo la expectativa A05 preexistente de `tests/test_model_training.py`; no se modificaron test, modelo ni umbrales. La probabilidad A05 (`0.0638`) queda bajo el umbral serializado (`0.75`), una limitación predictiva y no un error de integración.
+- **Reproducibilidad**: el README documenta instalación con Python 3.12, comandos de escaneo y ejecución de pruebas con rutas de ejemplo portables.
+
 ---
 
 ## 2. Matriz de Trazabilidad Viva
@@ -79,15 +88,15 @@
 | Req / Condición | Estado | Módulos / Artefactos Reales | Pruebas (`pytest`) | Evidencia Verificada |
 | :--- | :---: | :--- | :--- | :--- |
 | **RF01 / CA02** | **Aprobado** | `scripts/build_sample_dataset.py`, `scripts/audit_sample_dataset.py`, `src/vulnminer/data/controlled_cases.py`, `src/vulnminer/ml/splitting.py`, `data/processed/dataset_v1.csv`, `docs/DICCIONARIO_DATOS.md` | `tests/test_sample_dataset.py` (7 tests PASSED) | 724 registros, 278 familias disjuntas (`Jaccard < 0.55`), 0 fugas léxicas |
-| **RF02 / CA01** | **Cinco fases SEMMA documentadas** | `notebooks/01_sample.ipynb`–`05_assess.ipynb`, `docs/figuras/`, `docs/EXPLORE_CONCLUSIONES.md`, `docs/aprendizaje/01_Sample.md`–`05_Assess.md` | Pruebas por fase; notebook Assess ejecutado sin errores | Fases Sample–Assess con código, artefactos y documentación; pruebas funcionales del CLI sobre proyectos externos quedan pendientes de Fase 6 |
+| **RF02 / CA01** | **Aprobado** | `notebooks/01_sample.ipynb`–`05_assess.ipynb`, `docs/figuras/`, `docs/EXPLORE_CONCLUSIONES.md`, `docs/aprendizaje/01_Sample.md`–`06_CLI.md` | Pruebas por fase (`30 passed, 1 fallo predictivo previo`) | Cinco fases SEMMA + integración CLI documentadas y verificadas |
 | **RF03 / CA03** | **Implementado y documentado (Model)** | `src/vulnminer/ml/training.py`, `scripts/run_model_training.py`, `notebooks/04_model.ipynb`, `artifacts/model.joblib`, `artifacts/model_metadata.json`, `artifacts/model_metrics_val.json` | `tests/test_model_training.py` (2 tests PASSED; 1 integración con expectativa predictiva fallida) | Diez experimentos de Regresión Logística y Random Forest OvR; selección en `val`: F1 macro optimizado `0.7702`; modelo/pipeline serializados; notebook ejecutado sin errores |
 | **RF04** | **Implementado y verificado (Modify)** | `src/vulnminer/features/` (`code_tokenizer.py`, `static_extractor.py`, `dataset_cleaner.py`, `label_encoder.py`, `pipeline_builder.py`) | `tests/test_modify_pipeline.py` (7 tests PASSED) | 26 señales estáticas + 3000 TF-IDF = 3026 features; `fit()` exclusivo en `train` |
-| **RF05 / CA08** | **Catálogo y Sample/Explore listos** | `src/vulnminer/catalog/owasp_catalog.py` (Representada vs Evaluada vs No evaluada) | `tests/test_fase0b_base.py`, `tests/test_sample_dataset.py` | 12 categorías representadas (`7` OWASP 2025 + `5` API 2023), 8 `No evaluada` |
-| **RF06 / CA06** | Pendiente (Fase 6) | `src/vulnminer/discovery/` | Por implementar | — |
-| **RF07 / CA04 / CA05** | **Base lista** | `pyproject.toml`, `requirements.txt` (versiones `==`), `src/vulnminer/cli/main.py` | `tests/test_fase0b_base.py` (6 tests PASSED) | Dependencias fijadas + `vulnminer --help` |
-| **RF08 / CA07** | **Contrato listo** | `src/vulnminer/domain/models.py` (`Finding` con 13 campos) | `tests/test_fase0b_base.py` | Serialización verificada |
-| **RF09 / CA09** | Pendiente (Fase 6) | `src/vulnminer/reporting/` | Por implementar | — |
-| **RF10 / CA10** | **Assess implementado; validación externa pendiente de CLI** | `src/vulnminer/ml/evaluation.py`, `scripts/run_model_assessment.py`, `notebooks/05_assess.ipynb`, `artifacts/model_metrics_test.json`, `data/processed/features/*_test.csv` | `tests/test_model_assessment.py` (2 PASSED); suite total (27 PASSED, 1 fallo predictivo previo) | Métricas multilabel en test, 12 matrices de confusión, errores por registro, comparación val-test y límites documentados; la prueba funcional sobre proyectos externos requiere CLI |
+| **RF05 / CA08** | **Aprobado** | `src/vulnminer/catalog/owasp_catalog.py`, `src/vulnminer/ml/inference.py`, `src/vulnminer/reporting/report_builder.py` | `tests/test_fase0b_base.py`, `tests/test_cli_integration.py` | Catálogo de 20 categorías (`12 Evaluada`: 7 OWASP 2025 + 5 API 2023; `8 No evaluada`) integrado en inferencia y reportes |
+| **RF06 / CA06** | **Aprobado** | `src/vulnminer/discovery/project_scanner.py`, `src/vulnminer/discovery/code_segmenter.py` | `tests/test_cli_integration.py` (3 tests PASSED) | Descubrimiento multi-servicio y omisión trazable de archivos inválidos; prueba con 3 servicios |
+| **RF07 / CA04 / CA05** | **Aprobado** | `pyproject.toml`, `requirements.txt`, `src/vulnminer/cli/main.py`, `src/vulnminer/ml/inference.py` | `tests/test_fase0b_base.py`, `tests/test_cli_integration.py` | `vulnminer scan <target> --standards ... --format ... --output ...` sin reentrenar; E2E cubre 5 categorías OWASP y 4 API |
+| **RF08 / CA07** | **Aprobado** | `src/vulnminer/domain/models.py`, `src/vulnminer/ml/inference.py` | `tests/test_fase0b_base.py`, `tests/test_cli_integration.py` | `Finding` con los 13+ campos mínimos (servicio, archivo, línea, evidencia, CWE, confianza, severidad, remediación, estado) |
+| **RF09 / CA09** | **Aprobado** | `src/vulnminer/reporting/report_builder.py`, `src/vulnminer/reporting/exporters.py` | `tests/test_cli_integration.py` (3 tests PASSED) | Exportación consola, `analisis.json` y `analisis.html` (Jinja2 con autoescape) por microservicio y categoría OWASP |
+| **RF10 / CA10** | **Aprobado (Assess + E2E CLI)** | `src/vulnminer/ml/evaluation.py`, `scripts/run_model_assessment.py`, `notebooks/05_assess.ipynb`, `artifacts/model_metrics_test.json`, `tests/test_cli_integration.py` | `tests/test_model_assessment.py` (2 PASSED); `tests/test_cli_integration.py` (3 PASSED); suite total (`30 passed, 1 fallo predictivo previo`) | Métricas en `test`, matrices, errores, límites y validación E2E CLI sobre proyectos sintéticos; 1 falso positivo observado en el escenario benigno |
 
 ---
 
@@ -97,4 +106,4 @@
 - [x] **Primer commit Git** — respaldar todo el trabajo verificado de Fases 0–3.
 - [x] **Fase 4: Model** — notebook ejecutado, guía visual y trazabilidad actualizadas; 25/26 pruebas pasan. La expectativa de predicción A05 del caso SQL/f-string no coincide con la probabilidad/umbral del modelo y se documentó sin alterar test ni umbrales.
 - [x] **Fase 5: Assess** — Evaluación con test independiente, notebook ejecutado, métricas/figuras/análisis de errores exportados y guía visual completada. Los umbrales permanecen congelados; los proyectos externos se validarán al existir CLI.
-- [ ] **Fase 6: CLI completa** — Implementar `src/vulnminer/discovery/`, `src/vulnminer/reporting/`, reporte HTML/JSON.
+- [x] **Fase 6: CLI completa** — Implementados `src/vulnminer/discovery/`, `src/vulnminer/ml/inference.py`, `src/vulnminer/reporting/`, CLI `vulnminer scan`, pruebas E2E (`tests/test_cli_integration.py`), `README.md` y `docs/aprendizaje/06_CLI.md`.
