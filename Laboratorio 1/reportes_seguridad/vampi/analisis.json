@@ -1,0 +1,806 @@
+{
+  "metadata": {
+    "herramienta": "VulnMiner",
+    "version": "0.1.0",
+    "fecha_utc": "2026-12-01T16:41:45.207468+00:00",
+    "proyecto": "VAmPI",
+    "directorio_raiz": "C:\\Users\\MSI\\Desktop\\7mo Semestre\\SW Seguro\\Unidad 2\\laboratorio\\VulnMiner\\data\\raw\\repos\\VAmPI",
+    "estandares_solicitados": [
+      "owasp2025",
+      "api2023"
+    ],
+    "modelo_utilizado": {
+      "nombre": "logreg_balanced_C5.0",
+      "algoritmo": "LogisticRegression (OvR)",
+      "umbrales_calibrados": {
+        "A01:2025": 0.3,
+        "A02:2025": 0.45,
+        "A03:2025": 0.8,
+        "A04:2025": 0.45,
+        "A05:2025": 0.75,
+        "A07:2025": 0.65,
+        "A08:2025": 0.5,
+        "API1:2023": 0.5,
+        "API2:2023": 0.65,
+        "API4:2023": 0.65,
+        "API7:2023": 0.6,
+        "API8:2023": 0.65
+      }
+    },
+    "advertencias": {
+      "potenciales_vs_confirmadas": "Los hallazgos reportados por VulnMiner son predicciones probabilísticas (hallazgos potenciales) que requieren verificación técnica o validación dinámica antes de considerarse vulnerabilidades confirmadas.",
+      "ausencia_no_es_garantia": "La ausencia de hallazgos NO constituye garantía de seguridad: el modelo supervisado presenta limitaciones de generalización (F1 macro en test = 0.6710) y 8 de las 20 categorías OWASP permanecen declaradas como 'No evaluada' en v1."
+    }
+  },
+  "resumen": {
+    "microservicios_identificados": 6,
+    "archivos_analizados": 13,
+    "archivos_omitidos_invalidos": 3,
+    "unidades_codigo_analizadas": 46,
+    "hallazgos_potenciales": 26,
+    "requieren_verificacion": 22,
+    "pendientes_revision": 4,
+    "vulnerabilidades_confirmadas": 0,
+    "hallazgos_por_microservicio": {
+      ".github": 0,
+      "api_views": 13,
+      "database": 0,
+      "models": 10,
+      "openapi_specs": 0,
+      "root-infra": 3
+    },
+    "hallazgos_por_categoria": {
+      "A01:2025": 3,
+      "A02:2025": 5,
+      "A03:2025": 1,
+      "A04:2025": 5,
+      "A05:2025": 1,
+      "A07:2025": 10,
+      "API1:2023": 4,
+      "API2:2023": 10,
+      "API4:2023": 5,
+      "API8:2023": 6
+    }
+  },
+  "microservicios": [
+    {
+      "nombre": ".github",
+      "ruta": ".github",
+      "lenguajes": [
+        "config"
+      ],
+      "manifiestos": [],
+      "hallazgos_potenciales": 0
+    },
+    {
+      "nombre": "api_views",
+      "ruta": "api_views",
+      "lenguajes": [
+        "python"
+      ],
+      "manifiestos": [],
+      "hallazgos_potenciales": 13
+    },
+    {
+      "nombre": "database",
+      "ruta": "database",
+      "lenguajes": [],
+      "manifiestos": [],
+      "hallazgos_potenciales": 0
+    },
+    {
+      "nombre": "models",
+      "ruta": "models",
+      "lenguajes": [
+        "python"
+      ],
+      "manifiestos": [],
+      "hallazgos_potenciales": 10
+    },
+    {
+      "nombre": "openapi_specs",
+      "ruta": "openapi_specs",
+      "lenguajes": [
+        "config"
+      ],
+      "manifiestos": [],
+      "hallazgos_potenciales": 0
+    },
+    {
+      "nombre": "root-infra",
+      "ruta": ".",
+      "lenguajes": [
+        "config",
+        "python"
+      ],
+      "manifiestos": [
+        "Dockerfile",
+        "docker-compose.yaml",
+        "requirements.txt"
+      ],
+      "hallazgos_potenciales": 3
+    }
+  ],
+  "archivos_omitidos": [
+    {
+      "archivo": "api_views/__init__.py",
+      "motivo": "Archivo vacío"
+    },
+    {
+      "archivo": "database/__init__.py",
+      "motivo": "Archivo vacío"
+    },
+    {
+      "archivo": "models/__init__.py",
+      "motivo": "Archivo vacío"
+    }
+  ],
+  "cobertura_owasp": [
+    {
+      "codigo": "A01:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Pérdida de control de acceso",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 3,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A02:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Configuración de seguridad incorrecta",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 5,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A03:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Fallas en la cadena de suministro de software",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 1,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A04:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Fallas criptográficas",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 5,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A05:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Inyección",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 1,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A06:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Diseño inseguro",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A07:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Fallas de autenticación",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 10,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A08:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Fallas en la integridad del software o de los datos",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A09:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Fallas en el registro, alerta y monitoreo de seguridad",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A10:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Manejo inadecuado de condiciones excepcionales",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "API1:2023",
+      "estandar": "api2023",
+      "nombre_es": "Autorización incorrecta a nivel de objeto",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 4,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa1-broken-object-level-authorization/"
+    },
+    {
+      "codigo": "API2:2023",
+      "estandar": "api2023",
+      "nombre_es": "Autenticación incorrecta",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 10,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa2-broken-authentication/"
+    },
+    {
+      "codigo": "API3:2023",
+      "estandar": "api2023",
+      "nombre_es": "Autorización incorrecta a nivel de propiedades del objeto",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    },
+    {
+      "codigo": "API4:2023",
+      "estandar": "api2023",
+      "nombre_es": "Consumo ilimitado de recursos",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 5,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa4-unrestricted-resource-consumption/"
+    },
+    {
+      "codigo": "API5:2023",
+      "estandar": "api2023",
+      "nombre_es": "Autorización incorrecta a nivel de función",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    },
+    {
+      "codigo": "API6:2023",
+      "estandar": "api2023",
+      "nombre_es": "Acceso ilimitado a flujos de negocio sensibles",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    },
+    {
+      "codigo": "API7:2023",
+      "estandar": "api2023",
+      "nombre_es": "Falsificación de solicitudes del lado del servidor",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa7-server-side-request-forgery/"
+    },
+    {
+      "codigo": "API8:2023",
+      "estandar": "api2023",
+      "nombre_es": "Configuración de seguridad incorrecta",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 6,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa8-security-misconfiguration/"
+    },
+    {
+      "codigo": "API9:2023",
+      "estandar": "api2023",
+      "nombre_es": "Gestión inadecuada del inventario de API",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    },
+    {
+      "codigo": "API10:2023",
+      "estandar": "api2023",
+      "nombre_es": "Consumo inseguro de API",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "VM-001",
+      "servicio": "api_views",
+      "archivo": "api_views/books.py",
+      "linea": 12,
+      "descripcion": "Posible Consumo ilimitado de recursos (API4:2023)",
+      "evidencia_tecnica": "def get_all_books():",
+      "owasp_top_10_2025": [
+        "A02:2025"
+      ],
+      "owasp_api_2023": [
+        "API4:2023",
+        "API8:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.9724,
+      "severidad_estimada": "Media",
+      "justificacion_severidad": "Consultas masivas sin paginación, cargas sin cota o llamadas sin timeout agotan memoria/CPU/conexiones. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Imponer límites estrictos de paginación, tamaño máximo de archivo, cuotas y timeouts de red.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-002",
+      "servicio": "api_views",
+      "archivo": "api_views/books.py",
+      "linea": 17,
+      "descripcion": "Señal moderada sin evidencia suficiente para asignar categoría OWASP",
+      "evidencia_tecnica": "def add_new_book():",
+      "owasp_top_10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": null,
+      "confianza_modelo": 0.3779,
+      "severidad_estimada": "Informativa",
+      "justificacion_severidad": "Ninguna categoría superó su umbral calibrado; se marca como pendiente de revisión sin asignar categoría OWASP arbitraria.",
+      "recomendacion_remediacion": "Realizar revisión manual o validación dinámica sobre este fragmento.",
+      "estado_verificacion": "Pendiente de revision"
+    },
+    {
+      "id": "VM-003",
+      "servicio": "api_views",
+      "archivo": "api_views/books.py",
+      "linea": 45,
+      "descripcion": "Posible Autorización incorrecta a nivel de objeto (API1:2023)",
+      "evidencia_tecnica": "def get_by_title(book_title):",
+      "owasp_top_10_2025": [
+        "A01:2025"
+      ],
+      "owasp_api_2023": [
+        "API1:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.9938,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "La consulta directa por ID recibido en la ruta/query sin comprobar pertenencia expone registros de terceros. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Validar en cada operación que el sujeto autenticado sea propietario o tenga permiso sobre el ID solicitado.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-004",
+      "servicio": "api_views",
+      "archivo": "api_views/users.py",
+      "linea": 12,
+      "descripcion": "Señal moderada sin evidencia suficiente para asignar categoría OWASP",
+      "evidencia_tecnica": "def error_message_helper(msg):",
+      "owasp_top_10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": null,
+      "confianza_modelo": 0.3949,
+      "severidad_estimada": "Informativa",
+      "justificacion_severidad": "Ninguna categoría superó su umbral calibrado; se marca como pendiente de revisión sin asignar categoría OWASP arbitraria.",
+      "recomendacion_remediacion": "Realizar revisión manual o validación dinámica sobre este fragmento.",
+      "estado_verificacion": "Pendiente de revision"
+    },
+    {
+      "id": "VM-005",
+      "servicio": "api_views",
+      "archivo": "api_views/users.py",
+      "linea": 19,
+      "descripcion": "Posible Consumo ilimitado de recursos (API4:2023)",
+      "evidencia_tecnica": "def get_all_users():",
+      "owasp_top_10_2025": [
+        "A02:2025"
+      ],
+      "owasp_api_2023": [
+        "API4:2023",
+        "API8:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.9666,
+      "severidad_estimada": "Media",
+      "justificacion_severidad": "Consultas masivas sin paginación, cargas sin cota o llamadas sin timeout agotan memoria/CPU/conexiones. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Imponer límites estrictos de paginación, tamaño máximo de archivo, cuotas y timeouts de red.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-006",
+      "servicio": "api_views",
+      "archivo": "api_views/users.py",
+      "linea": 24,
+      "descripcion": "Posible Configuración de seguridad incorrecta (API8:2023)",
+      "evidencia_tecnica": "def debug():",
+      "owasp_top_10_2025": [
+        "A02:2025"
+      ],
+      "owasp_api_2023": [
+        "API4:2023",
+        "API8:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.9324,
+      "severidad_estimada": "Media",
+      "justificacion_severidad": "Orígenes CORS abiertos con credenciales, endpoints de depuración activos o transporte sin TLS exponen la API. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Restringir CORS a dominios confiables, desactivar debug/actuators públicos y forzar HTTPS.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-007",
+      "servicio": "api_views",
+      "archivo": "api_views/users.py",
+      "linea": 45,
+      "descripcion": "Posible Autorización incorrecta a nivel de objeto (API1:2023)",
+      "evidencia_tecnica": "def get_by_username(username):",
+      "owasp_top_10_2025": [
+        "A01:2025"
+      ],
+      "owasp_api_2023": [
+        "API1:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.9481,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "La consulta directa por ID recibido en la ruta/query sin comprobar pertenencia expone registros de terceros. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Validar en cada operación que el sujeto autenticado sea propietario o tenga permiso sobre el ID solicitado.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-008",
+      "servicio": "api_views",
+      "archivo": "api_views/users.py",
+      "linea": 65,
+      "descripcion": "Posible Fallas criptográficas (A04:2025)",
+      "evidencia_tecnica": "user = User(username=request_data['username'], password=request_data['password'],",
+      "owasp_top_10_2025": [
+        "A04:2025",
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza_modelo": 0.9895,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Algoritmos obsoletos (MD5/SHA-1/DES), PRNG predecibles o secretos embebidos comprometen la confidencialidad. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Utilizar AES-GCM, SHA-256/bcrypt/Argon2, generadores criptográficos seguros y gestión externa de secretos.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-009",
+      "servicio": "api_views",
+      "archivo": "api_views/users.py",
+      "linea": 85,
+      "descripcion": "Posible Fallas de autenticación (A07:2025)",
+      "evidencia_tecnica": "def login_user():",
+      "owasp_top_10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.9857,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-010",
+      "servicio": "api_views",
+      "archivo": "api_views/users.py",
+      "linea": 120,
+      "descripcion": "Posible Fallas criptográficas (A04:2025)",
+      "evidencia_tecnica": "auth_token = auth_header.split(\" \")[1]",
+      "owasp_top_10_2025": [
+        "A04:2025",
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza_modelo": 0.9858,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Algoritmos obsoletos (MD5/SHA-1/DES), PRNG predecibles o secretos embebidos comprometen la confidencialidad. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Utilizar AES-GCM, SHA-256/bcrypt/Argon2, generadores criptográficos seguros y gestión externa de secretos.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-011",
+      "servicio": "api_views",
+      "archivo": "api_views/users.py",
+      "linea": 132,
+      "descripcion": "Señal moderada sin evidencia suficiente para asignar categoría OWASP",
+      "evidencia_tecnica": "def update_email(username):",
+      "owasp_top_10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": null,
+      "confianza_modelo": 0.4546,
+      "severidad_estimada": "Informativa",
+      "justificacion_severidad": "Ninguna categoría superó su umbral calibrado; se marca como pendiente de revisión sin asignar categoría OWASP arbitraria.",
+      "recomendacion_remediacion": "Realizar revisión manual o validación dinámica sobre este fragmento.",
+      "estado_verificacion": "Pendiente de revision"
+    },
+    {
+      "id": "VM-012",
+      "servicio": "api_views",
+      "archivo": "api_views/users.py",
+      "linea": 189,
+      "descripcion": "Posible Fallas de autenticación (A07:2025)",
+      "evidencia_tecnica": "user.password = request_data.get('password')",
+      "owasp_top_10_2025": [
+        "A04:2025",
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza_modelo": 0.7669,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-013",
+      "servicio": "api_views",
+      "archivo": "api_views/users.py",
+      "linea": 206,
+      "descripcion": "Posible Pérdida de control de acceso (A01:2025)",
+      "evidencia_tecnica": "def delete_user(username):",
+      "owasp_top_10_2025": [
+        "A01:2025"
+      ],
+      "owasp_api_2023": [
+        "API1:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.7249,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Permite a usuarios no autorizados leer, modificar o acceder a recursos restringidos o rutas internas (incluye SSRF en 2025). (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Aplicar autorización explícita en servidor por recurso/rol, validar propiedad de objetos y restringir rutas/URLs permitidas.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-014",
+      "servicio": "models",
+      "archivo": "models/user_model.py",
+      "linea": 24,
+      "descripcion": "Posible Fallas criptográficas (A04:2025)",
+      "evidencia_tecnica": "self.password = password",
+      "owasp_top_10_2025": [
+        "A04:2025",
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza_modelo": 0.8322,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Algoritmos obsoletos (MD5/SHA-1/DES), PRNG predecibles o secretos embebidos comprometen la confidencialidad. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Utilizar AES-GCM, SHA-256/bcrypt/Argon2, generadores criptográficos seguros y gestión externa de secretos.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-015",
+      "servicio": "models",
+      "archivo": "models/user_model.py",
+      "linea": 27,
+      "descripcion": "Posible Fallas de autenticación (A07:2025)",
+      "evidencia_tecnica": "def __repr__(self):",
+      "owasp_top_10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023",
+        "API8:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.7073,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-016",
+      "servicio": "models",
+      "archivo": "models/user_model.py",
+      "linea": 48,
+      "descripcion": "Posible Fallas de autenticación (A07:2025)",
+      "evidencia_tecnica": "payload = jwt.decode(auth_token, vuln_app.app.config.get('SECRET_KEY'), algorithms=[\"HS256\"])",
+      "owasp_top_10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-347",
+      "confianza_modelo": 0.9988,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-017",
+      "servicio": "models",
+      "archivo": "models/user_model.py",
+      "linea": 55,
+      "descripcion": "Posible Configuración de seguridad incorrecta (API8:2023)",
+      "evidencia_tecnica": "def json(self):",
+      "owasp_top_10_2025": [],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.6529,
+      "severidad_estimada": "Media",
+      "justificacion_severidad": "Orígenes CORS abiertos con credenciales, endpoints de depuración activos o transporte sin TLS exponen la API. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Restringir CORS a dominios confiables, desactivar debug/actuators públicos y forzar HTTPS.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-018",
+      "servicio": "models",
+      "archivo": "models/user_model.py",
+      "linea": 58,
+      "descripcion": "Posible Fallas de autenticación (A07:2025)",
+      "evidencia_tecnica": "def json_debug(self):",
+      "owasp_top_10_2025": [
+        "A02:2025",
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API1:2023",
+        "API2:2023",
+        "API8:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.9899,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-019",
+      "servicio": "models",
+      "archivo": "models/user_model.py",
+      "linea": 63,
+      "descripcion": "Posible Consumo ilimitado de recursos (API4:2023)",
+      "evidencia_tecnica": "return [User.json(user) for user in User.query.all()]",
+      "owasp_top_10_2025": [],
+      "owasp_api_2023": [
+        "API4:2023"
+      ],
+      "cwe": "CWE-400",
+      "confianza_modelo": 0.999,
+      "severidad_estimada": "Media",
+      "justificacion_severidad": "Consultas masivas sin paginación, cargas sin cota o llamadas sin timeout agotan memoria/CPU/conexiones. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Imponer límites estrictos de paginación, tamaño máximo de archivo, cuotas y timeouts de red.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-020",
+      "servicio": "models",
+      "archivo": "models/user_model.py",
+      "linea": 67,
+      "descripcion": "Posible Consumo ilimitado de recursos (API4:2023)",
+      "evidencia_tecnica": "return [User.json_debug(user) for user in User.query.all()]",
+      "owasp_top_10_2025": [],
+      "owasp_api_2023": [
+        "API4:2023"
+      ],
+      "cwe": "CWE-400",
+      "confianza_modelo": 0.9976,
+      "severidad_estimada": "Media",
+      "justificacion_severidad": "Consultas masivas sin paginación, cargas sin cota o llamadas sin timeout agotan memoria/CPU/conexiones. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Imponer límites estrictos de paginación, tamaño máximo de archivo, cuotas y timeouts de red.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-021",
+      "servicio": "models",
+      "archivo": "models/user_model.py",
+      "linea": 72,
+      "descripcion": "Posible Inyección (A05:2025)",
+      "evidencia_tecnica": "user_query = f\"SELECT * FROM users WHERE username = '{username}'\"",
+      "owasp_top_10_2025": [
+        "A05:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "CWE-89",
+      "confianza_modelo": 0.8321,
+      "severidad_estimada": "Critica",
+      "justificacion_severidad": "La interpolación directa de entrada externa en SQL, comandos OS, LDAP, XPath o HTML permite ejecución o exfiltración. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Usar consultas parametrizadas, APIs seguras sin intérprete de comandos y codificación contextual de salida.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-022",
+      "servicio": "models",
+      "archivo": "models/user_model.py",
+      "linea": 85,
+      "descripcion": "Posible Fallas de autenticación (A07:2025)",
+      "evidencia_tecnica": "new_user = User(username=username, password=password, email=email, admin=admin)",
+      "owasp_top_10_2025": [
+        "A04:2025",
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-798",
+      "confianza_modelo": 0.9164,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-023",
+      "servicio": "models",
+      "archivo": "models/user_model.py",
+      "linea": 97,
+      "descripcion": "Posible Fallas de autenticación (A07:2025)",
+      "evidencia_tecnica": "@staticmethod",
+      "owasp_top_10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.7322,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-024",
+      "servicio": "root-infra",
+      "archivo": "docker-compose.yaml",
+      "linea": 1,
+      "descripcion": "Señal moderada sin evidencia suficiente para asignar categoría OWASP",
+      "evidencia_tecnica": "services:",
+      "owasp_top_10_2025": [],
+      "owasp_api_2023": [],
+      "cwe": null,
+      "confianza_modelo": 0.4138,
+      "severidad_estimada": "Informativa",
+      "justificacion_severidad": "Ninguna categoría superó su umbral calibrado; se marca como pendiente de revisión sin asignar categoría OWASP arbitraria.",
+      "recomendacion_remediacion": "Realizar revisión manual o validación dinámica sobre este fragmento.",
+      "estado_verificacion": "Pendiente de revision"
+    },
+    {
+      "id": "VM-025",
+      "servicio": "root-infra",
+      "archivo": "Dockerfile",
+      "linea": 1,
+      "descripcion": "Posible Configuración de seguridad incorrecta (A02:2025)",
+      "evidencia_tecnica": "FROM python:3.11-alpine as builder",
+      "owasp_top_10_2025": [
+        "A02:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": null,
+      "confianza_modelo": 0.9477,
+      "severidad_estimada": "Media",
+      "justificacion_severidad": "Expone superficies innecesarias, permisos elevados, cookies sin atributo Secure o trazas internas en producción. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Endurecer configuraciones (desactivar debug, restringir CORS, ejecutar contenedores como no-root y habilitar Secure/TLS).",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-026",
+      "servicio": "root-infra",
+      "archivo": "requirements.txt",
+      "linea": 1,
+      "descripcion": "Posible Fallas en la cadena de suministro de software (A03:2025)",
+      "evidencia_tecnica": "connexion[swagger-ui]==2.14.2",
+      "owasp_top_10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": null,
+      "confianza_modelo": 0.9565,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Dependencias sin fijar versión, imágenes mutables o repositorios HTTP permiten comprometer artefactos de build. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Fijar versiones exactas/hashes en pom.xml, requirements.txt y Dockerfile; exigir repositorios HTTPS verificados.",
+      "estado_verificacion": "Requiere verificacion"
+    }
+  ]
+}

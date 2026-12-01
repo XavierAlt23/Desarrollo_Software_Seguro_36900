@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VulnMiner — Reporte de Seguridad (VAmPI)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --crit: #991b1b;
+      --high: #c2410c;
+      --med: #b45309;
+      --low: #0369a1;
+      --info: #475569;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1, h2, h3 { margin-top: 0; }
+    .header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 20px 24px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .header small { color: #cbd5e1; }
+    .disclaimer {
+      background: var(--warn-bg);
+      border-left: 5px solid var(--warn-border);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .card .value { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .card .label { font-size: 0.85rem; color: var(--muted); }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .sev-Critica { background: #fee2e2; color: var(--crit); }
+    .sev-Alta { background: #ffedd5; color: var(--high); }
+    .sev-Media { background: #fef3c7; color: var(--med); }
+    .sev-Baja { background: #e0f2fe; color: var(--low); }
+    .sev-Informativa { background: #f1f5f9; color: var(--info); }
+    .status-no-eval { background: #e2e8f0; color: #475569; }
+    .status-eval { background: #dcfce7; color: #166534; }
+    code, pre {
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.85rem;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>VulnMiner — Reporte de Análisis de Seguridad</h1>
+      <small>
+        Proyecto: <strong>VAmPI</strong> |
+        Modelo: logreg_balanced_C5.0 (LogisticRegression (OvR)) |
+        Fecha UTC: 2026-12-01T16:41:45.207468+00:00
+      </small>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Nota Metodológica Obligatoria:</strong><br />
+      Los hallazgos reportados por VulnMiner son predicciones probabilísticas (hallazgos potenciales) que requieren verificación técnica o validación dinámica antes de considerarse vulnerabilidades confirmadas.<br />
+      La ausencia de hallazgos NO constituye garantía de seguridad: el modelo supervisado presenta limitaciones de generalización (F1 macro en test = 0.6710) y 8 de las 20 categorías OWASP permanecen declaradas como &#39;No evaluada&#39; en v1.
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="value">6</div>
+        <div class="label">Microservicios identificados</div>
+      </div>
+      <div class="card">
+        <div class="value">13</div>
+        <div class="label">Archivos analizados</div>
+      </div>
+      <div class="card">
+        <div class="value">26</div>
+        <div class="label">Hallazgos potenciales</div>
+      </div>
+      <div class="card">
+        <div class="value">0</div>
+        <div class="label">Vulnerabilidades confirmadas (automáticas)</div>
+      </div>
+      <div class="card">
+        <div class="value">3</div>
+        <div class="label">Archivos omitidos / inválidos</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Resumen por Microservicio</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Microservicio</th>
+            <th>Ruta</th>
+            <th>Lenguajes</th>
+            <th>Manifiestos</th>
+            <th>Hallazgos potenciales</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>.github</strong></td>
+            <td><code>.github</code></td>
+            <td>config</td>
+            <td>—</td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>api_views</strong></td>
+            <td><code>api_views</code></td>
+            <td>python</td>
+            <td>—</td>
+            <td>13</td>
+          </tr>
+          
+          <tr>
+            <td><strong>database</strong></td>
+            <td><code>database</code></td>
+            <td>—</td>
+            <td>—</td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>models</strong></td>
+            <td><code>models</code></td>
+            <td>python</td>
+            <td>—</td>
+            <td>10</td>
+          </tr>
+          
+          <tr>
+            <td><strong>openapi_specs</strong></td>
+            <td><code>openapi_specs</code></td>
+            <td>config</td>
+            <td>—</td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>root-infra</strong></td>
+            <td><code>.</code></td>
+            <td>config, python</td>
+            <td>Dockerfile, docker-compose.yaml, requirements.txt</td>
+            <td>3</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section>
+      <h2>2. Cobertura por Categoría OWASP</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Estándar</th>
+            <th>Categoría</th>
+            <th>Estado</th>
+            <th>Hallazgos potenciales</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>A01:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Pérdida de control de acceso</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>3</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A02:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Configuración de seguridad incorrecta</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>5</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A03:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Fallas en la cadena de suministro de software</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>1</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A04:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Fallas criptográficas</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>5</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A05:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Inyección</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>1</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A06:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Diseño inseguro</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A07:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Fallas de autenticación</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>10</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A08:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Fallas en la integridad del software o de los datos</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A09:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Fallas en el registro, alerta y monitoreo de seguridad</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A10:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Manejo inadecuado de condiciones excepcionales</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API1:2023</strong></td>
+            <td>api2023</td>
+            <td>Autorización incorrecta a nivel de objeto</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>4</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API2:2023</strong></td>
+            <td>api2023</td>
+            <td>Autenticación incorrecta</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>10</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API3:2023</strong></td>
+            <td>api2023</td>
+            <td>Autorización incorrecta a nivel de propiedades del objeto</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API4:2023</strong></td>
+            <td>api2023</td>
+            <td>Consumo ilimitado de recursos</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>5</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API5:2023</strong></td>
+            <td>api2023</td>
+            <td>Autorización incorrecta a nivel de función</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API6:2023</strong></td>
+            <td>api2023</td>
+            <td>Acceso ilimitado a flujos de negocio sensibles</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API7:2023</strong></td>
+            <td>api2023</td>
+            <td>Falsificación de solicitudes del lado del servidor</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API8:2023</strong></td>
+            <td>api2023</td>
+            <td>Configuración de seguridad incorrecta</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>6</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API9:2023</strong></td>
+            <td>api2023</td>
+            <td>Gestión inadecuada del inventario de API</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API10:2023</strong></td>
+            <td>api2023</td>
+            <td>Consumo inseguro de API</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Detalle de Hallazgos Potenciales</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Ubicación</th>
+            <th>OWASP / CWE</th>
+            <th>Problema y Evidencia</th>
+            <th>Confianza / Severidad</th>
+            <th>Remediación y Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>VM-001</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/books.py</code><br />
+              Línea: 12
+            </td>
+            <td>
+              Top 10: A02:2025<br />
+              API: API4:2023, API8:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Consumo ilimitado de recursos (API4:2023)</strong><br />
+              <code>def get_all_books():</code>
+            </td>
+            <td>
+              Confianza: <strong>0.97</strong><br />
+              Severidad: <span class="badge sev-Media">Media</span><br />
+              <small>Consultas masivas sin paginación, cargas sin cota o llamadas sin timeout agotan memoria/CPU/conexiones. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Imponer límites estrictos de paginación, tamaño máximo de archivo, cuotas y timeouts de red.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-002</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/books.py</code><br />
+              Línea: 17
+            </td>
+            <td>
+              Top 10: —<br />
+              API: —<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Señal moderada sin evidencia suficiente para asignar categoría OWASP</strong><br />
+              <code>def add_new_book():</code>
+            </td>
+            <td>
+              Confianza: <strong>0.38</strong><br />
+              Severidad: <span class="badge sev-Informativa">Informativa</span><br />
+              <small>Ninguna categoría superó su umbral calibrado; se marca como pendiente de revisión sin asignar categoría OWASP arbitraria.</small>
+            </td>
+            <td>
+              Realizar revisión manual o validación dinámica sobre este fragmento.<br />
+              <span class="badge">Pendiente de revision</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-003</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/books.py</code><br />
+              Línea: 45
+            </td>
+            <td>
+              Top 10: A01:2025<br />
+              API: API1:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Autorización incorrecta a nivel de objeto (API1:2023)</strong><br />
+              <code>def get_by_title(book_title):</code>
+            </td>
+            <td>
+              Confianza: <strong>0.99</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>La consulta directa por ID recibido en la ruta/query sin comprobar pertenencia expone registros de terceros. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Validar en cada operación que el sujeto autenticado sea propietario o tenga permiso sobre el ID solicitado.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-004</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/users.py</code><br />
+              Línea: 12
+            </td>
+            <td>
+              Top 10: —<br />
+              API: —<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Señal moderada sin evidencia suficiente para asignar categoría OWASP</strong><br />
+              <code>def error_message_helper(msg):</code>
+            </td>
+            <td>
+              Confianza: <strong>0.39</strong><br />
+              Severidad: <span class="badge sev-Informativa">Informativa</span><br />
+              <small>Ninguna categoría superó su umbral calibrado; se marca como pendiente de revisión sin asignar categoría OWASP arbitraria.</small>
+            </td>
+            <td>
+              Realizar revisión manual o validación dinámica sobre este fragmento.<br />
+              <span class="badge">Pendiente de revision</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-005</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/users.py</code><br />
+              Línea: 19
+            </td>
+            <td>
+              Top 10: A02:2025<br />
+              API: API4:2023, API8:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Consumo ilimitado de recursos (API4:2023)</strong><br />
+              <code>def get_all_users():</code>
+            </td>
+            <td>
+              Confianza: <strong>0.97</strong><br />
+              Severidad: <span class="badge sev-Media">Media</span><br />
+              <small>Consultas masivas sin paginación, cargas sin cota o llamadas sin timeout agotan memoria/CPU/conexiones. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Imponer límites estrictos de paginación, tamaño máximo de archivo, cuotas y timeouts de red.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-006</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/users.py</code><br />
+              Línea: 24
+            </td>
+            <td>
+              Top 10: A02:2025<br />
+              API: API4:2023, API8:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Configuración de seguridad incorrecta (API8:2023)</strong><br />
+              <code>def debug():</code>
+            </td>
+            <td>
+              Confianza: <strong>0.93</strong><br />
+              Severidad: <span class="badge sev-Media">Media</span><br />
+              <small>Orígenes CORS abiertos con credenciales, endpoints de depuración activos o transporte sin TLS exponen la API. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Restringir CORS a dominios confiables, desactivar debug/actuators públicos y forzar HTTPS.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-007</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/users.py</code><br />
+              Línea: 45
+            </td>
+            <td>
+              Top 10: A01:2025<br />
+              API: API1:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Autorización incorrecta a nivel de objeto (API1:2023)</strong><br />
+              <code>def get_by_username(username):</code>
+            </td>
+            <td>
+              Confianza: <strong>0.95</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>La consulta directa por ID recibido en la ruta/query sin comprobar pertenencia expone registros de terceros. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Validar en cada operación que el sujeto autenticado sea propietario o tenga permiso sobre el ID solicitado.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-008</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/users.py</code><br />
+              Línea: 65
+            </td>
+            <td>
+              Top 10: A04:2025, A07:2025<br />
+              API: API2:2023<br />
+              CWE: CWE-798
+            </td>
+            <td>
+              <strong>Posible Fallas criptográficas (A04:2025)</strong><br />
+              <code>user = User(username=request_data[&#39;username&#39;], password=request_data[&#39;password&#39;],</code>
+            </td>
+            <td>
+              Confianza: <strong>0.99</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Algoritmos obsoletos (MD5/SHA-1/DES), PRNG predecibles o secretos embebidos comprometen la confidencialidad. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Utilizar AES-GCM, SHA-256/bcrypt/Argon2, generadores criptográficos seguros y gestión externa de secretos.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-009</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/users.py</code><br />
+              Línea: 85
+            </td>
+            <td>
+              Top 10: A07:2025<br />
+              API: API2:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Fallas de autenticación (A07:2025)</strong><br />
+              <code>def login_user():</code>
+            </td>
+            <td>
+              Confianza: <strong>0.99</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-010</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/users.py</code><br />
+              Línea: 120
+            </td>
+            <td>
+              Top 10: A04:2025, A07:2025<br />
+              API: API2:2023<br />
+              CWE: CWE-798
+            </td>
+            <td>
+              <strong>Posible Fallas criptográficas (A04:2025)</strong><br />
+              <code>auth_token = auth_header.split(&#34; &#34;)[1]</code>
+            </td>
+            <td>
+              Confianza: <strong>0.99</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Algoritmos obsoletos (MD5/SHA-1/DES), PRNG predecibles o secretos embebidos comprometen la confidencialidad. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Utilizar AES-GCM, SHA-256/bcrypt/Argon2, generadores criptográficos seguros y gestión externa de secretos.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-011</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/users.py</code><br />
+              Línea: 132
+            </td>
+            <td>
+              Top 10: —<br />
+              API: —<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Señal moderada sin evidencia suficiente para asignar categoría OWASP</strong><br />
+              <code>def update_email(username):</code>
+            </td>
+            <td>
+              Confianza: <strong>0.45</strong><br />
+              Severidad: <span class="badge sev-Informativa">Informativa</span><br />
+              <small>Ninguna categoría superó su umbral calibrado; se marca como pendiente de revisión sin asignar categoría OWASP arbitraria.</small>
+            </td>
+            <td>
+              Realizar revisión manual o validación dinámica sobre este fragmento.<br />
+              <span class="badge">Pendiente de revision</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-012</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/users.py</code><br />
+              Línea: 189
+            </td>
+            <td>
+              Top 10: A04:2025, A07:2025<br />
+              API: API2:2023<br />
+              CWE: CWE-798
+            </td>
+            <td>
+              <strong>Posible Fallas de autenticación (A07:2025)</strong><br />
+              <code>user.password = request_data.get(&#39;password&#39;)</code>
+            </td>
+            <td>
+              Confianza: <strong>0.77</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-013</strong></td>
+            <td>
+              <strong>api_views</strong><br />
+              <code>api_views/users.py</code><br />
+              Línea: 206
+            </td>
+            <td>
+              Top 10: A01:2025<br />
+              API: API1:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Pérdida de control de acceso (A01:2025)</strong><br />
+              <code>def delete_user(username):</code>
+            </td>
+            <td>
+              Confianza: <strong>0.72</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Permite a usuarios no autorizados leer, modificar o acceder a recursos restringidos o rutas internas (incluye SSRF en 2025). (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Aplicar autorización explícita en servidor por recurso/rol, validar propiedad de objetos y restringir rutas/URLs permitidas.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-014</strong></td>
+            <td>
+              <strong>models</strong><br />
+              <code>models/user_model.py</code><br />
+              Línea: 24
+            </td>
+            <td>
+              Top 10: A04:2025, A07:2025<br />
+              API: API2:2023<br />
+              CWE: CWE-798
+            </td>
+            <td>
+              <strong>Posible Fallas criptográficas (A04:2025)</strong><br />
+              <code>self.password = password</code>
+            </td>
+            <td>
+              Confianza: <strong>0.83</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Algoritmos obsoletos (MD5/SHA-1/DES), PRNG predecibles o secretos embebidos comprometen la confidencialidad. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Utilizar AES-GCM, SHA-256/bcrypt/Argon2, generadores criptográficos seguros y gestión externa de secretos.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-015</strong></td>
+            <td>
+              <strong>models</strong><br />
+              <code>models/user_model.py</code><br />
+              Línea: 27
+            </td>
+            <td>
+              Top 10: A07:2025<br />
+              API: API2:2023, API8:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Fallas de autenticación (A07:2025)</strong><br />
+              <code>def __repr__(self):</code>
+            </td>
+            <td>
+              Confianza: <strong>0.71</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-016</strong></td>
+            <td>
+              <strong>models</strong><br />
+              <code>models/user_model.py</code><br />
+              Línea: 48
+            </td>
+            <td>
+              Top 10: A07:2025<br />
+              API: API2:2023<br />
+              CWE: CWE-347
+            </td>
+            <td>
+              <strong>Posible Fallas de autenticación (A07:2025)</strong><br />
+              <code>payload = jwt.decode(auth_token, vuln_app.app.config.get(&#39;SECRET_KEY&#39;), algorithms=[&#34;HS256&#34;])</code>
+            </td>
+            <td>
+              Confianza: <strong>1.00</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-017</strong></td>
+            <td>
+              <strong>models</strong><br />
+              <code>models/user_model.py</code><br />
+              Línea: 55
+            </td>
+            <td>
+              Top 10: —<br />
+              API: API8:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Configuración de seguridad incorrecta (API8:2023)</strong><br />
+              <code>def json(self):</code>
+            </td>
+            <td>
+              Confianza: <strong>0.65</strong><br />
+              Severidad: <span class="badge sev-Media">Media</span><br />
+              <small>Orígenes CORS abiertos con credenciales, endpoints de depuración activos o transporte sin TLS exponen la API. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Restringir CORS a dominios confiables, desactivar debug/actuators públicos y forzar HTTPS.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-018</strong></td>
+            <td>
+              <strong>models</strong><br />
+              <code>models/user_model.py</code><br />
+              Línea: 58
+            </td>
+            <td>
+              Top 10: A02:2025, A07:2025<br />
+              API: API1:2023, API2:2023, API8:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Fallas de autenticación (A07:2025)</strong><br />
+              <code>def json_debug(self):</code>
+            </td>
+            <td>
+              Confianza: <strong>0.99</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-019</strong></td>
+            <td>
+              <strong>models</strong><br />
+              <code>models/user_model.py</code><br />
+              Línea: 63
+            </td>
+            <td>
+              Top 10: —<br />
+              API: API4:2023<br />
+              CWE: CWE-400
+            </td>
+            <td>
+              <strong>Posible Consumo ilimitado de recursos (API4:2023)</strong><br />
+              <code>return [User.json(user) for user in User.query.all()]</code>
+            </td>
+            <td>
+              Confianza: <strong>1.00</strong><br />
+              Severidad: <span class="badge sev-Media">Media</span><br />
+              <small>Consultas masivas sin paginación, cargas sin cota o llamadas sin timeout agotan memoria/CPU/conexiones. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Imponer límites estrictos de paginación, tamaño máximo de archivo, cuotas y timeouts de red.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-020</strong></td>
+            <td>
+              <strong>models</strong><br />
+              <code>models/user_model.py</code><br />
+              Línea: 67
+            </td>
+            <td>
+              Top 10: —<br />
+              API: API4:2023<br />
+              CWE: CWE-400
+            </td>
+            <td>
+              <strong>Posible Consumo ilimitado de recursos (API4:2023)</strong><br />
+              <code>return [User.json_debug(user) for user in User.query.all()]</code>
+            </td>
+            <td>
+              Confianza: <strong>1.00</strong><br />
+              Severidad: <span class="badge sev-Media">Media</span><br />
+              <small>Consultas masivas sin paginación, cargas sin cota o llamadas sin timeout agotan memoria/CPU/conexiones. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Imponer límites estrictos de paginación, tamaño máximo de archivo, cuotas y timeouts de red.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-021</strong></td>
+            <td>
+              <strong>models</strong><br />
+              <code>models/user_model.py</code><br />
+              Línea: 72
+            </td>
+            <td>
+              Top 10: A05:2025<br />
+              API: —<br />
+              CWE: CWE-89
+            </td>
+            <td>
+              <strong>Posible Inyección (A05:2025)</strong><br />
+              <code>user_query = f&#34;SELECT * FROM users WHERE username = &#39;{username}&#39;&#34;</code>
+            </td>
+            <td>
+              Confianza: <strong>0.83</strong><br />
+              Severidad: <span class="badge sev-Critica">Critica</span><br />
+              <small>La interpolación directa de entrada externa en SQL, comandos OS, LDAP, XPath o HTML permite ejecución o exfiltración. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Usar consultas parametrizadas, APIs seguras sin intérprete de comandos y codificación contextual de salida.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-022</strong></td>
+            <td>
+              <strong>models</strong><br />
+              <code>models/user_model.py</code><br />
+              Línea: 85
+            </td>
+            <td>
+              Top 10: A04:2025, A07:2025<br />
+              API: API2:2023<br />
+              CWE: CWE-798
+            </td>
+            <td>
+              <strong>Posible Fallas de autenticación (A07:2025)</strong><br />
+              <code>new_user = User(username=username, password=password, email=email, admin=admin)</code>
+            </td>
+            <td>
+              Confianza: <strong>0.92</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-023</strong></td>
+            <td>
+              <strong>models</strong><br />
+              <code>models/user_model.py</code><br />
+              Línea: 97
+            </td>
+            <td>
+              Top 10: A07:2025<br />
+              API: API2:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Fallas de autenticación (A07:2025)</strong><br />
+              <code>@staticmethod</code>
+            </td>
+            <td>
+              Confianza: <strong>0.73</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-024</strong></td>
+            <td>
+              <strong>root-infra</strong><br />
+              <code>docker-compose.yaml</code><br />
+              Línea: 1
+            </td>
+            <td>
+              Top 10: —<br />
+              API: —<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Señal moderada sin evidencia suficiente para asignar categoría OWASP</strong><br />
+              <code>services:</code>
+            </td>
+            <td>
+              Confianza: <strong>0.41</strong><br />
+              Severidad: <span class="badge sev-Informativa">Informativa</span><br />
+              <small>Ninguna categoría superó su umbral calibrado; se marca como pendiente de revisión sin asignar categoría OWASP arbitraria.</small>
+            </td>
+            <td>
+              Realizar revisión manual o validación dinámica sobre este fragmento.<br />
+              <span class="badge">Pendiente de revision</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-025</strong></td>
+            <td>
+              <strong>root-infra</strong><br />
+              <code>Dockerfile</code><br />
+              Línea: 1
+            </td>
+            <td>
+              Top 10: A02:2025<br />
+              API: —<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Configuración de seguridad incorrecta (A02:2025)</strong><br />
+              <code>FROM python:3.11-alpine as builder</code>
+            </td>
+            <td>
+              Confianza: <strong>0.95</strong><br />
+              Severidad: <span class="badge sev-Media">Media</span><br />
+              <small>Expone superficies innecesarias, permisos elevados, cookies sin atributo Secure o trazas internas en producción. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Endurecer configuraciones (desactivar debug, restringir CORS, ejecutar contenedores como no-root y habilitar Secure/TLS).<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+          <tr>
+            <td><strong>VM-026</strong></td>
+            <td>
+              <strong>root-infra</strong><br />
+              <code>requirements.txt</code><br />
+              Línea: 1
+            </td>
+            <td>
+              Top 10: A03:2025<br />
+              API: —<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Fallas en la cadena de suministro de software (A03:2025)</strong><br />
+              <code>connexion[swagger-ui]==2.14.2</code>
+            </td>
+            <td>
+              Confianza: <strong>0.96</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Dependencias sin fijar versión, imágenes mutables o repositorios HTTP permiten comprometer artefactos de build. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Fijar versiones exactas/hashes en pom.xml, requirements.txt y Dockerfile; exigir repositorios HTTPS verificados.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    
+    <section>
+      <h2>4. Archivos Omitidos o Inválidos</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Archivo</th>
+            <th>Motivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><code>api_views/__init__.py</code></td>
+            <td>Archivo vacío</td>
+          </tr>
+          
+          <tr>
+            <td><code>database/__init__.py</code></td>
+            <td>Archivo vacío</td>
+          </tr>
+          
+          <tr>
+            <td><code>models/__init__.py</code></td>
+            <td>Archivo vacío</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </section>
+    
+  </div>
+</body>
+</html>

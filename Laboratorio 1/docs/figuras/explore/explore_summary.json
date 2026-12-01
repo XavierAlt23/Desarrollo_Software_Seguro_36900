@@ -1,0 +1,131 @@
+{
+  "train_rows": 498,
+  "train_cols": 21,
+  "train_vulnerable": 262,
+  "train_non_vulnerable": 236,
+  "quality_checks": {
+    "nulos_reales_nan": 0,
+    "codigos_vacios": 0,
+    "duplicados_exactos_code_hash": 0,
+    "inconsistencia_seguro_con_owasp": 0,
+    "inconsistencia_vuln_sin_owasp": 0,
+    "inconsistencia_seguro_con_cwe": 0,
+    "inconsistencia_vuln_sin_cwe": 0
+  },
+  "owasp_counts_train": {
+    "A05:2025": 93,
+    "A01:2025": 54,
+    "A04:2025": 30,
+    "A02:2025": 27,
+    "A08:2025": 17,
+    "API1:2023": 16,
+    "A03:2025": 15,
+    "A07:2025": 13,
+    "API8:2023": 13,
+    "API4:2023": 13,
+    "API2:2023": 13,
+    "API7:2023": 12
+  },
+  "languages_train": {
+    "python": {
+      "No vulnerable (0)": 117,
+      "Vulnerable (1)": 129,
+      "Total": 246,
+      "Porcentaje_%": 49.4
+    },
+    "java": {
+      "No vulnerable (0)": 104,
+      "Vulnerable (1)": 108,
+      "Total": 212,
+      "Porcentaje_%": 42.57
+    },
+    "config": {
+      "No vulnerable (0)": 15,
+      "Vulnerable (1)": 25,
+      "Total": 40,
+      "Porcentaje_%": 8.03
+    }
+  },
+  "source_composition_train": {
+    "OWASP BenchmarkJava v1.2": {
+      "No vulnerable (0)": 95,
+      "Vulnerable (1)": 79,
+      "Total": 174,
+      "Porcentaje_%": 34.94
+    },
+    "OWASP BenchmarkPython v0.1": {
+      "No vulnerable (0)": 107,
+      "Vulnerable (1)": 86,
+      "Total": 193,
+      "Porcentaje_%": 38.76
+    },
+    "VulnMiner Controlled Microservice Cases": {
+      "No vulnerable (0)": 32,
+      "Vulnerable (1)": 88,
+      "Total": 120,
+      "Porcentaje_%": 24.1
+    },
+    "erev0s/VAmPI": {
+      "No vulnerable (0)": 2,
+      "Vulnerable (1)": 9,
+      "Total": 11,
+      "Porcentaje_%": 2.21
+    }
+  },
+  "imbalance_ratio_max_min": 7.75,
+  "mean_positives_per_owasp_cat": 26.33,
+  "multilabel_both_standards_train": 54,
+  "length_lines_global": {
+    "grupo": "GLOBAL",
+    "n": 498,
+    "media": 35.54,
+    "mediana": 34.0,
+    "desv_estandar": 25.4,
+    "min": 2,
+    "q25": 13.25,
+    "q75": 47.0,
+    "max": 124,
+    "outliers_IQR": 11
+  },
+  "length_chars_global": {
+    "grupo": "GLOBAL",
+    "n": 498,
+    "media": 1156.07,
+    "mediana": 794.0,
+    "desv_estandar": 1075.9,
+    "min": 48,
+    "q25": 372.75,
+    "q75": 1618.25,
+    "max": 5203,
+    "outliers_IQR": 25
+  },
+  "partition_independence": [
+    {
+      "par_particiones": "train-val",
+      "solapamiento_code_hash": 0,
+      "solapamiento_origin_unit": 0,
+      "solapamiento_source_group": 0
+    },
+    {
+      "par_particiones": "train-test",
+      "solapamiento_code_hash": 0,
+      "solapamiento_origin_unit": 0,
+      "solapamiento_source_group": 0
+    },
+    {
+      "par_particiones": "val-test",
+      "solapamiento_code_hash": 0,
+      "solapamiento_origin_unit": 0,
+      "solapamiento_source_group": 0
+    }
+  ],
+  "exported_figures": [
+    "01_distribucion_categorias_owasp.png",
+    "02_vulnerables_vs_no_vulnerables.png",
+    "03_registros_por_lenguaje.png",
+    "04_frecuencia_patrones_sintacticos.png",
+    "05_desbalance_entre_clases.png",
+    "06_histograma_lineas.png",
+    "07_histograma_caracteres.png"
+  ]
+}

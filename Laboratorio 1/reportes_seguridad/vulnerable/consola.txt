@@ -1,0 +1,134 @@
+========================================
+VULNMINER - SECURITY SCAN
+========================================
+
+Proyecto: vulnerable
+Microservicios identificados: 3
+Archivos analizados: 7
+Archivos omitidos/invalidos: 0
+Hallazgos potenciales: 7 (Confirmados automaticamente: 0)
+
+----------------------------------------
+HALLAZGO 001 (VM-001)
+----------------------------------------
+Servicio: auth-service
+Archivo: auth-service/requirements.txt
+Linea: 1
+OWASP Top 10: A03:2025
+OWASP API: API4:2023
+CWE: No establecido
+Problema potencial:
+Posible Fallas en la cadena de suministro de software (A03:2025)
+Evidencia: fastapi==0.115.0
+Confianza del modelo: 0.99
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 002 (VM-002)
+----------------------------------------
+Servicio: auth-service
+Archivo: auth-service/app/auth.py
+Linea: 5
+OWASP Top 10: A07:2025
+OWASP API: API2:2023
+CWE: CWE-347
+Problema potencial:
+Posible Fallas de autenticación (A07:2025)
+Evidencia: claims = jwt.decode(token, options={"verify_signature": False})
+Confianza del modelo: 1.00
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 003 (VM-003)
+----------------------------------------
+Servicio: auth-service
+Archivo: auth-service/app/members.py
+Linea: 1
+OWASP Top 10: A01:2025
+OWASP API: API1:2023
+CWE: CWE-639
+Problema potencial:
+Posible Autorización incorrecta a nivel de objeto (API1:2023)
+Evidencia: @app.get('/api/v2/members/{member_id}')
+Confianza del modelo: 1.00
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 004 (VM-004)
+----------------------------------------
+Servicio: order-service
+Archivo: order-service/application.yml
+Linea: 3
+OWASP Top 10: A02:2025
+OWASP API: API8:2023
+CWE: CWE-209
+Problema potencial:
+Posible Configuración de seguridad incorrecta (API8:2023)
+Evidencia: include-stacktrace: always
+Confianza del modelo: 1.00
+Severidad estimada: Media
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 005 (VM-005)
+----------------------------------------
+Servicio: order-service
+Archivo: order-service/pom.xml
+Linea: 1
+OWASP Top 10: A03:2025
+OWASP API: API4:2023, API8:2023
+CWE: No establecido
+Problema potencial:
+Posible Fallas en la cadena de suministro de software (A03:2025)
+Evidencia: <project><artifactId>order-service</artifactId></project>
+Confianza del modelo: 0.98
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 006 (VM-006)
+----------------------------------------
+Servicio: order-service
+Archivo: order-service/src/main/java/com/acme/OrderController.java
+Linea: 2
+OWASP Top 10: A08:2025
+OWASP API: N/A
+CWE: CWE-502
+Problema potencial:
+Posible Fallas en la integridad del software o de los datos (A08:2025)
+Evidencia: import java.io.ObjectInputStream;
+Confianza del modelo: 1.00
+Severidad estimada: Critica
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 007 (VM-007)
+----------------------------------------
+Servicio: root-infra
+Archivo: docker-compose.yml
+Linea: 3
+OWASP Top 10: A02:2025, A03:2025
+OWASP API: API8:2023
+CWE: CWE-16
+Problema potencial:
+Posible Fallas en la cadena de suministro de software (A03:2025)
+Evidencia: image: acme/order:latest
+Confianza del modelo: 0.99
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+ADVERTENCIA DE ALCANCE
+----------------------------------------
+Los hallazgos reportados por VulnMiner son predicciones probabilísticas (hallazgos potenciales) que requieren verificación técnica o validación dinámica antes de considerarse vulnerabilidades confirmadas.
+La ausencia de hallazgos NO constituye garantía de seguridad: el modelo supervisado presenta limitaciones de generalización (F1 macro en test = 0.6710) y 8 de las 20 categorías OWASP permanecen declaradas como 'No evaluada' en v1.
+
+----------------------------------------
+REPORTES GENERADOS
+----------------------------------------
+reportes_seguridad/vulnerable/analisis.json
+reportes_seguridad/vulnerable/analisis.html
+========================================

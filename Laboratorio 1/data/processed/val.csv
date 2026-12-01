@@ -1,0 +1,3822 @@
+record_id,split,language,file_type,source_type,source_name,source_url,origin_unit,source_group,source_file,is_vulnerable,cwe_id,owasp_2025,owasp_api_2023,all_owasp_labels,primary_category,vulnerability_type,line_count,char_count,code_hash,code
+VM-0010,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest00658,fam_003_bj_BenchmarkTest00658,BenchmarkJava/BenchmarkTest00658.java,0,NONE,,,,NO_VULNERABLE,cwe_78_negative_trap,34,1164,dd639f670d4ba24cb1b3a1991f1e2353c7a71d694f221298ea7e411516953e44,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        app.support.SeparateClassRequest scr =
+                new app.support.SeparateClassRequest(request);
+        String param = scr.getTheParameter(""RequestHandler"");
+        if (param == null) param = """";
+
+        String bar;
+
+        
+        int num = 106;
+
+        bar = (7 * 18) + num > 200 ? ""This_should_always_happen"" : param;
+
+        String cmd = """";
+        String osName = System.getProperty(""os.name"");
+        if (osName.indexOf(""Windows"") != -1) {
+            cmd = app.support.Utils.getOSCommandString(""echo"");
+        }
+
+        Runtime r = Runtime.getRuntime();
+
+        try {
+            Process p = r.exec(cmd + bar);
+            app.support.Utils.printOSCommandResults(p, response);
+        } catch (IOException e) {
+            System.out.println(""Problem executing module - TestCase"");
+            response.getWriter()
+                    .println(org.owasp.esapi.ESAPI.encoder().encodeForHTML(e.getMessage()));
+            return;
+        }
+    }"
+VM-0099,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02563,fam_016_bj_BenchmarkTest02563,BenchmarkJava/BenchmarkTest02563.java,0,NONE,,,,NO_VULNERABLE,cwe_22_negative_trap,88,3317,62fb6be3540f1bef46031fd8fae6fce26443a7eac47f25ef0228d0d92920a4b2,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String queryString = request.getQueryString();
+        String paramval = ""RequestHandler"" + ""="";
+        int paramLoc = -1;
+        if (queryString != null) paramLoc = queryString.indexOf(paramval);
+        if (paramLoc == -1) {
+            response.getWriter()
+                    .println(
+                            ""getQueryString() couldn't find expected parameter '""
+                                    + ""RequestHandler""
+                                    + ""' in query string."");
+            return;
+        }
+
+        String param =
+                queryString.substring(
+                        paramLoc
+                                + paramval
+                                        .length()); 
+        
+        
+        
+        int ampersandLoc = queryString.indexOf(""&"", paramLoc);
+        if (ampersandLoc != -1) {
+            param = queryString.substring(paramLoc + paramval.length(), ampersandLoc);
+        }
+        param = java.net.URLDecoder.decode(param, ""UTF-8"");
+
+        String bar = doSomething(request, param);
+
+        String fileName = null;
+        java.io.FileOutputStream fos = null;
+
+        try {
+            fileName = app.support.Utils.TESTFILES_DIR + bar;
+
+            fos = new java.io.FileOutputStream(new java.io.File(fileName), false);
+            response.getWriter()
+                    .println(
+                            ""Now ready to write to file: ""
+                                    + org.owasp.esapi.ESAPI.encoder().encodeForHTML(fileName));
+
+        } catch (Exception e) {
+            System.out.println(""Couldn't open FileOutputStream on file: '"" + fileName + ""'"");
+            
+        } finally {
+            if (fos != null) {
+                try {
+                    fos.close();
+                    fos = null;
+                } catch (Exception e) {
+                    
+                }
+            }
+        }
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        
+        String a99746 = param; 
+        StringBuilder b99746 = new StringBuilder(a99746); 
+        b99746.append("" SafeStuff""); 
+        b99746.replace(
+                b99746.length() - ""Chars"".length(),
+                b99746.length(),
+                ""Chars""); 
+        java.util.HashMap<String, Object> map99746 = new java.util.HashMap<String, Object>();
+        map99746.put(""key99746"", b99746.toString()); 
+        String c99746 = (String) map99746.get(""key99746""); 
+        String d99746 = c99746.substring(0, c99746.length() - 1); 
+        String e99746 =
+                new String(
+                        org.apache.commons.codec.binary.Base64.decodeBase64(
+                                org.apache.commons.codec.binary.Base64.encodeBase64(
+                                        d99746.getBytes()))); 
+        String f99746 = e99746.split("" "")[0]; 
+        app.support.ThingInterface thing =
+                app.support.ThingFactory.createThing();
+        String g99746 = ""barbarians_at_the_gate""; 
+        String bar = thing.doSomething(g99746); 
+
+        return bar;
+    }"
+VM-0123,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02248,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest02248.java,0,NONE,,,,NO_VULNERABLE,cwe_614_negative_trap,51,1942,46bdea12de62506f53431f3335c48a0abcab559f05e42f070610c1acb04b7e51,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        java.util.Map<String, String[]> map = request.getParameterMap();
+        String param = """";
+        if (!map.isEmpty()) {
+            String[] values = map.get(""RequestHandler"");
+            if (values != null) param = values[0];
+        }
+
+        String bar = doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(true);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: true"");
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar = """";
+        if (param != null) bar = param.split("" "")[0];
+
+        return bar;
+    }"
+VM-0124,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest01605,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest01605.java,0,NONE,,,,NO_VULNERABLE,cwe_614_negative_trap,58,2252,33a96fadef9286705c108a5067d2ea57af167396dac6c7593e523c943b4cfba8,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String[] values = request.getParameterValues(""RequestHandler"");
+        String param;
+        if (values != null && values.length > 0) param = values[0];
+        else param = """";
+
+        String bar = new Test().doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(true);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: true"");
+    } 
+
+    private class Test {
+
+        public String doSomething(HttpServletRequest request, String param)
+                throws ServletException, IOException {
+
+            String bar = ""safe!"";
+            java.util.HashMap<String, Object> map97880 = new java.util.HashMap<String, Object>();
+            map97880.put(""keyA-97880"", ""a_Value""); 
+            map97880.put(""keyB-97880"", param); 
+            map97880.put(""keyC"", ""another_Value""); 
+            bar = (String) map97880.get(""keyB-97880""); 
+            bar = (String) map97880.get(""keyA-97880""); 
+
+            return bar;
+        }
+    } 
+}"
+VM-0125,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02066,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest02066.java,0,NONE,,,,NO_VULNERABLE,cwe_614_negative_trap,53,1995,d6e5f2d88b0853152210f9178b9f11ffe4ecdb94b8a11587d73ac1dc77c9b227,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = """";
+        java.util.Enumeration<String> headers = request.getHeaders(""RequestHandler"");
+
+        if (headers != null && headers.hasMoreElements()) {
+            param = headers.nextElement(); 
+        }
+
+        
+        param = java.net.URLDecoder.decode(param, ""UTF-8"");
+
+        String bar = doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(true);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: true"");
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar = org.apache.commons.lang.StringEscapeUtils.escapeHtml(param);
+
+        return bar;
+    }"
+VM-0126,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest01862,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest01862.java,0,NONE,,,,NO_VULNERABLE,cwe_614_negative_trap,55,2090,f2e85b8a65b1ee0086231df5a3f94cb16f10bc32798b6b53cd7cbc2d99487a4b,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        javax.servlet.http.Cookie[] theCookies = request.getCookies();
+
+        String param = ""noCookieValueSupplied"";
+        if (theCookies != null) {
+            for (javax.servlet.http.Cookie theCookie : theCookies) {
+                if (theCookie.getName().equals(""RequestHandler"")) {
+                    param = java.net.URLDecoder.decode(theCookie.getValue(), ""UTF-8"");
+                    break;
+                }
+            }
+        }
+
+        String bar = doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(true);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: true"");
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar = param;
+
+        return bar;
+    }"
+VM-0127,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest01062,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest01062.java,0,NONE,,,,NO_VULNERABLE,cwe_614_negative_trap,62,2273,7e4da62ea734ffbbcbcc00699f1130ee816b7b40c862b3879c1d22d3e5244126,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = """";
+        if (request.getHeader(""RequestHandler"") != null) {
+            param = request.getHeader(""RequestHandler"");
+        }
+
+        
+        param = java.net.URLDecoder.decode(param, ""UTF-8"");
+
+        String bar = new Test().doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(true);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: true"");
+    } 
+
+    private class Test {
+
+        public String doSomething(HttpServletRequest request, String param)
+                throws ServletException, IOException {
+
+            String bar = """";
+            if (param != null) {
+                bar =
+                        new String(
+                                org.apache.commons.codec.binary.Base64.decodeBase64(
+                                        org.apache.commons.codec.binary.Base64.encodeBase64(
+                                                param.getBytes())));
+            }
+
+            return bar;
+        }
+    } 
+}"
+VM-0128,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02607,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest02607.java,0,NONE,,,,NO_VULNERABLE,cwe_614_negative_trap,71,2742,73db0e6c64ea9c77edfe25e07cd1e50dbc46beaee65411da1556096c6960a942,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String queryString = request.getQueryString();
+        String paramval = ""RequestHandler"" + ""="";
+        int paramLoc = -1;
+        if (queryString != null) paramLoc = queryString.indexOf(paramval);
+        if (paramLoc == -1) {
+            response.getWriter()
+                    .println(
+                            ""getQueryString() couldn't find expected parameter '""
+                                    + ""RequestHandler""
+                                    + ""' in query string."");
+            return;
+        }
+
+        String param =
+                queryString.substring(
+                        paramLoc
+                                + paramval
+                                        .length()); 
+        
+        
+        
+        int ampersandLoc = queryString.indexOf(""&"", paramLoc);
+        if (ampersandLoc != -1) {
+            param = queryString.substring(paramLoc + paramval.length(), ampersandLoc);
+        }
+        param = java.net.URLDecoder.decode(param, ""UTF-8"");
+
+        String bar = doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(true);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: true"");
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        StringBuilder sbxyz75490 = new StringBuilder(param);
+        String bar = sbxyz75490.append(""_SafeStuff"").toString();
+
+        return bar;
+    }"
+VM-0129,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02143,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest02143.java,0,NONE,,,,NO_VULNERABLE,cwe_614_negative_trap,52,2085,515e88e212e7f2757e7ecee64918e5042326004fb7cc1f152693942a2f235bd4,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = request.getParameter(""RequestHandler"");
+        if (param == null) param = """";
+
+        String bar = doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(true);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: true"");
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar = ""safe!"";
+        java.util.HashMap<String, Object> map44285 = new java.util.HashMap<String, Object>();
+        map44285.put(""keyA-44285"", ""a_Value""); 
+        map44285.put(""keyB-44285"", param); 
+        map44285.put(""keyC"", ""another_Value""); 
+        bar = (String) map44285.get(""keyB-44285""); 
+        bar = (String) map44285.get(""keyA-44285""); 
+
+        return bar;
+    }"
+VM-0130,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest01523,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest01523.java,0,NONE,,,,NO_VULNERABLE,cwe_614_negative_trap,72,2985,6bd295452b61524664e9a091c263eb24d3dfc2c6afb55615bf5d1fd87785c1dd,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        app.support.SeparateClassRequest scr =
+                new app.support.SeparateClassRequest(request);
+        String param = scr.getTheParameter(""RequestHandler"");
+        if (param == null) param = """";
+
+        String bar = new Test().doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(true);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: true"");
+    } 
+
+    private class Test {
+
+        public String doSomething(HttpServletRequest request, String param)
+                throws ServletException, IOException {
+
+            
+            String a94015 = param; 
+            StringBuilder b94015 = new StringBuilder(a94015); 
+            b94015.append("" SafeStuff""); 
+            b94015.replace(
+                    b94015.length() - ""Chars"".length(),
+                    b94015.length(),
+                    ""Chars""); 
+            java.util.HashMap<String, Object> map94015 = new java.util.HashMap<String, Object>();
+            map94015.put(""key94015"", b94015.toString()); 
+            String c94015 = (String) map94015.get(""key94015""); 
+            String d94015 = c94015.substring(0, c94015.length() - 1); 
+            String e94015 =
+                    new String(
+                            org.apache.commons.codec.binary.Base64.decodeBase64(
+                                    org.apache.commons.codec.binary.Base64.encodeBase64(
+                                            d94015.getBytes()))); 
+            String f94015 = e94015.split("" "")[0]; 
+            app.support.ThingInterface thing =
+                    app.support.ThingFactory.createThing();
+            String bar = thing.doSomething(f94015); 
+
+            return bar;
+        }
+    } 
+}"
+VM-0131,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest00404,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest00404.java,0,NONE,,,,NO_VULNERABLE,cwe_614_negative_trap,45,1855,1563ce10f050097b1abfd7a620b0b2e72f4ededefeb330a3421ded030f2beba9,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = request.getParameter(""RequestHandler"");
+        if (param == null) param = """";
+
+        String bar = """";
+        if (param != null) {
+            bar =
+                    new String(
+                            org.apache.commons.codec.binary.Base64.decodeBase64(
+                                    org.apache.commons.codec.binary.Base64.encodeBase64(
+                                            param.getBytes())));
+        }
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(true);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: true"");
+    }"
+VM-0132,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest01524,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest01524.java,0,NONE,,,,NO_VULNERABLE,cwe_614_negative_trap,57,2024,02487d942804508f5d1bce31f12de07304bd68dca1bc552653f33076a3051b9e,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        app.support.SeparateClassRequest scr =
+                new app.support.SeparateClassRequest(request);
+        String param = scr.getTheParameter(""RequestHandler"");
+        if (param == null) param = """";
+
+        String bar = new Test().doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(true);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: true"");
+    } 
+
+    private class Test {
+
+        public String doSomething(HttpServletRequest request, String param)
+                throws ServletException, IOException {
+
+            String bar;
+
+            
+            int num = 106;
+
+            bar = (7 * 18) + num > 200 ? ""This_should_always_happen"" : param;
+
+            return bar;
+        }
+    } 
+}"
+VM-0133,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02710,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest02710.java,1,CWE-614,A02:2025,,A02:2025,A02:2025,cwe_614_positive,47,1864,71f875da16f52d3a32b1d870c50a925da23099702c84aef80738aa77e3455b85,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        app.support.SeparateClassRequest scr =
+                new app.support.SeparateClassRequest(request);
+        String param = scr.getTheValue(""RequestHandler"");
+
+        String bar = doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(false);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: false"");
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar = org.springframework.web.util.HtmlUtils.htmlEscape(param);
+
+        return bar;
+    }"
+VM-0134,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest00903,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest00903.java,1,CWE-614,A02:2025,,A02:2025,A02:2025,cwe_614_positive,58,2052,1fb3ce6891ebdd1c4558522076d74dba3ec18cd76923edda2d0ae5ab8e047252,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        app.support.SeparateClassRequest scr =
+                new app.support.SeparateClassRequest(request);
+        String param = scr.getTheValue(""RequestHandler"");
+
+        String bar;
+        String guess = ""ABC"";
+        char switchTarget = guess.charAt(1); 
+
+        
+        switch (switchTarget) {
+            case 'A':
+                bar = param;
+                break;
+            case 'B':
+                bar = ""bob"";
+                break;
+            case 'C':
+            case 'D':
+                bar = param;
+                break;
+            default:
+                bar = ""bob's your uncle"";
+                break;
+        }
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(false);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: false"");
+    }"
+VM-0135,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02142,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest02142.java,1,CWE-614,A02:2025,,A02:2025,A02:2025,cwe_614_positive,56,2060,2c2bcccc0c4e491ade29011249756974e654934c2ee88afaa6f94a9fd9293eb3,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = request.getParameter(""RequestHandler"");
+        if (param == null) param = """";
+
+        String bar = doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(false);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: false"");
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar = ""alsosafe"";
+        if (param != null) {
+            java.util.List<String> valuesList = new java.util.ArrayList<String>();
+            valuesList.add(""safe"");
+            valuesList.add(param);
+            valuesList.add(""moresafe"");
+
+            valuesList.remove(0); 
+
+            bar = valuesList.get(1); 
+        }
+
+        return bar;
+    }"
+VM-0136,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest01134,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest01134.java,1,CWE-614,A02:2025,,A02:2025,A02:2025,cwe_614_positive,70,2552,c522373445c565c9814ec7a2767c87e4ae17a5ed3bb2a4e4a2dd3f15ba537ea4,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = """";
+        java.util.Enumeration<String> names = request.getHeaderNames();
+        while (names.hasMoreElements()) {
+            String name = (String) names.nextElement();
+
+            if (app.support.Utils.commonHeaders.contains(name)) {
+                continue; 
+            }
+
+            java.util.Enumeration<String> values = request.getHeaders(name);
+            if (values != null && values.hasMoreElements()) {
+                param = name; 
+                
+                break;
+            }
+        }
+        
+
+        String bar = new Test().doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(false);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: false"");
+    } 
+
+    private class Test {
+
+        public String doSomething(HttpServletRequest request, String param)
+                throws ServletException, IOException {
+
+            String bar = ""safe!"";
+            java.util.HashMap<String, Object> map9728 = new java.util.HashMap<String, Object>();
+            map9728.put(""keyA-9728"", ""a-Value""); 
+            map9728.put(""keyB-9728"", param); 
+            map9728.put(""keyC"", ""another-Value""); 
+            bar = (String) map9728.get(""keyB-9728""); 
+
+            return bar;
+        }
+    } 
+}"
+VM-0137,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02339,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest02339.java,1,CWE-614,A02:2025,,A02:2025,A02:2025,cwe_614_positive,70,2603,aef917e3a5ca049ea88fbbc415b79be9b13af9e24c1a506c50725ad953dc90ee,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = """";
+        boolean flag = true;
+        java.util.Enumeration<String> names = request.getParameterNames();
+        while (names.hasMoreElements() && flag) {
+            String name = (String) names.nextElement();
+            String[] values = request.getParameterValues(name);
+            if (values != null) {
+                for (int i = 0; i < values.length && flag; i++) {
+                    String value = values[i];
+                    if (value.equals(""RequestHandler"")) {
+                        param = name;
+                        flag = false;
+                    }
+                }
+            }
+        }
+
+        String bar = doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(false);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: false"");
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar = ""alsosafe"";
+        if (param != null) {
+            java.util.List<String> valuesList = new java.util.ArrayList<String>();
+            valuesList.add(""safe"");
+            valuesList.add(param);
+            valuesList.add(""moresafe"");
+
+            valuesList.remove(0); 
+
+            bar = valuesList.get(1); 
+        }
+
+        return bar;
+    }"
+VM-0138,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest01281,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest01281.java,1,CWE-614,A02:2025,,A02:2025,A02:2025,cwe_614_positive,51,1860,f418cee3120cdeda25478f30ba3e791c2dd73bc933f58ce920b40708228679bf,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = request.getParameter(""RequestHandler"");
+        if (param == null) param = """";
+
+        String bar = new Test().doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(false);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: false"");
+    } 
+
+    private class Test {
+
+        public String doSomething(HttpServletRequest request, String param)
+                throws ServletException, IOException {
+
+            String bar = """";
+            if (param != null) bar = param.split("" "")[0];
+
+            return bar;
+        }
+    } 
+}"
+VM-0139,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest01185,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest01185.java,1,CWE-614,A02:2025,,A02:2025,A02:2025,cwe_614_positive,67,2338,7fbbb6b573d1f5ba09fdee2c2283d67a89288c6232bcc47d7af963d04e951676,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = """";
+        java.util.Enumeration<String> headers = request.getHeaders(""RequestHandler"");
+
+        if (headers != null && headers.hasMoreElements()) {
+            param = headers.nextElement(); 
+        }
+
+        
+        param = java.net.URLDecoder.decode(param, ""UTF-8"");
+
+        String bar = new Test().doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(false);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: false"");
+    } 
+
+    private class Test {
+
+        public String doSomething(HttpServletRequest request, String param)
+                throws ServletException, IOException {
+
+            String bar = """";
+            if (param != null) {
+                java.util.List<String> valuesList = new java.util.ArrayList<String>();
+                valuesList.add(""safe"");
+                valuesList.add(param);
+                valuesList.add(""moresafe"");
+
+                valuesList.remove(0); 
+
+                bar = valuesList.get(0); 
+            }
+
+            return bar;
+        }
+    } 
+}"
+VM-0140,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest00566,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest00566.java,1,CWE-614,A02:2025,,A02:2025,A02:2025,cwe_614_positive,54,2197,7577f6d1bb33c5f2e549e22a34fb0d3eff9fe775c025d05104a525785095f6a8,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = """";
+        boolean flag = true;
+        java.util.Enumeration<String> names = request.getParameterNames();
+        while (names.hasMoreElements() && flag) {
+            String name = (String) names.nextElement();
+            String[] values = request.getParameterValues(name);
+            if (values != null) {
+                for (int i = 0; i < values.length && flag; i++) {
+                    String value = values[i];
+                    if (value.equals(""RequestHandler"")) {
+                        param = name;
+                        flag = false;
+                    }
+                }
+            }
+        }
+
+        app.support.ThingInterface thing =
+                app.support.ThingFactory.createThing();
+        String bar = thing.doSomething(param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(false);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: false"");
+    }"
+VM-0141,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest00087,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest00087.java,1,CWE-614,A02:2025,,A02:2025,A02:2025,cwe_614_positive,54,2202,99806f0be4f5f94ac5c2a58783982d2e44b9b6939f826c71134083586d77b774,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        javax.servlet.http.Cookie[] theCookies = request.getCookies();
+
+        String param = ""noCookieValueSupplied"";
+        if (theCookies != null) {
+            for (javax.servlet.http.Cookie theCookie : theCookies) {
+                if (theCookie.getName().equals(""RequestHandler"")) {
+                    param = java.net.URLDecoder.decode(theCookie.getValue(), ""UTF-8"");
+                    break;
+                }
+            }
+        }
+
+        String bar = """";
+        if (param != null) {
+            bar =
+                    new String(
+                            org.apache.commons.codec.binary.Base64.decodeBase64(
+                                    org.apache.commons.codec.binary.Base64.encodeBase64(
+                                            param.getBytes())));
+        }
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(false);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: false"");
+    }"
+VM-0142,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest00300,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest00300.java,1,CWE-614,A02:2025,,A02:2025,A02:2025,cwe_614_positive,52,2053,2f530f50574c36cc5afab08c8a108bbee1db4e81e87179a93ee7689cb28cad5c,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = """";
+        java.util.Enumeration<String> headers = request.getHeaders(""RequestHandler"");
+
+        if (headers != null && headers.hasMoreElements()) {
+            param = headers.nextElement(); 
+        }
+
+        
+        param = java.net.URLDecoder.decode(param, ""UTF-8"");
+
+        String bar = """";
+        if (param != null) {
+            bar =
+                    new String(
+                            org.apache.commons.codec.binary.Base64.decodeBase64(
+                                    org.apache.commons.codec.binary.Base64.encodeBase64(
+                                            param.getBytes())));
+        }
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(false);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: false"");
+    }"
+VM-0143,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest01061,fam_026_bj_BenchmarkTest02248,BenchmarkJava/BenchmarkTest01061.java,1,CWE-614,A02:2025,,A02:2025,A02:2025,cwe_614_positive,62,2259,7e4773277d4ef7c62af3c96ac7f9598890c4c1a9196c6da51a234dd95ef97a56,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = """";
+        if (request.getHeader(""RequestHandler"") != null) {
+            param = request.getHeader(""RequestHandler"");
+        }
+
+        
+        param = java.net.URLDecoder.decode(param, ""UTF-8"");
+
+        String bar = new Test().doSomething(request, param);
+
+        byte[] input = new byte[1000];
+        String str = ""?"";
+        Object inputParam = param;
+        if (inputParam instanceof String) str = ((String) inputParam);
+        if (inputParam instanceof java.io.InputStream) {
+            int i = ((java.io.InputStream) inputParam).read(input);
+            if (i == -1) {
+                response.getWriter()
+                        .println(
+                                ""This input source requires a POST, not a GET. Incompatible UI for the InputStream source."");
+                return;
+            }
+            str = new String(input, 0, i);
+        }
+        if ("""".equals(str)) str = ""No cookie value supplied"";
+        javax.servlet.http.Cookie cookie = new javax.servlet.http.Cookie(""SomeCookie"", str);
+
+        cookie.setSecure(false);
+        cookie.setHttpOnly(true);
+        cookie.setPath(request.getRequestURI()); 
+        
+        response.addCookie(cookie);
+
+        response.getWriter()
+                .println(
+                        ""Created cookie: 'SomeCookie': with value: '""
+                                + org.owasp.esapi.ESAPI.encoder().encodeForHTML(str)
+                                + ""' and secure flag set to: false"");
+    } 
+
+    private class Test {
+
+        public String doSomething(HttpServletRequest request, String param)
+                throws ServletException, IOException {
+
+            String bar = param;
+            if (param != null && param.length() > 1) {
+                StringBuilder sbxyz37461 = new StringBuilder(param);
+                bar =
+                        sbxyz37461
+                                .replace(param.length() - ""Z"".length(), param.length(), ""Z"")
+                                .toString();
+            }
+
+            return bar;
+        }
+    } 
+}"
+VM-0145,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest00932,fam_028_bj_BenchmarkTest00932,BenchmarkJava/BenchmarkTest00932.java,0,NONE,,,,NO_VULNERABLE,cwe_89_negative_trap,65,2742,cab269f22dc9e2ce3620d0cc6ad50eceb40d7dd8f62491e618bcd8cbe64a043a,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        app.support.SeparateClassRequest scr =
+                new app.support.SeparateClassRequest(request);
+        String param = scr.getTheValue(""RequestHandler"");
+
+        String bar;
+        String guess = ""ABC"";
+        char switchTarget = guess.charAt(1); 
+
+        
+        switch (switchTarget) {
+            case 'A':
+                bar = param;
+                break;
+            case 'B':
+                bar = ""bob"";
+                break;
+            case 'C':
+            case 'D':
+                bar = param;
+                break;
+            default:
+                bar = ""bob's your uncle"";
+                break;
+        }
+
+        String sql = ""SELECT * from USERS where USERNAME='foo' and PASSWORD='"" + bar + ""'"";
+        try {
+            java.util.List<String> results =
+                    app.support.DatabaseHelper.JDBCtemplate.query(
+                            sql,
+                            new org.springframework.jdbc.core.RowMapper<String>() {
+                                @Override
+                                public String mapRow(java.sql.ResultSet rs, int rowNum)
+                                        throws java.sql.SQLException {
+                                    try {
+                                        return rs.getString(""USERNAME"");
+                                    } catch (java.sql.SQLException e) {
+                                        if (app.support.DatabaseHelper
+                                                .hideSQLErrors) {
+                                            return ""Error processing query."";
+                                        } else throw e;
+                                    }
+                                }
+                            });
+            response.getWriter().println(""Your results are: "");
+
+            for (String s : results) {
+                response.getWriter()
+                        .println(org.owasp.esapi.ESAPI.encoder().encodeForHTML(s) + ""<br>"");
+            }
+        } catch (org.springframework.dao.EmptyResultDataAccessException e) {
+            response.getWriter()
+                    .println(
+                            ""No results returned for query: ""
+                                    + org.owasp.esapi.ESAPI.encoder().encodeForHTML(sql));
+        } catch (org.springframework.dao.DataAccessException e) {
+            if (app.support.DatabaseHelper.hideSQLErrors) {
+                response.getWriter().println(""Error processing request."");
+            } else throw new ServletException(e);
+        }
+    }"
+VM-0146,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest00197,fam_028_bj_BenchmarkTest00932,BenchmarkJava/BenchmarkTest00197.java,0,NONE,,,,NO_VULNERABLE,cwe_89_negative_trap,60,2660,5c6d480ff859a66bd3d5bea887bd95f54e4d99735a6dc3da52fced1192a42f17,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = """";
+        if (request.getHeader(""RequestHandler"") != null) {
+            param = request.getHeader(""RequestHandler"");
+        }
+
+        
+        param = java.net.URLDecoder.decode(param, ""UTF-8"");
+
+        String bar = ""alsosafe"";
+        if (param != null) {
+            java.util.List<String> valuesList = new java.util.ArrayList<String>();
+            valuesList.add(""safe"");
+            valuesList.add(param);
+            valuesList.add(""moresafe"");
+
+            valuesList.remove(0); 
+
+            bar = valuesList.get(1); 
+        }
+
+        String sql = ""SELECT * from USERS where USERNAME='foo' and PASSWORD='"" + bar + ""'"";
+        try {
+            java.util.List<String> results =
+                    app.support.DatabaseHelper.JDBCtemplate.query(
+                            sql,
+                            new org.springframework.jdbc.core.RowMapper<String>() {
+                                @Override
+                                public String mapRow(java.sql.ResultSet rs, int rowNum)
+                                        throws java.sql.SQLException {
+                                    try {
+                                        return rs.getString(""USERNAME"");
+                                    } catch (java.sql.SQLException e) {
+                                        if (app.support.DatabaseHelper
+                                                .hideSQLErrors) {
+                                            return ""Error processing query."";
+                                        } else throw e;
+                                    }
+                                }
+                            });
+            response.getWriter().println(""Your results are: "");
+
+            for (String s : results) {
+                response.getWriter()
+                        .println(org.owasp.esapi.ESAPI.encoder().encodeForHTML(s) + ""<br>"");
+            }
+        } catch (org.springframework.dao.EmptyResultDataAccessException e) {
+            response.getWriter()
+                    .println(
+                            ""No results returned for query: ""
+                                    + org.owasp.esapi.ESAPI.encoder().encodeForHTML(sql));
+        } catch (org.springframework.dao.DataAccessException e) {
+            if (app.support.DatabaseHelper.hideSQLErrors) {
+                response.getWriter().println(""Error processing request."");
+            } else throw new ServletException(e);
+        }
+    }"
+VM-0149,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02539,fam_031_bj_BenchmarkTest02539,BenchmarkJava/BenchmarkTest02539.java,0,NONE,,,,NO_VULNERABLE,cwe_89_negative_trap,67,2997,1ac957a2c266dd669c02e3c276adf728b67abd6aedd5052670f3e79e49c2a7d3,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String[] values = request.getParameterValues(""RequestHandler"");
+        String param;
+        if (values != null && values.length > 0) param = values[0];
+        else param = """";
+
+        String bar = doSomething(request, param);
+
+        String sql = ""SELECT  * from USERS where USERNAME='foo' and PASSWORD='"" + bar + ""'"";
+        try {
+            org.springframework.jdbc.support.rowset.SqlRowSet results =
+                    app.support.DatabaseHelper.JDBCtemplate.queryForRowSet(sql);
+            response.getWriter().println(""Your results are: "");
+
+            while (results.next()) {
+                response.getWriter()
+                        .println(
+                                org.owasp
+                                                .esapi
+                                                .ESAPI
+                                                .encoder()
+                                                .encodeForHTML(results.getString(""USERNAME""))
+                                        + "" "");
+            }
+        } catch (org.springframework.dao.EmptyResultDataAccessException e) {
+            response.getWriter()
+                    .println(
+                            ""No results returned for query: ""
+                                    + org.owasp.esapi.ESAPI.encoder().encodeForHTML(sql));
+        } catch (org.springframework.dao.DataAccessException e) {
+            if (app.support.DatabaseHelper.hideSQLErrors) {
+                response.getWriter().println(""Error processing request."");
+            } else throw new ServletException(e);
+        }
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        
+        String a9290 = param; 
+        StringBuilder b9290 = new StringBuilder(a9290); 
+        b9290.append("" SafeStuff""); 
+        b9290.replace(
+                b9290.length() - ""Chars"".length(),
+                b9290.length(),
+                ""Chars""); 
+        java.util.HashMap<String, Object> map9290 = new java.util.HashMap<String, Object>();
+        map9290.put(""key9290"", b9290.toString()); 
+        String c9290 = (String) map9290.get(""key9290""); 
+        String d9290 = c9290.substring(0, c9290.length() - 1); 
+        String e9290 =
+                new String(
+                        org.apache.commons.codec.binary.Base64.decodeBase64(
+                                org.apache.commons.codec.binary.Base64.encodeBase64(
+                                        d9290.getBytes()))); 
+        String f9290 = e9290.split("" "")[0]; 
+        app.support.ThingInterface thing =
+                app.support.ThingFactory.createThing();
+        String g9290 = ""barbarians_at_the_gate""; 
+        String bar = thing.doSomething(g9290); 
+
+        return bar;
+    }"
+VM-0151,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02456,fam_032_bj_BenchmarkTest02456,BenchmarkJava/BenchmarkTest02456.java,0,NONE,,,,NO_VULNERABLE,cwe_89_negative_trap,37,1389,db0e5f5d6099fc58271a67a4c02c50e202dfdc727481ecdaf1b8304a501b77d4,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        app.support.SeparateClassRequest scr =
+                new app.support.SeparateClassRequest(request);
+        String param = scr.getTheParameter(""RequestHandler"");
+        if (param == null) param = """";
+
+        String bar = doSomething(request, param);
+
+        String sql = ""INSERT INTO users (username, password) VALUES ('foo','"" + bar + ""')"";
+
+        try {
+            java.sql.Statement statement =
+                    app.support.DatabaseHelper.getSqlStatement();
+            int count = statement.executeUpdate(sql, new String[] {""USERNAME"", ""PASSWORD""});
+            app.support.DatabaseHelper.outputUpdateComplete(sql, response);
+        } catch (java.sql.SQLException e) {
+            if (app.support.DatabaseHelper.hideSQLErrors) {
+                response.getWriter().println(""Error processing request."");
+            } else throw new ServletException(e);
+        }
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar;
+
+        
+        int num = 86;
+        if ((7 * 42) - num > 200) bar = ""This_should_always_happen"";
+        else bar = param;
+
+        return bar;
+    }"
+VM-0160,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest00203,fam_037_bj_BenchmarkTest00203,BenchmarkJava/BenchmarkTest00203.java,1,CWE-89,A05:2025,,A05:2025,A05:2025,cwe_89_positive,32,1170,7d2681e90a590f95205854ce9057fe01e38d637b464d906ec7cfff2b43facd5c,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = """";
+        if (request.getHeader(""RequestHandler"") != null) {
+            param = request.getHeader(""RequestHandler"");
+        }
+
+        
+        param = java.net.URLDecoder.decode(param, ""UTF-8"");
+
+        String bar;
+
+        
+        int num = 106;
+
+        bar = (7 * 42) - num > 200 ? ""This should never happen"" : param;
+
+        String sql = ""INSERT INTO users (username, password) VALUES ('foo','"" + bar + ""')"";
+
+        try {
+            java.sql.Statement statement =
+                    app.support.DatabaseHelper.getSqlStatement();
+            int count = statement.executeUpdate(sql, new String[] {""USERNAME"", ""PASSWORD""});
+            app.support.DatabaseHelper.outputUpdateComplete(sql, response);
+        } catch (java.sql.SQLException e) {
+            if (app.support.DatabaseHelper.hideSQLErrors) {
+                response.getWriter().println(""Error processing request."");
+            } else throw new ServletException(e);
+        }
+    }"
+VM-0164,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest01396,fam_032_bj_BenchmarkTest02456,BenchmarkJava/BenchmarkTest01396.java,1,CWE-89,A05:2025,,A05:2025,A05:2025,cwe_89_positive,40,1491,ca2eab7d42141981d7db406a06e52267a915931502a70e11a19cb3f86d24b48b,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        java.util.Map<String, String[]> map = request.getParameterMap();
+        String param = """";
+        if (!map.isEmpty()) {
+            String[] values = map.get(""RequestHandler"");
+            if (values != null) param = values[0];
+        }
+
+        String bar = new Test().doSomething(request, param);
+
+        String sql = ""INSERT INTO users (username, password) VALUES ('foo','"" + bar + ""')"";
+
+        try {
+            java.sql.Statement statement =
+                    app.support.DatabaseHelper.getSqlStatement();
+            int count = statement.executeUpdate(sql, new String[] {""USERNAME"", ""PASSWORD""});
+            app.support.DatabaseHelper.outputUpdateComplete(sql, response);
+        } catch (java.sql.SQLException e) {
+            if (app.support.DatabaseHelper.hideSQLErrors) {
+                response.getWriter().println(""Error processing request."");
+            } else throw new ServletException(e);
+        }
+    } 
+
+    private class Test {
+
+        public String doSomething(HttpServletRequest request, String param)
+                throws ServletException, IOException {
+
+            app.support.ThingInterface thing =
+                    app.support.ThingFactory.createThing();
+            String bar = thing.doSomething(param);
+
+            return bar;
+        }
+    } 
+}"
+VM-0168,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02537,fam_041_bj_BenchmarkTest02537,BenchmarkJava/BenchmarkTest02537.java,1,CWE-89,A05:2025,,A05:2025,A05:2025,cwe_89_positive,42,1583,eb9fa7deae48ddd8262af6d57745594378fc7de6fedf4f39855bf86766300668,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String[] values = request.getParameterValues(""RequestHandler"");
+        String param;
+        if (values != null && values.length > 0) param = values[0];
+        else param = """";
+
+        String bar = doSomething(request, param);
+
+        try {
+            String sql = ""SELECT * from USERS where USERNAME='foo' and PASSWORD='"" + bar + ""'"";
+
+            app.support.DatabaseHelper.JDBCtemplate.batchUpdate(sql);
+            response.getWriter()
+                    .println(
+                            ""No results can be displayed for query: ""
+                                    + org.owasp.esapi.ESAPI.encoder().encodeForHTML(sql)
+                                    + ""<br>""
+                                    + "" because the Spring batchUpdate method doesn't return results."");
+            
+            
+        } catch (org.springframework.dao.DataAccessException e) {
+            if (app.support.DatabaseHelper.hideSQLErrors) {
+                response.getWriter().println(""Error processing request."");
+            } else throw new ServletException(e);
+        }
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar;
+
+        
+        int num = 196;
+        if ((500 / 42) + num > 200) bar = param;
+        else bar = ""This should never happen"";
+
+        return bar;
+    }"
+VM-0171,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02356,fam_041_bj_BenchmarkTest02537,BenchmarkJava/BenchmarkTest02356.java,1,CWE-89,A05:2025,,A05:2025,A05:2025,cwe_89_positive,53,2008,57036c3fc3071f485add40daafea2bd476fa33d78cc5d6092ba5d467cfa09927,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = """";
+        boolean flag = true;
+        java.util.Enumeration<String> names = request.getParameterNames();
+        while (names.hasMoreElements() && flag) {
+            String name = (String) names.nextElement();
+            String[] values = request.getParameterValues(name);
+            if (values != null) {
+                for (int i = 0; i < values.length && flag; i++) {
+                    String value = values[i];
+                    if (value.equals(""RequestHandler"")) {
+                        param = name;
+                        flag = false;
+                    }
+                }
+            }
+        }
+
+        String bar = doSomething(request, param);
+
+        try {
+            String sql = ""SELECT * from USERS where USERNAME='foo' and PASSWORD='"" + bar + ""'"";
+
+            app.support.DatabaseHelper.JDBCtemplate.execute(sql);
+            response.getWriter()
+                    .println(
+                            ""No results can be displayed for query: ""
+                                    + org.owasp.esapi.ESAPI.encoder().encodeForHTML(sql)
+                                    + ""<br>""
+                                    + "" because the Spring execute method doesn't return results."");
+
+        } catch (org.springframework.dao.DataAccessException e) {
+            if (app.support.DatabaseHelper.hideSQLErrors) {
+                response.getWriter().println(""Error processing request."");
+            } else throw new ServletException(e);
+        }
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar;
+
+        
+        int num = 196;
+        if ((500 / 42) + num > 200) bar = param;
+        else bar = ""This should never happen"";
+
+        return bar;
+    }"
+VM-0173,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest01631,fam_032_bj_BenchmarkTest02456,BenchmarkJava/BenchmarkTest01631.java,1,CWE-89,A05:2025,,A05:2025,A05:2025,cwe_89_positive,41,1441,c9863ff47e0c08b72f9514e5a793ddcc081dbc314c70102d7ceca6ec59b968fa,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String[] values = request.getParameterValues(""RequestHandler"");
+        String param;
+        if (values != null && values.length > 0) param = values[0];
+        else param = """";
+
+        String bar = new Test().doSomething(request, param);
+
+        String sql = ""INSERT INTO users (username, password) VALUES ('foo','"" + bar + ""')"";
+
+        try {
+            java.sql.Statement statement =
+                    app.support.DatabaseHelper.getSqlStatement();
+            int count = statement.executeUpdate(sql, new String[] {""USERNAME"", ""PASSWORD""});
+            app.support.DatabaseHelper.outputUpdateComplete(sql, response);
+        } catch (java.sql.SQLException e) {
+            if (app.support.DatabaseHelper.hideSQLErrors) {
+                response.getWriter().println(""Error processing request."");
+            } else throw new ServletException(e);
+        }
+    } 
+
+    private class Test {
+
+        public String doSomething(HttpServletRequest request, String param)
+                throws ServletException, IOException {
+
+            String bar;
+
+            
+            int num = 196;
+            if ((500 / 42) + num > 200) bar = param;
+            else bar = ""This should never happen"";
+
+            return bar;
+        }
+    } 
+}"
+VM-0241,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02129,fam_058_bj_BenchmarkTest02129,BenchmarkJava/BenchmarkTest02129.java,1,CWE-79,A05:2025,,A05:2025,A05:2025,cwe_79_positive,22,776,993fc44c21b3ba01eb0c190e2895e3236e648d7099ae9524da4d55f0ec831a19,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = request.getParameter(""RequestHandler"");
+        if (param == null) param = """";
+
+        String bar = doSomething(request, param);
+
+        response.setHeader(""X-module-Protection"", ""0"");
+        Object[] obj = {""a"", bar};
+        response.getWriter().printf(java.util.Locale.US, ""Formatted like: %1$s and %2$s."", obj);
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        String bar = """";
+        if (param != null) bar = param.split("" "")[0];
+
+        return bar;
+    }"
+VM-0244,val,java,source_code,public_benchmark,OWASP BenchmarkJava v1.2,https://github.com/OWASP-Benchmark/BenchmarkJava,bj_BenchmarkTest02126,fam_059_bj_BenchmarkTest02126,BenchmarkJava/BenchmarkTest02126.java,1,CWE-79,A05:2025,,A05:2025,A05:2025,cwe_79_positive,40,1627,a4cd9773f0b093da1b6232490fd816b56f7b412af14eeec93d244c6527e71869,"public void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        response.setContentType(""text/html;charset=UTF-8"");
+
+        String param = request.getParameter(""RequestHandler"");
+        if (param == null) param = """";
+
+        String bar = doSomething(request, param);
+
+        response.setHeader(""X-module-Protection"", ""0"");
+        response.getWriter().print(bar);
+    } 
+
+    private static String doSomething(HttpServletRequest request, String param)
+            throws ServletException, IOException {
+
+        
+        String a64181 = param; 
+        StringBuilder b64181 = new StringBuilder(a64181); 
+        b64181.append("" SafeStuff""); 
+        b64181.replace(
+                b64181.length() - ""Chars"".length(),
+                b64181.length(),
+                ""Chars""); 
+        java.util.HashMap<String, Object> map64181 = new java.util.HashMap<String, Object>();
+        map64181.put(""key64181"", b64181.toString()); 
+        String c64181 = (String) map64181.get(""key64181""); 
+        String d64181 = c64181.substring(0, c64181.length() - 1); 
+        String e64181 =
+                new String(
+                        org.apache.commons.codec.binary.Base64.decodeBase64(
+                                org.apache.commons.codec.binary.Base64.encodeBase64(
+                                        d64181.getBytes()))); 
+        String f64181 = e64181.split("" "")[0]; 
+        app.support.ThingInterface thing =
+                app.support.ThingFactory.createThing();
+        String bar = thing.doSomething(f64181); 
+
+        return bar;
+    }"
+VM-0252,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00350,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest00350.py,0,NONE,,,,NO_VULNERABLE,cwe_78_negative_trap,42,941,2bc9ba2e700a7d101637a3681dbe8f9e2cc868b3a4c93fe44873645074c05bf3,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import helpers.separate_request
+		
+		wrapped = helpers.separate_request.request_wrapper(request)
+		param = wrapped.get_form_parameter(""RequestHandler"")
+		if not param:
+			param = """"
+
+		map11630 = {}
+		map11630['keyA-11630'] = 'a-Value'
+		map11630['keyB-11630'] = param
+		map11630['keyC'] = 'another-Value'
+		bar = ""safe!""
+		bar = map11630['keyB-11630']
+		bar = map11630['keyA-11630']
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0253,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00512,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest00512.py,0,NONE,,,,NO_VULNERABLE,cwe_78_negative_trap,40,922,2ad1a1c66f1328d4b15950ef84a9c98ad3948ff89ccde4ffbdd3e56ddcc002c8,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = request.headers.get(""RequestHandler"")
+		if not param:
+		    param = """"
+
+		import configparser
+		
+		bar = 'safe!'
+		conf41882 = configparser.ConfigParser()
+		conf41882.add_section('section41882')
+		conf41882.set('section41882', 'keyA-41882', 'a_Value')
+		conf41882.set('section41882', 'keyB-41882', param)
+		bar = conf41882.get('section41882', 'keyA-41882')
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0254,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest01098,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest01098.py,0,NONE,,,,NO_VULNERABLE,cwe_78_negative_trap,37,749,343bc78d4b13596fbc69244afff4f67c4f28b8cf2dd018754c4145170235f435,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		parts = request.path.split(""/"")
+		param = parts[1]
+		if not param:
+			param = """"
+
+		string29419 = 'help'
+		string29419 += param
+		string29419 += 'snapes on a plane'
+		bar = string29419[4:-17]
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0255,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00736,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest00736.py,0,NONE,,,,NO_VULNERABLE,cwe_78_negative_trap,39,832,f9c2ad59d270ab51b5cb556acbe46a78f92c41e59c668ebdb7da0f5f2cd7e574,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = request.args.get(""RequestHandler"")
+		if not param:
+			param = """"
+
+		map81232 = {}
+		map81232['keyA-81232'] = 'a-Value'
+		map81232['keyB-81232'] = param
+		map81232['keyC'] = 'another-Value'
+		bar = ""safe!""
+		bar = map81232['keyB-81232']
+		bar = map81232['keyA-81232']
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0256,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest01097,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest01097.py,0,NONE,,,,NO_VULNERABLE,cwe_78_negative_trap,39,738,c884d00f795569e046326ebf0a960f257b31ec3cfbb965d6e5f85bada94b64b6,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		parts = request.path.split(""/"")
+		param = parts[1]
+		if not param:
+			param = """"
+
+		num = 86
+		
+		if 7 * 42 - num > 200:
+			bar = 'This_should_always_happen'
+		else:
+			bar = param
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0257,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00900,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest00900.py,0,NONE,,,,NO_VULNERABLE,cwe_78_negative_trap,43,1026,6e650b60f0900b601f2763e5fb092f44eb9850721204f0fd1ee0f055dbcf55e8,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import helpers.separate_request
+		
+		wrapped = helpers.separate_request.request_wrapper(request)
+		param = wrapped.get_query_parameter(""RequestHandler"")
+		if not param:
+			param = """"
+
+		import configparser
+		
+		bar = 'safe!'
+		conf10363 = configparser.ConfigParser()
+		conf10363.add_section('section10363')
+		conf10363.set('section10363', 'keyA-10363', 'a_Value')
+		conf10363.set('section10363', 'keyB-10363', param)
+		bar = conf10363.get('section10363', 'keyA-10363')
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0258,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest01173,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest01173.py,0,NONE,,,,NO_VULNERABLE,cwe_78_negative_trap,35,805,b3dd642117d4ed59eb9d434e1a7b36ee8ddba52037e829252c881d1b36c712a7,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import helpers.separate_request
+		scr = helpers.separate_request.request_wrapper(request)
+		param = scr.get_safe_value(""RequestHandler"")
+
+		import base64
+		tmp = base64.b64encode(param.encode('utf-8'))
+		bar = base64.b64decode(tmp).decode('utf-8')
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0260,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00606,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest00606.py,1,CWE-78,A05:2025,,A05:2025,A05:2025,cwe_78_positive,35,676,1db1526781d3fc4bed4b85c40d44c3037bacb5807f3727e2bae4687405aa9838,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = """"
+		headers = request.headers.getlist(""RequestHandler"")
+		
+		if headers:
+			param = headers[0]
+
+		bar = param
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0263,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00167,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest00167.py,1,CWE-78,A05:2025,,A05:2025,A05:2025,cwe_78_positive,37,756,bdf9869b0f8383ae565247ac0c89ea831f06d84e44be1b680ed8c254308eace7,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = request.form.get(""RequestHandler"")
+		if not param:
+			param = """"
+
+		TestParam = ""This should never happen""
+		if 'should' not in TestParam:
+			bar = ""Ifnot case passed""
+		else:
+			bar = param
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0264,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00166,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest00166.py,1,CWE-78,A05:2025,,A05:2025,A05:2025,cwe_78_positive,37,785,df98490d3e3896e179fb8aeda1781af0403f5ffb15ad83874adc6a1acd642f17,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = request.form.get(""RequestHandler"")
+		if not param:
+			param = """"
+
+		map29039 = {}
+		map29039['keyA-29039'] = 'a-Value'
+		map29039['keyB-29039'] = param
+		map29039['keyC'] = 'another-Value'
+		bar = map29039['keyB-29039']
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0267,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00432,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest00432.py,1,CWE-78,A05:2025,,A05:2025,A05:2025,cwe_78_positive,37,795,b34276f3fefc9fdc22b9edba097ca6da8f204bdaa3a89d16d7146a28b48bcae6,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = """"
+		for name in request.form.keys():
+			if ""RequestHandler"" in request.form.getlist(name):
+				param = name
+				break
+
+		import base64
+		tmp = base64.b64encode(param.encode('utf-8'))
+		bar = base64.b64decode(tmp).decode('utf-8')
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0268,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00168,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest00168.py,1,CWE-78,A05:2025,,A05:2025,A05:2025,cwe_78_positive,44,824,314126c949a3b2ba15b41fea7d0b7a0ca3c9cb4560cf3eab3bd36222eb3bb934,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = request.form.get(""RequestHandler"")
+		if not param:
+			param = """"
+
+		possible = ""ABC""
+		guess = possible[0]
+		
+		match guess:
+			case 'A':
+				bar = param
+			case 'B':
+				bar = 'bob'
+			case 'C' | 'D':
+				bar = param
+			case _:
+				bar = 'bob\'s your uncle'
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0269,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00431,fam_066_bp_BenchmarkTest00350,BenchmarkPython/BenchmarkTest00431.py,1,CWE-78,A05:2025,,A05:2025,A05:2025,cwe_78_positive,35,699,2af0f07a82d0fce09efaacf2cc21e0daba1e29d56eecd5e4705ea76a0305c1b9,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = """"
+		for name in request.form.keys():
+			if ""RequestHandler"" in request.form.getlist(name):
+				param = name
+				break
+
+		bar = param
+
+		import platform
+		import subprocess
+		import helpers.utils
+
+		argStr = """"
+		if platform.system() == ""Windows"":
+			argStr = ""cmd.exe /c ""
+		else:
+			argStr = ""sh -c ""
+		argStr += f""echo {bar}""
+
+		try:
+			proc = subprocess.run(argStr, shell=True, capture_output=True, encoding=""utf-8"")
+
+			RESPONSE += (
+				helpers.utils.commandOutput(proc)
+			)
+		except IOError:
+			RESPONSE += (
+				""Problem executing module - subprocess.run(list) Test Case""
+			)
+
+		return RESPONSE"
+VM-0294,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00986,fam_084_bp_BenchmarkTest00986,BenchmarkPython/BenchmarkTest00986.py,1,CWE-94,A05:2025,,A05:2025,A05:2025,cwe_94_positive,36,804,aa51af6a647860f58092a1370d27af7fa6d470f6c4e8d9a06d0e3dcdcb7929ec,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import urllib.parse
+		
+		query_string = request.query_string.decode('utf-8')
+		paramLoc = query_string.find(""RequestHandler"" + '=')
+		if paramLoc == -1:
+			return f""request.query_string did not contain expected parameter \'{""RequestHandler""}\'.""
+		param = query_string[paramLoc + len(""RequestHandler"") + 1:]
+		ampLoc = param.find('&')
+		if ampLoc != -1:
+			param = param[:ampLoc]
+		
+		param = urllib.parse.unquote_plus(param)
+
+		bar = """"
+		if param:
+			lst = []
+			lst.append('safe')
+			lst.append(param)
+			lst.append('moresafe')
+			lst.pop(0)
+			bar = lst[0]
+
+		try:
+			RESPONSE += (
+				eval(bar)
+			)
+		except:
+			RESPONSE += (
+				f'Error evaluating expression \'{escape_for_html(bar)}\''
+			)
+
+		return RESPONSE"
+VM-0300,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00342,fam_086_bp_BenchmarkTest00342,BenchmarkPython/BenchmarkTest00342.py,1,CWE-94,A05:2025,,A05:2025,A05:2025,cwe_94_positive,30,711,b5aeaa473b2dd18026703c0865a51d1db74a6048ecaa4dd03d2e64171b009f53,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import helpers.separate_request
+		
+		wrapped = helpers.separate_request.request_wrapper(request)
+		param = wrapped.get_form_parameter(""RequestHandler"")
+		if not param:
+			param = """"
+
+		import configparser
+		
+		bar = 'safe!'
+		conf31504 = configparser.ConfigParser()
+		conf31504.add_section('section31504')
+		conf31504.set('section31504', 'keyA-31504', 'a-Value')
+		conf31504.set('section31504', 'keyB-31504', param)
+		bar = conf31504.get('section31504', 'keyB-31504')
+
+		try:
+			RESPONSE += (
+				eval(bar)
+			)
+		except:
+			RESPONSE += (
+				f'Error evaluating expression \'{escape_for_html(bar)}\''
+			)
+
+		return RESPONSE"
+VM-0304,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00999,fam_084_bp_BenchmarkTest00986,BenchmarkPython/BenchmarkTest00999.py,0,NONE,,,,NO_VULNERABLE,cwe_502_negative_trap,39,842,a459fe20c1d54c0468419f9ea0fc3da1ecb79c4f2ee6576521a68d9b5692dcc4,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import urllib.parse
+		
+		query_string = request.query_string.decode('utf-8')
+		paramLoc = query_string.find(""RequestHandler"" + '=')
+		if paramLoc == -1:
+			return f""request.query_string did not contain expected parameter \'{""RequestHandler""}\'.""
+		param = query_string[paramLoc + len(""RequestHandler"") + 1:]
+		ampLoc = param.find('&')
+		if ampLoc != -1:
+			param = param[:ampLoc]
+		
+		param = urllib.parse.unquote_plus(param)
+
+		string83950 = ''
+		data12 = ''
+		copy = string83950
+		string83950 = ''
+		string83950 += param
+		copy += 'SomeOKString'
+		bar = copy
+
+		import yaml
+
+		try:
+			yobj = yaml.safe_load(bar)
+
+			RESPONSE += (
+				yobj['text']
+			)
+		except:
+			RESPONSE += (
+				""There was an error loading the configuration""
+			)
+
+		return RESPONSE"
+VM-0324,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00994,fam_084_bp_BenchmarkTest00986,BenchmarkPython/BenchmarkTest00994.py,1,CWE-502,A08:2025,,A08:2025,A08:2025,cwe_502_positive,37,877,8d600b0f67890256dba39e5e7fe874c1fbb531fe6c73dd71391b5355ab1185a3,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import urllib.parse
+		
+		query_string = request.query_string.decode('utf-8')
+		paramLoc = query_string.find(""RequestHandler"" + '=')
+		if paramLoc == -1:
+			return f""request.query_string did not contain expected parameter \'{""RequestHandler""}\'.""
+		param = query_string[paramLoc + len(""RequestHandler"") + 1:]
+		ampLoc = param.find('&')
+		if ampLoc != -1:
+			param = param[:ampLoc]
+		
+		param = urllib.parse.unquote_plus(param)
+
+		map95803 = {}
+		map95803['keyA-95803'] = 'a-Value'
+		map95803['keyB-95803'] = param
+		map95803['keyC'] = 'another-Value'
+		bar = map95803['keyB-95803']
+
+		import yaml
+
+		try:
+			yobj = yaml.load(bar, Loader=yaml.Loader)
+
+			RESPONSE += (
+				yobj['text']
+			)
+		except:
+			RESPONSE += (
+				""There was an error loading the configuration""
+			)
+
+		return RESPONSE"
+VM-0333,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00492,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00492.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,38,883,581af2f93cd7f9b4716f82a76fe5b958dd89171944b8379df49d226d462def0b,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = request.headers.get(""RequestHandler"")
+		if not param:
+		    param = """"
+
+		import helpers.utils
+		bar = helpers.utils.escape_for_html(param)
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.sha512()
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0334,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00055,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00055.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,38,944,ba5237c2fb1ca4c3c822eeaa5a0118bb7f866938c4cfc0e2699e9978ee9bdbba,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import urllib.parse
+		param = urllib.parse.unquote_plus(request.cookies.get(""RequestHandler"", ""noCookieValueSupplied""))
+
+		num = 106
+		
+		bar = ""This should never happen"" if (7*42) - num > 200 else param
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('sha384')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0335,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00333,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00333.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,40,947,c5d805c12aced1e625f98905131995d5453e4b0d81d32d9f9b72d7222542cde7,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import helpers.separate_request
+		
+		wrapped = helpers.separate_request.request_wrapper(request)
+		param = wrapped.get_form_parameter(""RequestHandler"")
+		if not param:
+			param = """"
+
+		bar = param + '_SafeStuff'
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.sha512()
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0336,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00584,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00584.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,43,999,e0e93def3f441ec0238141681624ccb673b1447f7861b4f4735572198825237c,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = """"
+		headers = request.headers.getlist(""RequestHandler"")
+		
+		if headers:
+			param = headers[0]
+
+		map83588 = {}
+		map83588['keyA-83588'] = 'a-Value'
+		map83588['keyB-83588'] = param
+		map83588['keyC'] = 'another-Value'
+		bar = map83588['keyB-83588']
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('sha512')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0337,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00490,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00490.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,44,1100,d7952459d7cb5522d5c927e9ef412a1e89d0bdf49b5e6271c3abb5a1a66a5f48,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = request.headers.get(""RequestHandler"")
+		if not param:
+		    param = """"
+
+		import configparser
+		
+		bar = 'safe!'
+		conf24944 = configparser.ConfigParser()
+		conf24944.add_section('section24944')
+		conf24944.set('section24944', 'keyA-24944', 'a_Value')
+		conf24944.set('section24944', 'keyB-24944', param)
+		bar = conf24944.get('section24944', 'keyA-24944')
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.sha384()
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0338,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00245,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00245.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,45,1109,564be3b9a12b7b6bf5baa6a1ac649d865805368335c85fade3b2d4065693e5ec,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		values = request.form.getlist(""RequestHandler"")
+		param = """"
+		if values:
+			param = values[0]
+
+		import configparser
+		
+		bar = 'safe!'
+		conf2489 = configparser.ConfigParser()
+		conf2489.add_section('section2489')
+		conf2489.set('section2489', 'keyA-2489', 'a_Value')
+		conf2489.set('section2489', 'keyB-2489', param)
+		bar = conf2489.get('section2489', 'keyA-2489')
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('sha384')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0339,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest01080,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest01080.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,45,1102,97f7f943d9bc2584e5648e99d13d066a73f53c4ca96298bd619ff5b90446522a,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		parts = request.path.split(""/"")
+		param = parts[1]
+		if not param:
+			param = """"
+
+		import configparser
+		
+		bar = 'safe!'
+		conf96393 = configparser.ConfigParser()
+		conf96393.add_section('section96393')
+		conf96393.set('section96393', 'keyA-96393', 'a_Value')
+		conf96393.set('section96393', 'keyB-96393', param)
+		bar = conf96393.get('section96393', 'keyA-96393')
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.sha512()
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0340,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00247,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00247.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,43,935,aa7013c450b5f9775d2b497bb8f931b2569a8d9113f9f1fe1bec14539b63ab0a,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		values = request.form.getlist(""RequestHandler"")
+		param = """"
+		if values:
+			param = values[0]
+
+		num = 86
+		
+		if 7 * 42 - num > 200:
+			bar = 'This_should_always_happen'
+		else:
+			bar = param
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('sha512')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0341,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00802,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00802.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,41,946,5a0ee9161ec56f906447b8f6f67a67e3183c004538e490764dd045a676d1ab52,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		values = request.args.getlist(""RequestHandler"")
+		param = """"
+		if values:
+			param = values[0]
+
+		string16568 = 'help'
+		string16568 += param
+		string16568 += 'snapes on a plane'
+		bar = string16568[4:-17]
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('sha384')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0342,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest01076,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest01076.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,45,956,b31caac952f0861388b4d85e4a2c41b05764beee7894d6d46d302d1bb4ee032f,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		parts = request.path.split(""/"")
+		param = parts[1]
+		if not param:
+			param = """"
+
+		bar = """"
+		if param:
+			lst = []
+			lst.append('safe')
+			lst.append(param)
+			lst.append('moresafe')
+			lst.pop(0)
+			bar = lst[0]
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('sha512')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0343,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00590,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00590.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,40,929,6f298a7921854e4bba481934e15a1ee4c371c369e1c1fee3d5feca1fdbab7776,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = """"
+		headers = request.headers.getlist(""RequestHandler"")
+		
+		if headers:
+			param = headers[0]
+
+		superstring = f'85324{param}abcd'
+		bar = superstring[len('85324'):len(superstring)-5]
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.sha512()
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0344,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest01078,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest01078.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,40,873,cb6aea71020baab226b1a7220a2f71fad2592f2ed8a20cd5752f57f1766c1495,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		parts = request.path.split(""/"")
+		param = parts[1]
+		if not param:
+			param = """"
+
+		import markupsafe
+		
+		bar = markupsafe.escape(param)
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.sha384()
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0345,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00798,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00798.py,0,NONE,,,,NO_VULNERABLE,cwe_328_negative_trap,44,1037,02d7f2ac3db250a843addbc2390c164be015368bc398c077c4de9a55f8558b0e,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		values = request.args.getlist(""RequestHandler"")
+		param = """"
+		if values:
+			param = values[0]
+
+		map48203 = {}
+		map48203['keyA-48203'] = 'a-Value'
+		map48203['keyB-48203'] = param
+		map48203['keyC'] = 'another-Value'
+		bar = ""safe!""
+		bar = map48203['keyB-48203']
+		bar = map48203['keyA-48203']
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('sha384')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0346,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00054,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00054.py,1,CWE-328,A04:2025,,A04:2025,A04:2025,cwe_328_positive,42,992,3e93dbd694a4fb85b76960af6a15b8e03824cb2190887f832770c37a9ab8e595,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import urllib.parse
+		param = urllib.parse.unquote_plus(request.cookies.get(""RequestHandler"", ""noCookieValueSupplied""))
+
+		string26833 = ''
+		data12 = ''
+		copy = string26833
+		string26833 = ''
+		string26833 += param
+		copy += 'SomeOKString'
+		bar = copy
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('md5')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0347,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00796,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00796.py,1,CWE-328,A04:2025,,A04:2025,A04:2025,cwe_328_positive,40,906,fa7f16234bbdfcac49b8d551503457c207a3f0c30b9311aedc6d3419d13347b6,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		values = request.args.getlist(""RequestHandler"")
+		param = """"
+		if values:
+			param = values[0]
+
+		bar = ""This should never happen""
+		if 'should' in bar:
+			bar = param
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('sha1')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0348,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00973,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00973.py,1,CWE-328,A04:2025,,A04:2025,A04:2025,cwe_328_positive,46,1178,a6676604ca2228ce1c5de1166c1a3edf60d3c34f55cadfaf967d67e5d4a12f01,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import urllib.parse
+		
+		query_string = request.query_string.decode('utf-8')
+		paramLoc = query_string.find(""RequestHandler"" + '=')
+		if paramLoc == -1:
+			return f""request.query_string did not contain expected parameter \'{""RequestHandler""}\'.""
+		param = query_string[paramLoc + len(""RequestHandler"") + 1:]
+		ampLoc = param.find('&')
+		if ampLoc != -1:
+			param = param[:ampLoc]
+		
+		param = urllib.parse.unquote_plus(param)
+
+		bar = param
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('md5')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0349,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00248,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00248.py,1,CWE-328,A04:2025,,A04:2025,A04:2025,cwe_328_positive,45,1113,3d7c8b9d2313fb157807b3c41c20ef594d50b67e17fdacb2f79f805ea7bb2b2b,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		values = request.form.getlist(""RequestHandler"")
+		param = """"
+		if values:
+			param = values[0]
+
+		import configparser
+		
+		bar = 'safe!'
+		conf78480 = configparser.ConfigParser()
+		conf78480.add_section('section78480')
+		conf78480.set('section78480', 'keyA-78480', 'a_Value')
+		conf78480.set('section78480', 'keyB-78480', param)
+		bar = conf78480.get('section78480', 'keyA-78480')
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.md5()
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0350,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00582,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00582.py,1,CWE-328,A04:2025,,A04:2025,A04:2025,cwe_328_positive,50,1036,c14cab89784073537409dd593bbc6e703b2565ee112d7e857b4895d1692a0b0d,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = """"
+		headers = request.headers.getlist(""RequestHandler"")
+		
+		if headers:
+			param = headers[0]
+
+		possible = ""ABC""
+		guess = possible[0]
+		
+		match guess:
+			case 'A':
+				bar = param
+			case 'B':
+				bar = 'bob'
+			case 'C' | 'D':
+				bar = param
+			case _:
+				bar = 'bob\'s your uncle'
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('sha1')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0351,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00714,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00714.py,1,CWE-328,A04:2025,,A04:2025,A04:2025,cwe_328_positive,39,917,7a403c97a532f1bf3fb784301b935016dd55384ecf136e2d9855a57e43a65fca,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = request.args.get(""RequestHandler"")
+		if not param:
+			param = """"
+
+		import base64
+		tmp = base64.b64encode(param.encode('utf-8'))
+		bar = base64.b64decode(tmp).decode('utf-8')
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.sha1()
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0352,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00250,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00250.py,1,CWE-328,A04:2025,,A04:2025,A04:2025,cwe_328_positive,45,963,2655bd657954aada75fc7838f3b785bba1720fca805944bd60d7ac87c1b3c4ed,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		values = request.form.getlist(""RequestHandler"")
+		param = """"
+		if values:
+			param = values[0]
+
+		bar = """"
+		if param:
+			lst = []
+			lst.append('safe')
+			lst.append(param)
+			lst.append('moresafe')
+			lst.pop(0)
+			bar = lst[0]
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.sha1()
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0353,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00580,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00580.py,1,CWE-328,A04:2025,,A04:2025,A04:2025,cwe_328_positive,41,894,d08a440418ee7b0dbe479adef976018a0ac4c3c509759d9ce2d51041da16edbf,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = """"
+		headers = request.headers.getlist(""RequestHandler"")
+		
+		if headers:
+			param = headers[0]
+
+		bar = ''
+		if param:
+			bar = param.split(' ')[0]
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('md5')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0354,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00244,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00244.py,1,CWE-328,A04:2025,,A04:2025,A04:2025,cwe_328_positive,40,944,380c23f0121e614f49f90d6a900909bb341c6a79bd7881c511f25d9fc702aada,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		values = request.form.getlist(""RequestHandler"")
+		param = """"
+		if values:
+			param = values[0]
+
+		import base64
+		tmp = base64.b64encode(param.encode('utf-8'))
+		bar = base64.b64decode(tmp).decode('utf-8')
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.new('sha1')
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0355,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00140,fam_098_bp_BenchmarkTest00492,BenchmarkPython/BenchmarkTest00140.py,1,CWE-328,A04:2025,,A04:2025,A04:2025,cwe_328_positive,41,931,da4471850438aa22d2c34b861d59531a0a3b47656b618d1dbc8f768f6a008eaa,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = request.form.get(""RequestHandler"")
+		if not param:
+			param = """"
+
+		TestParam = ""This should never happen""
+		if 'should' not in TestParam:
+			bar = ""Ifnot case passed""
+		else:
+			bar = param
+
+		import hashlib, base64
+		import io, helpers.utils
+
+		input = ''
+		if isinstance(bar, str):
+			input = bar.encode('utf-8')
+		elif isinstance(bar, io.IOBase):
+			input = bar.read(1000)
+
+		if len(input) == 0:
+			RESPONSE += (
+				'Cannot generate module: Input was empty.'
+			)
+			return RESPONSE
+
+		module = hashlib.md5()
+		module.update(input)
+
+		result = module.digest()
+		f = open(f'{helpers.utils.TESTFILES_DIR}/passwordFile.txt', 'a')
+		f.write(f'hash_value={base64.b64encode(result)}\n')
+		RESPONSE += (
+			f'Sensitive value \'{helpers.utils.escape_for_html(input.decode('utf-8'))}\' hashed and stored.'
+		)
+		f.close()
+
+		return RESPONSE"
+VM-0399,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00172,fam_111_bp_BenchmarkTest00172,BenchmarkPython/BenchmarkTest00172.py,1,CWE-22,A01:2025,,A01:2025,A01:2025,cwe_22_positive,34,674,a272487744bf19c0ce0b855685a0f2f079be724ed172b940076487ab75931055,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		values = request.form.getlist(""RequestHandler"")
+		param = """"
+		if values:
+			param = values[0]
+
+		string13080 = 'help'
+		string13080 += param
+		string13080 += 'snapes on a plane'
+		bar = string13080[4:-17]
+
+		import codecs
+		import helpers.utils
+
+		try:
+			fileTarget = codecs.open(f'{helpers.utils.TESTFILES_DIR}/{bar}','r','utf-8')
+
+			RESPONSE += (
+				f""Access to file: \'{escape_for_html(fileTarget.name)}\' created.""
+			)
+
+			RESPONSE += (
+				"" And file already exists.""
+			)
+
+		except FileNotFoundError:
+			RESPONSE += (
+				"" But file doesn't exist yet.""
+			)
+
+		return RESPONSE"
+VM-0400,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00737,fam_111_bp_BenchmarkTest00172,BenchmarkPython/BenchmarkTest00737.py,1,CWE-22,A01:2025,,A01:2025,A01:2025,cwe_22_positive,42,757,e12285865b888713d90236ce77e22f81bec28df40171bf574c6bd66079fab1a4,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		values = request.args.getlist(""RequestHandler"")
+		param = """"
+		if values:
+			param = values[0]
+
+		possible = ""ABC""
+		guess = possible[0]
+		
+		match guess:
+			case 'A':
+				bar = param
+			case 'B':
+				bar = 'bob'
+			case 'C' | 'D':
+				bar = param
+			case _:
+				bar = 'bob\'s your uncle'
+
+		import codecs
+		import helpers.utils
+
+		try:
+			fileTarget = codecs.open(f'{helpers.utils.TESTFILES_DIR}/{bar}','r','utf-8')
+
+			RESPONSE += (
+				f""Access to file: \'{escape_for_html(fileTarget.name)}\' created.""
+			)
+
+			RESPONSE += (
+				"" And file already exists.""
+			)
+
+		except FileNotFoundError:
+			RESPONSE += (
+				"" But file doesn't exist yet.""
+			)
+
+		return RESPONSE"
+VM-0513,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00926,fam_084_bp_BenchmarkTest00986,BenchmarkPython/BenchmarkTest00926.py,0,NONE,,,,NO_VULNERABLE,cwe_79_negative_trap,32,775,99bc27801c107a57ce33d8c2d95d9328a7ebc2ba8daed451a6177d3e7f061131,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import urllib.parse
+		
+		query_string = request.query_string.decode('utf-8')
+		paramLoc = query_string.find(""RequestHandler"" + '=')
+		if paramLoc == -1:
+			return f""request.query_string did not contain expected parameter \'{""RequestHandler""}\'.""
+		param = query_string[paramLoc + len(""RequestHandler"") + 1:]
+		ampLoc = param.find('&')
+		if ampLoc != -1:
+			param = param[:ampLoc]
+		
+		param = urllib.parse.unquote_plus(param)
+
+		string60830 = ''
+		data12 = ''
+		copy = string60830
+		string60830 = ''
+		string60830 += param
+		copy += 'SomeOKString'
+		bar = copy
+
+
+		otherarg = ""static text""
+		RESPONSE += (
+			'bar is \'%s\' and otherarg is \'%s\'' % (bar, otherarg)
+		)
+
+		return RESPONSE"
+VM-0517,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00923,fam_084_bp_BenchmarkTest00986,BenchmarkPython/BenchmarkTest00923.py,1,CWE-79,A05:2025,,A05:2025,A05:2025,cwe_79_positive,28,687,789d492086b7bfab37f3eee31e7c51281459801ea89aa2906eefe091bce039ab,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import urllib.parse
+		
+		query_string = request.query_string.decode('utf-8')
+		paramLoc = query_string.find(""RequestHandler"" + '=')
+		if paramLoc == -1:
+			return f""request.query_string did not contain expected parameter \'{""RequestHandler""}\'.""
+		param = query_string[paramLoc + len(""RequestHandler"") + 1:]
+		ampLoc = param.find('&')
+		if ampLoc != -1:
+			param = param[:ampLoc]
+		
+		param = urllib.parse.unquote_plus(param)
+
+		bar = ''
+		if param:
+			bar = param.split(' ')[0]
+
+
+		otherarg = ""static text""
+		RESPONSE += (
+			f'bar is \'{bar}\' and otherarg is \'{otherarg}\''
+		)
+
+		return RESPONSE"
+VM-0518,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00453,fam_136_bp_BenchmarkTest00453,BenchmarkPython/BenchmarkTest00453.py,1,CWE-79,A05:2025,,A05:2025,A05:2025,cwe_79_positive,19,397,7360c04847609b9c0099195362895ed08d09c3a534e288ec1a57c44d7d4a96db,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		param = request.headers.get(""Referer"")
+		if not param:
+		    param = """"
+
+		import base64
+		tmp = base64.b64encode(param.encode('utf-8'))
+		bar = base64.b64decode(tmp).decode('utf-8')
+
+
+		otherarg = ""static text""
+		RESPONSE += (
+			'bar is \'%s\' and otherarg is \'%s\'' % (bar, otherarg)
+		)
+
+		return RESPONSE"
+VM-0523,val,python,source_code,public_benchmark,OWASP BenchmarkPython v0.1,https://github.com/OWASP-Benchmark/BenchmarkPython,bp_BenchmarkTest00925,fam_084_bp_BenchmarkTest00986,BenchmarkPython/BenchmarkTest00925.py,1,CWE-79,A05:2025,,A05:2025,A05:2025,cwe_79_positive,33,926,68a784ede336079a8f9916b4300cb0329e8e4ca46f740f629fbd0cb6a4286076,"@app.route('/api/process', methods=['POST'])
+	def RequestHandler():
+		RESPONSE = """"
+
+		import urllib.parse
+		
+		query_string = request.query_string.decode('utf-8')
+		paramLoc = query_string.find(""RequestHandler"" + '=')
+		if paramLoc == -1:
+			return f""request.query_string did not contain expected parameter \'{""RequestHandler""}\'.""
+		param = query_string[paramLoc + len(""RequestHandler"") + 1:]
+		ampLoc = param.find('&')
+		if ampLoc != -1:
+			param = param[:ampLoc]
+		
+		param = urllib.parse.unquote_plus(param)
+
+		import configparser
+		
+		bar = 'safe!'
+		conf82988 = configparser.ConfigParser()
+		conf82988.add_section('section82988')
+		conf82988.set('section82988', 'keyA-82988', 'a-Value')
+		conf82988.set('section82988', 'keyB-82988', param)
+		bar = conf82988.get('section82988', 'keyB-82988')
+
+
+		otherarg = ""static text""
+		RESPONSE += (
+			'bar is \'%s\' and otherarg is \'%s\'' % (bar, otherarg)
+		)
+
+		return RESPONSE"
+VM-0553,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_contracts_py,fam_156_svc_contracts_py,legal/agreements.py,1,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,API1:2023,bola_graphql_resolver,4,218,21f368d9fe8f7ca320f622f0659dbac8171bd0c45a6f845810dafc3ec3e4dc7a,"def resolve_agreement(root, info, agreement_id: str):
+    if not info.context.get('authenticated_user'):
+        raise PermissionError('Authentication required')
+    return AgreementRepository.get_by_uuid(agreement_id)"
+VM-0555,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_iot_py,fam_158_svc_iot_py,devices/telemetry.py,1,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,API1:2023,bola_device_stream,4,232,9317beb4af1c48ce80e91b2b3160cf491cc2c124327e10b88b4330bca7bdcb20,"@router.get('/devices/{serial_no}/snapshots')
+def latest_camera_snapshot(serial_no: str, jwt_claims=Depends(require_jwt)):
+    frame = telemetry_cache.read_frame(serial_no)
+    return Response(content=frame, media_type='image/jpeg')"
+VM-0556,val,java,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_orders_java,fam_159_svc_orders_java,OrderController.java,1,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,API1:2023,bola_spring_pathvariable,7,296,b81e0f7560809baf444fd54b02ab5184437626d70666dcc6049f382c886fb659,"@GetMapping(""/api/orders/{orderId}"")
+public ResponseEntity<OrderDto> findOrder(@PathVariable Long orderId, Authentication auth) {
+    return orderRepository.findById(orderId)
+        .map(OrderDto::fromEntity)
+        .map(ResponseEntity::ok)
+        .orElse(ResponseEntity.notFound().build());
+}"
+VM-0557,val,java,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_claims_java,fam_160_svc_claims_java,ClaimResource.java,1,CWE-639,A01:2025,API1:2023,A01:2025;API1:2023,API1:2023,bola_jaxrs_resource,7,316,92368d022ac118f36670391ab00b4fc7a23e923b4084c28d97c6e50fab188d8b,"@GET
+@Path(""/claims/{claimNumber}"")
+@Produces(MediaType.APPLICATION_JSON)
+public ClaimView readClaim(@PathParam(""claimNumber"") String claimNumber, @Context SecurityContext ctx) {
+    if (ctx.getUserPrincipal() == null) throw new NotAuthorizedException(""Bearer"");
+    return claimDao.loadByClaimNumber(claimNumber);
+}"
+VM-0569,val,java,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_orders_java,fam_159_svc_orders_java,CustomerOrderController.java,0,NONE,,,,NO_VULNERABLE,control_jpa_scoped_owner,7,358,633e6af0441ec9ab6af10bb9091e3fbc29adbe466ceb7ead1855dcabe5b8db6b,"@GetMapping(""/api/orders/{orderId}"")
+public ResponseEntity<OrderDto> loadOrderForPrincipal(@PathVariable Long orderId, Authentication auth) {
+    return orderRepository.findByIdAndOwnerUsername(orderId, auth.getName())
+        .map(OrderDto::fromEntity)
+        .map(ResponseEntity::ok)
+        .orElse(ResponseEntity.status(HttpStatus.FORBIDDEN).build());
+}"
+VM-0572,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_auth_jwt,fam_169_svc_auth_jwt,auth/tokens.py,1,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,API2:2023,jwt_signature_disabled,4,239,644509a48c43af4cb1e3aef7987c696bbe39ac2d6ec455598906c8d0f550ed7d,"def read_bearer_claims(auth_header: str) -> dict:
+    raw = auth_header.removeprefix('Bearer ').strip()
+    claims = jwt.decode(raw, options={'verify_signature': False})
+    return {'uid': claims['sub'], 'scopes': claims.get('scopes', [])}"
+VM-0581,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_reset_pwd,fam_178_svc_reset_pwd,accounts/recovery.py,1,CWE-306,A07:2025,API2:2023,A07:2025;API2:2023,API2:2023,unverified_password_reset,6,272,a189ba436ec874a6a8952260a1e1bd70814540ee8cdf1e9bf1280b6cc26f28fd,"@router.post('/api/accounts/password')
+def overwrite_password(email: str, new_password: str, db: Session = Depends(get_db)):
+    user = db.query(User).filter_by(email=email).one()
+    user.password_hash = hash_pw(new_password)
+    db.commit()
+    return {'updated': email}"
+VM-0589,val,java,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_split_jwt_java,fam_186_svc_split_jwt_java,ManualJwtSplitter.java,1,CWE-347,A07:2025,API2:2023,A07:2025;API2:2023,API2:2023,base64_payload_only_jwt,4,195,fa6354c20e6a63907e8cebfa2ac3c2e014625114847a948d6cd1b873a1dcdf85,"public String parsePayloadJson(String bearerToken) {
+    String[] segments = bearerToken.split(""\\."");
+    return new String(Base64.getUrlDecoder().decode(segments[1]), StandardCharsets.UTF_8);
+}"
+VM-0590,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_auth_jwt,fam_169_svc_auth_jwt,auth/rsa_verifier.py,0,NONE,,,,NO_VULNERABLE,control_rs256_verified_jwt,3,255,eeaf1708ff709970ef914b283cdc4c84a9ee2123a796811e06cda1b240819b1b,"def verify_access_jwt(auth_header: str, rsa_pub_key: str) -> dict:
+    token = auth_header.removeprefix('Bearer ').strip()
+    return jwt.decode(token, rsa_pub_key, algorithms=['RS256'], audience='payments-api', options={'require': ['exp', 'iat', 'sub']})"
+VM-0596,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_webhooks_ssrf,fam_187_svc_webhooks_ssrf,webhooks/ping.py,1,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,API7:2023,ssrf_requests_post,4,221,74fba65f6b1f532aa5fa606faea2fcf47fcce6b8d9d512fa7de2f4f4832bcc03,"@router.post('/api/webhooks/verify')
+def send_test_ping(callback_url: str):
+    res = requests.post(callback_url, json={'type': 'connectivity_check'})
+    return {'http_status': res.status_code, 'preview': res.text[:250]}"
+VM-0609,val,java,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_webclient_java,fam_200_svc_webclient_java,MetadataInspectorApi.java,1,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,API7:2023,ssrf_spring_webclient,4,195,20592914b2b394d0f43f5e41fb784ed8f035f969dd1dd531207bacfaddcf61bc,"@GetMapping(""/api/inspector/headers"")
+public String inspectRemoteHeaders(@RequestParam String targetUri) {
+    return webClient.get().uri(targetUri).retrieve().bodyToMono(String.class).block();
+}"
+VM-0612,val,java,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_logo_java,fam_203_svc_logo_java,BrandAssetController.java,1,CWE-918,A01:2025,API7:2023,A01:2025;API7:2023,API7:2023,ssrf_resttemplate_bytes,4,167,a6ca457263f9ceff3afaa5e9e20d34a589203254a5fe5980d0a823d88e437eff,"@GetMapping(""/api/brands/icon"")
+public byte[] fetchBrandIcon(@RequestParam String iconUri) {
+    return restTemplate.getForObject(URI.create(iconUri), byte[].class);
+}"
+VM-0614,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_webhooks_ssrf,fam_187_svc_webhooks_ssrf,webhooks/allowlist_client.py,0,NONE,,,,NO_VULNERABLE,control_allowlist_outbound,8,479,a40bc3ac5ad5a95734736cb3400eea54ac7197b57ce1d4fcb7402ea912394959,"PERMITTED_DOMAINS = {'events.partner-cloud.com', 'hooks.crm.example.org'}
+@router.post('/api/webhooks/verify')
+def send_verified_ping(callback_url: str):
+    parsed = urlparse(callback_url)
+    if parsed.scheme != 'https' or parsed.hostname not in PERMITTED_DOMAINS:
+        raise HTTPException(status_code=400, detail='Host not permitted')
+    res = requests.post(callback_url, json={'type': 'ping'}, timeout=4, allow_redirects=False)
+    return {'http_status': res.status_code}"
+VM-0618,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_catalog_rc,fam_205_svc_catalog_rc,catalog/list_routes.py,1,CWE-770,,API4:2023,API4:2023,API4:2023,no_pagination_full_table,4,173,87995716a433ffba8e2cdc3412d143fc7fbf7b16fed0f17458106eaf696228b4,"@router.get('/api/v1/items')
+def list_catalog_items(db: Session = Depends(get_db)):
+    records = db.query(CatalogItem).all()
+    return [item.as_dict() for item in records]"
+VM-0630,val,java,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_mail_rc,fam_217_svc_mail_rc,NotificationBatchApi.java,1,CWE-770,,API4:2023,API4:2023,API4:2023,bulk_email_unbounded_list,5,216,24f41fbca124c3e5955d8bfe541e837cf3f50e32ef3aa2aeb7060c671553c24f,"@PostMapping(""/api/v1/notify/email"")
+public int sendBatch(@RequestBody List<String> addresses, @RequestParam String subject) {
+    addresses.forEach(addr -> mailer.send(addr, subject));
+    return addresses.size();
+}"
+VM-0633,val,java,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_customers_rc,fam_220_svc_customers_rc,DirectoryController.java,1,CWE-770,,API4:2023,API4:2023,API4:2023,stream_all_customers,4,171,8781b2cdf51fdbe231b400284ecbce44da7bbfab5a0a7e3d47812f8aed65d9cc,"@GetMapping(""/api/v1/directory/members"")
+public List<MemberSummary> exportDirectory() {
+    return memberRepository.findAll().stream().map(MemberSummary::from).toList();
+}"
+VM-0635,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_catalog_rc,fam_205_svc_catalog_rc,catalog/paginated_routes.py,0,NONE,,,,NO_VULNERABLE,control_bounded_pagination,4,300,41383016fefb2c23ca38d32b993fb3bade23aa27e605a2fc4cc5a1c33d90e970,"@router.get('/api/v1/items')
+def list_items_page(page: int = Query(1, ge=1), size: int = Query(25, ge=1, le=100), db: Session = Depends(get_db)):
+    rows = db.query(CatalogItem).offset((page - 1) * size).limit(size).all()
+    return {'page': page, 'size': size, 'items': [r.as_dict() for r in rows]}"
+VM-0639,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_cache_deser,fam_222_svc_cache_deser,cache/cookie_store.py,1,CWE-502,A08:2025,,A08:2025,A08:2025,pickle_loads_cookie,3,118,37265b6846119d68a9761ad75fa04c2273ee0a096ee64bd1647c0354b2680f6c,"def restore_client_state(encoded_cookie: str):
+    raw = base64.b64decode(encoded_cookie)
+    return pickle.loads(raw)"
+VM-0640,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_queue_deser,fam_223_svc_queue_deser,workers/consumer.py,1,CWE-502,A08:2025,,A08:2025,A08:2025,pickle_loads_mq,3,107,dfc4bee211e0f51fb7f3f95d132b021c5162f358209a6e0c3b67d69bd5fb6d71,"def on_broker_frame(frame_bytes: bytes):
+    task_obj = pickle.loads(frame_bytes)
+    return task_obj.run()"
+VM-0644,val,java,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_session_deser,fam_227_svc_session_deser,BinarySessionReader.java,1,CWE-502,A08:2025,,A08:2025,A08:2025,java_objectinputstream,5,197,1c191464a7da15ceaf27b37b90c1e8a7dcd5b146e213ade62db621b94dd957c3,"public Object decodeSessionBytes(byte[] bytes) throws Exception {
+    try (ObjectInputStream ois = new ObjectInputStream(new ByteArrayInputStream(bytes))) {
+        return ois.readObject();
+    }
+}"
+VM-0649,val,python,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,svc_cache_deser,fam_222_svc_cache_deser,cache/json_cookie.py,0,NONE,,,,NO_VULNERABLE,control_json_state_parse,3,154,5f806ec6dae800297dd199c50ea3175664c08106b9bd2948dec9d5cd45db5244,"def parse_client_state(encoded_cookie: str) -> dict:
+    decoded = base64.urlsafe_b64decode(encoded_cookie).decode('utf-8')
+    return json.loads(decoded)"
+VM-0657,val,config,configuration,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,cfg_product_yml,fam_236_cfg_product_yml,product-service/application.yml,1,CWE-16,A02:2025,API8:2023,A02:2025;API8:2023,API8:2023,prod_debug_and_sql_trace,12,201,057e5ffbd338e2b1f41df3ba1b49f55bacd8084dac246dc1b5fff287b44f7ca6,"spring:
+  profiles:
+    active: production
+  jpa:
+    show-sql: true
+logging:
+  level:
+    org.springframework.web: TRACE
+server:
+  error:
+    include-message: always
+    include-binding-errors: always"
+VM-0665,val,config,configuration,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,cfg_graphql_yml,fam_244_cfg_graphql_yml,catalog-graphql/application.yml,1,CWE-16,A02:2025,API8:2023,A02:2025;API8:2023,API8:2023,graphql_graphiql_introspection_prod,10,143,ddc2ed18fc04d9aff06b71e956ffc94ed6f64e479df5e69071eb35fb0aa85d0e,"spring:
+  graphql:
+    graphiql:
+      enabled: true
+    schema:
+      introspection:
+        enabled: true
+server:
+  http2:
+    enabled: false"
+VM-0669,val,config,configuration,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,cfg_tomcat_props,fam_248_cfg_tomcat_props,orders-api/application.properties,1,CWE-209,A02:2025,API8:2023,A02:2025;API8:2023,API8:2023,server_stacktrace_and_server_header,4,142,5142e02e1ba1286c561444d3319b4de8dc7dc7e0e237fa0247630838c2fdec17,"server.error.include-stacktrace=always
+server.error.include-exception=true
+server.tomcat.send-server-info=true
+springdoc.api-docs.enabled=true"
+VM-0673,val,config,configuration,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,cfg_tomcat_props,fam_248_cfg_tomcat_props,orders-api/application-hardened.properties,0,NONE,,,,NO_VULNERABLE,control_hidden_errors_and_docs,4,142,c1384e67230b4082f572377c5890c55444b9c712d75856f235fe9cfbe4d791ac,"server.error.include-stacktrace=never
+server.error.include-exception=false
+springdoc.api-docs.enabled=false
+springdoc.swagger-ui.enabled=false"
+VM-0678,val,config,configuration,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,sc_reqs_mirror,fam_254_sc_reqs_mirror,billing-service/requirements.txt,1,CWE-829,A03:2025,,A03:2025,A03:2025,cleartext_pypi_mirror_trusted,4,118,33e0fe3bcb8db8c0c590a66f8633b941bb3e94f052b7d90b5e273a71367df39f,"--index-url http://pypi.internal-cache.org/simple
+--trusted-host pypi.internal-cache.org
+flask==2.3.2
+gunicorn==21.2.0"
+VM-0682,val,config,configuration,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,sc_reqs_star,fam_258_sc_reqs_star,search-worker/requirements.txt,1,CWE-1104,A03:2025,,A03:2025,A03:2025,wildcard_version_specifiers,4,52,180a369be98a594339ad5a07ac0652f848c2cae236bbb91704f389a8cc408011,"elasticsearch==*
+requests>=2.0.0
+boto3
+python-dotenv"
+VM-0685,val,config,configuration,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,sc_pom_ranges,fam_261_sc_pom_ranges,invoice-service/pom.xml,1,CWE-1104,A03:2025,,A03:2025,A03:2025,maven_open_version_range,12,328,dae62e573e5f9cfb8c79593a4eace37c4fbf6d89b15f1aebc3761e0c196ff013,"<dependencies>
+  <dependency>
+    <groupId>commons-collections</groupId>
+    <artifactId>commons-collections</artifactId>
+    <version>3.2.1</version>
+  </dependency>
+  <dependency>
+    <groupId>io.company.platform</groupId>
+    <artifactId>auth-commons</artifactId>
+    <version>[1.0,)</version>
+  </dependency>
+</dependencies>"
+VM-0698,val,java,source_code,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,sc_java_maven_settings,fam_274_sc_java_maven_settings,MavenSettingsWriter.java,1,CWE-829,A03:2025,,A03:2025,A03:2025,disable_ssl_artifact_fetch,6,226,dcfebdcbd9d383bae1b28246f6a20686c4a91693cb7b1580da2be68b9076efa0,"public Properties buildMavenProps() {
+    Properties props = new Properties();
+    props.setProperty(""maven.wagon.http.ssl.insecure"", ""true"");
+    props.setProperty(""maven.wagon.http.ssl.allowall"", ""true"");
+    return props;
+}"
+VM-0709,val,config,configuration,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,sc_reqs_mirror,fam_254_sc_reqs_mirror,billing-service/requirements-lock.txt,0,NONE,,,,NO_VULNERABLE,control_https_hashed_requirements,3,159,f0fd3527ee6849e3160559e339badf3ef24d2ef6ab9f11465619ea50d5c9f881,"--index-url https://pypi.org/simple
+flask==3.1.0 --hash=sha256:11223344556677889900aabbccddeeff
+gunicorn==23.0.0 --hash=sha256:ffeeddccbbaa00998877665544332211"
+VM-0718,val,config,configuration,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,cfg_graphql_yml,fam_244_cfg_graphql_yml,catalog-graphql/application-prod.yml,0,NONE,,,,NO_VULNERABLE,control_graphql_introspection_disabled,10,144,faef810611600a9dd746a8ded4276f9ffa9b5df4add7708ce949f1b7c03e58f2,"spring:
+  graphql:
+    graphiql:
+      enabled: false
+    schema:
+      introspection:
+        enabled: false
+server:
+  http2:
+    enabled: true"
+VM-0719,val,config,configuration,controlled_case,VulnMiner Controlled Microservice Cases,local://src/vulnminer/data/controlled_cases.py,sc_pom_ranges,fam_261_sc_pom_ranges,invoice-service/pom-locked.xml,0,NONE,,,,NO_VULNERABLE,control_maven_enforcer_pinned,12,325,4d7a8444852148b73d146ee4f6783d6736ba6d15d3f67e63464da27b45f47d8f,"<dependencies>
+  <dependency>
+    <groupId>org.apache.commons</groupId>
+    <artifactId>commons-collections4</artifactId>
+    <version>4.4</version>
+  </dependency>
+  <dependency>
+    <groupId>io.company.platform</groupId>
+    <artifactId>auth-commons</artifactId>
+    <version>2.3.1</version>
+  </dependency>
+</dependencies>"
