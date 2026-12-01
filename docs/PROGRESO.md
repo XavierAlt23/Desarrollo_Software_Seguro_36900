@@ -5,7 +5,9 @@
 - **Fase Assess completada**: evaluación reproducible sobre `test` (`114` filas) y análisis de errores documentados.
 - **Fase actual**: **Fase 6: Integración CLI — COMPLETADA Y VERIFICADA** (descubrimiento de microservicios, segmentación AST/ventanas, inferencia sin reentrenamiento, reportes JSON/HTML/consola y pruebas E2E).
 - **Revisión de notebooks SEMMA**: Fases 1 Sample, 2 Explore, 3 Modify, 4 Model y 5 Assess revisadas y ejecutadas.
-- **Última actualización**: 2026-11-30 — revisión integral de Assess con resultados preservados, matrices por categoría y figuras a 300 DPI.
+- **Informe técnico final**: `docs/INFORME_TECNICO.md` generado con resultados, requisitos del PDF, citas y 40 figuras existentes; se explicita la falta de `AUDITORIA_FINAL.md` y la demostración docente pendiente.
+- **Guía de demostración**: `docs/GUIA_DEMOSTRACION.md` incluye comandos Windows, fixtures reproducibles, resultados E2E reales y el caso de limitación A05.
+- **Última actualización**: 2026-11-30 — guía práctica validada: ayuda CLI, E2E (`3 passed`) y tres escaneos manuales.
 
 ---
 
@@ -95,15 +97,15 @@
 | Req / Condición | Estado | Módulos / Artefactos Reales | Pruebas (`pytest`) | Evidencia Verificada |
 | :--- | :---: | :--- | :--- | :--- |
 | **RF01 / CA02** | **Aprobado** | `scripts/build_sample_dataset.py`, `scripts/audit_sample_dataset.py`, `src/vulnminer/data/controlled_cases.py`, `src/vulnminer/ml/splitting.py`, `data/processed/dataset_v1.csv`, `docs/DICCIONARIO_DATOS.md` | `tests/test_sample_dataset.py` (7 tests PASSED) | 724 registros, 278 familias disjuntas (`Jaccard < 0.55`), 0 fugas léxicas |
-| **RF02 / CA01** | **Aprobado** | `notebooks/01_sample.ipynb`–`05_assess.ipynb`, `docs/figuras/`, `docs/EXPLORE_CONCLUSIONES.md`, `docs/aprendizaje/01_Sample.md`–`06_CLI.md` | Pruebas por fase (`30 passed, 1 fallo predictivo previo`) | Cinco fases SEMMA + integración CLI documentadas y verificadas |
+| **RF02 / CA01** | **Aprobado** | `notebooks/01_sample.ipynb`–`05_assess.ipynb`, `docs/figuras/`, `docs/EXPLORE_CONCLUSIONES.md`, `docs/aprendizaje/01_Sample.md`–`06_CLI.md`, `docs/INFORME_TECNICO.md` | Suite completa ejecutada el 2026-11-30 (`30 passed, 1 fallo predictivo`) | Cinco fases SEMMA + integración CLI documentadas y verificadas; informe técnico cubre problema, método, arquitectura, experimentos, resultados, límites y conclusiones |
 | **RF03 / CA03** | **Implementado y documentado (Model)** | `src/vulnminer/ml/training.py`, `scripts/run_model_training.py`, `notebooks/04_model.ipynb`, `docs/aprendizaje/04_Model.md`, `artifacts/model.joblib`, `artifacts/model_metadata.json`, `artifacts/model_metrics_val.json` | `tests/test_model_training.py` (2 passed; 1 integración con expectativa predictiva fallida) | Diez experimentos de Regresión Logística y Random Forest OvR; selección en `val`: F1 macro optimizado `0.7702`; notebook 25 celdas/8 ejecutadas; cuatro figuras a 300 DPI; modelo/pipeline serializados |
 | **RF04** | **Implementado y verificado (Modify)** | `src/vulnminer/features/` (`code_tokenizer.py`, `static_extractor.py`, `dataset_cleaner.py`, `label_encoder.py`, `pipeline_builder.py`) | `tests/test_modify_pipeline.py` (7 tests PASSED) | 26 señales estáticas + 3000 TF-IDF = 3026 features; `fit()` exclusivo en `train` |
 | **RF05 / CA08** | **Aprobado** | `src/vulnminer/catalog/owasp_catalog.py`, `src/vulnminer/ml/inference.py`, `src/vulnminer/reporting/report_builder.py` | `tests/test_fase0b_base.py`, `tests/test_cli_integration.py` | Catálogo de 20 categorías (`12 Evaluada`: 7 OWASP 2025 + 5 API 2023; `8 No evaluada`) integrado en inferencia y reportes |
 | **RF06 / CA06** | **Aprobado** | `src/vulnminer/discovery/project_scanner.py`, `src/vulnminer/discovery/code_segmenter.py` | `tests/test_cli_integration.py` (3 tests PASSED) | Descubrimiento multi-servicio y omisión trazable de archivos inválidos; prueba con 3 servicios |
-| **RF07 / CA04 / CA05** | **Aprobado** | `pyproject.toml`, `requirements.txt`, `src/vulnminer/cli/main.py`, `src/vulnminer/ml/inference.py` | `tests/test_fase0b_base.py`, `tests/test_cli_integration.py` | `vulnminer scan <target> --standards ... --format ... --output ...` sin reentrenar; E2E cubre 5 categorías OWASP y 4 API |
+| **RF07 / CA04 / CA05** | **Aprobado** | `pyproject.toml`, `requirements.txt`, `src/vulnminer/cli/main.py`, `src/vulnminer/ml/inference.py`, `docs/GUIA_DEMOSTRACION.md` | `tests/test_fase0b_base.py`, `tests/test_cli_integration.py` (3 passed; ejecución de guía verificada) | `vulnminer scan <target> --standards ... --format ... --output ...` sin reentrenar; E2E cubre 5 categorías OWASP y 4 API |
 | **RF08 / CA07** | **Aprobado** | `src/vulnminer/domain/models.py`, `src/vulnminer/ml/inference.py` | `tests/test_fase0b_base.py`, `tests/test_cli_integration.py` | `Finding` con los 13+ campos mínimos (servicio, archivo, línea, evidencia, CWE, confianza, severidad, remediación, estado) |
-| **RF09 / CA09** | **Aprobado** | `src/vulnminer/reporting/report_builder.py`, `src/vulnminer/reporting/exporters.py` | `tests/test_cli_integration.py` (3 tests PASSED) | Exportación consola, `analisis.json` y `analisis.html` (Jinja2 con autoescape) por microservicio y categoría OWASP |
-| **RF10 / CA10** | **Aprobado (Assess + E2E CLI)** | `src/vulnminer/ml/evaluation.py`, `scripts/run_model_assessment.py`, `notebooks/05_assess.ipynb`, `artifacts/model_metrics_test.json`, `tests/test_cli_integration.py` | Prueba unitaria de métricas/matrices (1 passed); `tests/test_cli_integration.py` (3 passed); suite histórica (`30 passed, 1 fallo predictivo`) | Métricas en `test`, 12 matrices individuales, errores, límites y validación E2E CLI en fixtures sintéticos; generalización en repositorios externos reales no evaluada |
+| **RF09 / CA09** | **Aprobado** | `src/vulnminer/reporting/report_builder.py`, `src/vulnminer/reporting/exporters.py`, `docs/GUIA_DEMOSTRACION.md` | `tests/test_cli_integration.py` (3 tests PASSED) | Exportación consola, `analisis.json` y `analisis.html` (Jinja2 con autoescape) por microservicio y categoría OWASP |
+| **RF10 / CA10** | **Aprobado (Assess + E2E CLI)** | `src/vulnminer/ml/evaluation.py`, `scripts/run_model_assessment.py`, `notebooks/05_assess.ipynb`, `artifacts/model_metrics_test.json`, `tests/test_cli_integration.py`, `docs/GUIA_DEMOSTRACION.md` | Prueba unitaria de métricas/matrices (1 passed); `tests/test_cli_integration.py` (3 passed); suite completa (`30 passed, 1 fallo predictivo`) | Métricas en `test`, 12 matrices individuales, errores, límites y validación E2E CLI en fixtures sintéticos; generalización en repositorios externos reales no evaluada |
 
 ### Trazabilidad explícita de notebooks frente al PDF
 
@@ -147,3 +149,34 @@
 - [x] **Revisión notebook Modify** — `notebooks/03_modify.ipynb` ejecutado con outputs; 17 celdas de código, seis figuras a 300 DPI, guía y trazabilidad PDF 7.3 actualizadas; validación focal `7 passed`.
 - [x] **Revisión notebook Model** — `notebooks/04_model.ipynb` organizado por actividades 7.4 y ejecutado (8 celdas de código); cuatro figuras a 300 DPI; guía y trazabilidad actualizadas; prueba focal `2 passed, 1 fallo predictivo documentado`.
 - [x] **Revisión notebook Assess** — `notebooks/05_assess.ipynb` ejecutado (10 celdas de código); métricas preexistentes preservadas; 12 matrices individuales y 18 PNG a 300 DPI; guía y trazabilidad PDF 7.5 actualizadas; pruebas unitarias/E2E `1 + 3 passed`.
+- [x] **Informe técnico final** — `docs/INFORME_TECNICO.md` redactado con las cinco fases, arquitectura, dataset, métricas reales, CLI, limitaciones, conclusiones, citas verificables y las 40 figuras exportadas. Se comprobó la suite completa: `30 passed, 1 failed` por la expectativa predictiva A05 ya documentada; no se modificaron modelo, umbrales, prueba ni `artifacts/model_metrics_test.json`.
+- [x] **Guía de demostración** — `docs/GUIA_DEMOSTRACION.md`; se verificó la ayuda CLI, E2E (`3 passed`) y escaneos reales en los fixtures vulnerable, benigno y SQL/f-string limitante. No se añadieron funcionalidades ni archivos al producto.
+
+## 4. Trazabilidad del informe técnico final (PDF, Entregable 9.7)
+
+| Requisito exacto | Sección del informe | Evidencia enlazada | Estado |
+|---|---|---|---|
+| Describir el problema | 1 | Contexto de microservicios, objetivo y pregunta orientadora del PDF | Cumplido |
+| Describir la metodología | 3 y 6 | Notebooks ejecutados 01–05 y métricas/artefactos conservados | Cumplido |
+| Describir la arquitectura | 4 y 8 | Módulos `src/vulnminer/`, pipeline y flujo CLI | Cumplido |
+| Describir experimentos | 6.3 | Diez experimentos reales de `model_metrics_val.json` | Cumplido |
+| Presentar resultados | 5–8 | Manifiesto, métricas de val/test, errores, E2E y figuras individuales | Cumplido |
+| Describir limitaciones | 7.4 y 9 | Métricas por clase, soporte reducido, brecha val-test y demo externa pendiente | Cumplido |
+| Presentar conclusiones | 10 | Conclusiones delimitadas a la evidencia disponible | Cumplido |
+| Incluir citas/referencias verificables | 12 | PDF, OWASP, repositorios con commits fijados, MITRE CWE y documentación scikit-learn | Cumplido; el PDF no fija un estilo bibliográfico |
+| Incorporar figuras ejecutadas | 5.4, 6.1–6.3 y 7 | 40 PNG reales bajo `docs/figuras/{sample,explore,modify,model,assess}/` | Cumplido |
+
+**Límite documental:** no se encontró `docs/AUDITORIA_FINAL.md` ni una matriz de trazabilidad
+independiente. El informe cita la matriz vigente de este archivo y evidencia primaria disponible;
+no atribuye información al documento ausente. La demostración sobre un proyecto desconocido
+proporcionado por el docente (Entregable 9, punto 8) permanece pendiente de contar con ese proyecto.
+
+## 5. Trazabilidad de la guía de demostración
+
+| Evidencia ejecutada | Resultado |
+|---|---|
+| `.\.venv\Scripts\vulnminer.exe --help` y `scan --help` | Comandos y opciones disponibles verificados. |
+| `.\.venv\Scripts\pytest.exe tests\test_cli_integration.py -v` | `3 passed in 3.30s`. |
+| Fixture vulnerable por CLI | 3 servicios, 7 archivos, 7 hallazgos potenciales, 0 confirmados; cinco categorías OWASP y cuatro API. |
+| Fixture benigno por CLI | 1 servicio, 2 archivos; falso positivo A03/API4 desde `requirements.txt`. |
+| SQL/f-string por CLI | A05 no emitida; se emitieron API4/API8. En la prueba de artefacto la probabilidad A05 fue `0.0638`, bajo el umbral `0.75`. |

@@ -74,3 +74,14 @@ Desde la raíz del repositorio:
 La suite E2E construye sus proyectos temporales y verifica escenarios vulnerables,
 benignos e inválidos; no depende de una fixture versionada. Para analizar un proyecto,
 usa el comando `scan` anterior con la ruta correspondiente como `target`.
+
+Para la demostración con un proyecto desconocido (por ejemplo, el proporcionado por el docente):
+
+```powershell
+.\scripts\demo.ps1 -Target C:\ruta\al\proyecto
+```
+
+El script guarda `analisis.json`, `analisis.html` y `consola.txt` en
+`reportes_seguridad\<nombre-del-proyecto>\` y abre el reporte HTML. Los reportes ya generados
+están descritos en `reportes_seguridad/README.md`, y el índice de entregables en
+`docs/ENTREGABLES.md`.
