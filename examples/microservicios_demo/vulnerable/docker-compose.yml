@@ -1,0 +1,4 @@
+services:
+  order-service:
+    image: acme/order:latest
+    privileged: true

@@ -1,0 +1,403 @@
+{
+  "metadata": {
+    "herramienta": "VulnMiner",
+    "version": "0.1.0",
+    "fecha_utc": "2026-12-01T16:41:35.077447+00:00",
+    "proyecto": "vulnerable",
+    "directorio_raiz": "C:\\Users\\MSI\\Desktop\\7mo Semestre\\SW Seguro\\Unidad 2\\laboratorio\\VulnMiner\\examples\\microservicios_demo\\vulnerable",
+    "estandares_solicitados": [
+      "owasp2025",
+      "api2023"
+    ],
+    "modelo_utilizado": {
+      "nombre": "logreg_balanced_C5.0",
+      "algoritmo": "LogisticRegression (OvR)",
+      "umbrales_calibrados": {
+        "A01:2025": 0.3,
+        "A02:2025": 0.45,
+        "A03:2025": 0.8,
+        "A04:2025": 0.45,
+        "A05:2025": 0.75,
+        "A07:2025": 0.65,
+        "A08:2025": 0.5,
+        "API1:2023": 0.5,
+        "API2:2023": 0.65,
+        "API4:2023": 0.65,
+        "API7:2023": 0.6,
+        "API8:2023": 0.65
+      }
+    },
+    "advertencias": {
+      "potenciales_vs_confirmadas": "Los hallazgos reportados por VulnMiner son predicciones probabilísticas (hallazgos potenciales) que requieren verificación técnica o validación dinámica antes de considerarse vulnerabilidades confirmadas.",
+      "ausencia_no_es_garantia": "La ausencia de hallazgos NO constituye garantía de seguridad: el modelo supervisado presenta limitaciones de generalización (F1 macro en test = 0.6710) y 8 de las 20 categorías OWASP permanecen declaradas como 'No evaluada' en v1."
+    }
+  },
+  "resumen": {
+    "microservicios_identificados": 3,
+    "archivos_analizados": 7,
+    "archivos_omitidos_invalidos": 0,
+    "unidades_codigo_analizadas": 7,
+    "hallazgos_potenciales": 7,
+    "requieren_verificacion": 7,
+    "pendientes_revision": 0,
+    "vulnerabilidades_confirmadas": 0,
+    "hallazgos_por_microservicio": {
+      "auth-service": 3,
+      "order-service": 3,
+      "root-infra": 1
+    },
+    "hallazgos_por_categoria": {
+      "A01:2025": 1,
+      "A02:2025": 2,
+      "A03:2025": 3,
+      "A07:2025": 1,
+      "A08:2025": 1,
+      "API1:2023": 1,
+      "API2:2023": 1,
+      "API4:2023": 2,
+      "API8:2023": 3
+    }
+  },
+  "microservicios": [
+    {
+      "nombre": "auth-service",
+      "ruta": "auth-service",
+      "lenguajes": [
+        "config",
+        "python"
+      ],
+      "manifiestos": [
+        "requirements.txt"
+      ],
+      "hallazgos_potenciales": 3
+    },
+    {
+      "nombre": "order-service",
+      "ruta": "order-service",
+      "lenguajes": [
+        "config",
+        "java"
+      ],
+      "manifiestos": [
+        "pom.xml"
+      ],
+      "hallazgos_potenciales": 3
+    },
+    {
+      "nombre": "root-infra",
+      "ruta": ".",
+      "lenguajes": [
+        "config"
+      ],
+      "manifiestos": [
+        "docker-compose.yml"
+      ],
+      "hallazgos_potenciales": 1
+    }
+  ],
+  "archivos_omitidos": [],
+  "cobertura_owasp": [
+    {
+      "codigo": "A01:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Pérdida de control de acceso",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 1,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A02:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Configuración de seguridad incorrecta",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 2,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A03:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Fallas en la cadena de suministro de software",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 3,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A04:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Fallas criptográficas",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A05:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Inyección",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A06:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Diseño inseguro",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A07:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Fallas de autenticación",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 1,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A08:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Fallas en la integridad del software o de los datos",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 1,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A09:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Fallas en el registro, alerta y monitoreo de seguridad",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "A10:2025",
+      "estandar": "owasp2025",
+      "nombre_es": "Manejo inadecuado de condiciones excepcionales",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/Top10/"
+    },
+    {
+      "codigo": "API1:2023",
+      "estandar": "api2023",
+      "nombre_es": "Autorización incorrecta a nivel de objeto",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 1,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa1-broken-object-level-authorization/"
+    },
+    {
+      "codigo": "API2:2023",
+      "estandar": "api2023",
+      "nombre_es": "Autenticación incorrecta",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 1,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa2-broken-authentication/"
+    },
+    {
+      "codigo": "API3:2023",
+      "estandar": "api2023",
+      "nombre_es": "Autorización incorrecta a nivel de propiedades del objeto",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    },
+    {
+      "codigo": "API4:2023",
+      "estandar": "api2023",
+      "nombre_es": "Consumo ilimitado de recursos",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 2,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa4-unrestricted-resource-consumption/"
+    },
+    {
+      "codigo": "API5:2023",
+      "estandar": "api2023",
+      "nombre_es": "Autorización incorrecta a nivel de función",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    },
+    {
+      "codigo": "API6:2023",
+      "estandar": "api2023",
+      "nombre_es": "Acceso ilimitado a flujos de negocio sensibles",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    },
+    {
+      "codigo": "API7:2023",
+      "estandar": "api2023",
+      "nombre_es": "Falsificación de solicitudes del lado del servidor",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa7-server-side-request-forgery/"
+    },
+    {
+      "codigo": "API8:2023",
+      "estandar": "api2023",
+      "nombre_es": "Configuración de seguridad incorrecta",
+      "estado_evaluacion": "Evaluada",
+      "hallazgos_detectados": 3,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/2023/en/0xa8-security-misconfiguration/"
+    },
+    {
+      "codigo": "API9:2023",
+      "estandar": "api2023",
+      "nombre_es": "Gestión inadecuada del inventario de API",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    },
+    {
+      "codigo": "API10:2023",
+      "estandar": "api2023",
+      "nombre_es": "Consumo inseguro de API",
+      "estado_evaluacion": "No evaluada",
+      "hallazgos_detectados": 0,
+      "referencia_oficial": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+    }
+  ],
+  "hallazgos": [
+    {
+      "id": "VM-001",
+      "servicio": "auth-service",
+      "archivo": "auth-service/requirements.txt",
+      "linea": 1,
+      "descripcion": "Posible Fallas en la cadena de suministro de software (A03:2025)",
+      "evidencia_tecnica": "fastapi==0.115.0",
+      "owasp_top_10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "API4:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.986,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Dependencias sin fijar versión, imágenes mutables o repositorios HTTP permiten comprometer artefactos de build. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Fijar versiones exactas/hashes en pom.xml, requirements.txt y Dockerfile; exigir repositorios HTTPS verificados.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-002",
+      "servicio": "auth-service",
+      "archivo": "auth-service/app/auth.py",
+      "linea": 5,
+      "descripcion": "Posible Fallas de autenticación (A07:2025)",
+      "evidencia_tecnica": "claims = jwt.decode(token, options={\"verify_signature\": False})",
+      "owasp_top_10_2025": [
+        "A07:2025"
+      ],
+      "owasp_api_2023": [
+        "API2:2023"
+      ],
+      "cwe": "CWE-347",
+      "confianza_modelo": 0.9999,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Validación omitida de firmas JWT, contraseñas sin hash o endpoints críticos sin autenticación permiten suplantación. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Verificar firma/expiración JWT con algoritmo fijo, usar hashes lentos (bcrypt/Argon2) y exigir autenticación.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-003",
+      "servicio": "auth-service",
+      "archivo": "auth-service/app/members.py",
+      "linea": 1,
+      "descripcion": "Posible Autorización incorrecta a nivel de objeto (API1:2023)",
+      "evidencia_tecnica": "@app.get('/api/v2/members/{member_id}')",
+      "owasp_top_10_2025": [
+        "A01:2025"
+      ],
+      "owasp_api_2023": [
+        "API1:2023"
+      ],
+      "cwe": "CWE-639",
+      "confianza_modelo": 0.9978,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "La consulta directa por ID recibido en la ruta/query sin comprobar pertenencia expone registros de terceros. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Validar en cada operación que el sujeto autenticado sea propietario o tenga permiso sobre el ID solicitado.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-004",
+      "servicio": "order-service",
+      "archivo": "order-service/application.yml",
+      "linea": 3,
+      "descripcion": "Posible Configuración de seguridad incorrecta (API8:2023)",
+      "evidencia_tecnica": "include-stacktrace: always",
+      "owasp_top_10_2025": [
+        "A02:2025"
+      ],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "cwe": "CWE-209",
+      "confianza_modelo": 0.999,
+      "severidad_estimada": "Media",
+      "justificacion_severidad": "Orígenes CORS abiertos con credenciales, endpoints de depuración activos o transporte sin TLS exponen la API. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Restringir CORS a dominios confiables, desactivar debug/actuators públicos y forzar HTTPS.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-005",
+      "servicio": "order-service",
+      "archivo": "order-service/pom.xml",
+      "linea": 1,
+      "descripcion": "Posible Fallas en la cadena de suministro de software (A03:2025)",
+      "evidencia_tecnica": "<project><artifactId>order-service</artifactId></project>",
+      "owasp_top_10_2025": [
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "API4:2023",
+        "API8:2023"
+      ],
+      "cwe": null,
+      "confianza_modelo": 0.982,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Dependencias sin fijar versión, imágenes mutables o repositorios HTTP permiten comprometer artefactos de build. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Fijar versiones exactas/hashes en pom.xml, requirements.txt y Dockerfile; exigir repositorios HTTPS verificados.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-006",
+      "servicio": "order-service",
+      "archivo": "order-service/src/main/java/com/acme/OrderController.java",
+      "linea": 2,
+      "descripcion": "Posible Fallas en la integridad del software o de los datos (A08:2025)",
+      "evidencia_tecnica": "import java.io.ObjectInputStream;",
+      "owasp_top_10_2025": [
+        "A08:2025"
+      ],
+      "owasp_api_2023": [],
+      "cwe": "CWE-502",
+      "confianza_modelo": 1.0,
+      "severidad_estimada": "Critica",
+      "justificacion_severidad": "La deserialización de datos no confiables (pickle, yaml.load, ObjectInputStream) permite ejecución arbitraria. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Emplear formatos seguros (JSON, yaml.safe_load) y listas blancas estrictas de tipos al deserializar.",
+      "estado_verificacion": "Requiere verificacion"
+    },
+    {
+      "id": "VM-007",
+      "servicio": "root-infra",
+      "archivo": "docker-compose.yml",
+      "linea": 3,
+      "descripcion": "Posible Fallas en la cadena de suministro de software (A03:2025)",
+      "evidencia_tecnica": "image: acme/order:latest",
+      "owasp_top_10_2025": [
+        "A02:2025",
+        "A03:2025"
+      ],
+      "owasp_api_2023": [
+        "API8:2023"
+      ],
+      "cwe": "CWE-16",
+      "confianza_modelo": 0.9899,
+      "severidad_estimada": "Alta",
+      "justificacion_severidad": "Dependencias sin fijar versión, imágenes mutables o repositorios HTTP permiten comprometer artefactos de build. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).",
+      "recomendacion_remediacion": "Fijar versiones exactas/hashes en pom.xml, requirements.txt y Dockerfile; exigir repositorios HTTPS verificados.",
+      "estado_verificacion": "Requiere verificacion"
+    }
+  ]
+}

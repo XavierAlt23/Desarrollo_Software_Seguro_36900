@@ -1,0 +1,38 @@
+========================================
+VULNMINER - SECURITY SCAN
+========================================
+
+Proyecto: limit
+Microservicios identificados: 1
+Archivos analizados: 1
+Archivos omitidos/invalidos: 0
+Hallazgos potenciales: 1 (Confirmados automaticamente: 0)
+
+----------------------------------------
+HALLAZGO 001 (VM-001)
+----------------------------------------
+Servicio: sql-service
+Archivo: sql-service/app/query.py
+Linea: 1
+OWASP Top 10: N/A
+OWASP API: API4:2023, API8:2023
+CWE: No establecido
+Problema potencial:
+Posible Consumo ilimitado de recursos (API4:2023)
+Evidencia: query = f"SELECT * FROM users WHERE name = '{user}'"
+Confianza del modelo: 0.78
+Severidad estimada: Media
+Estado: Requiere verificacion
+
+----------------------------------------
+ADVERTENCIA DE ALCANCE
+----------------------------------------
+Los hallazgos reportados por VulnMiner son predicciones probabilísticas (hallazgos potenciales) que requieren verificación técnica o validación dinámica antes de considerarse vulnerabilidades confirmadas.
+La ausencia de hallazgos NO constituye garantía de seguridad: el modelo supervisado presenta limitaciones de generalización (F1 macro en test = 0.6710) y 8 de las 20 categorías OWASP permanecen declaradas como 'No evaluada' en v1.
+
+----------------------------------------
+REPORTES GENERADOS
+----------------------------------------
+reportes_seguridad/limit/analisis.json
+reportes_seguridad/limit/analisis.html
+========================================

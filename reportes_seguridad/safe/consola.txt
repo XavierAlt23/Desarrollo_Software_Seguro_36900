@@ -1,0 +1,38 @@
+========================================
+VULNMINER - SECURITY SCAN
+========================================
+
+Proyecto: safe
+Microservicios identificados: 1
+Archivos analizados: 2
+Archivos omitidos/invalidos: 0
+Hallazgos potenciales: 1 (Confirmados automaticamente: 0)
+
+----------------------------------------
+HALLAZGO 001 (VM-001)
+----------------------------------------
+Servicio: user-service
+Archivo: user-service/requirements.txt
+Linea: 1
+OWASP Top 10: A03:2025
+OWASP API: API4:2023
+CWE: No establecido
+Problema potencial:
+Posible Fallas en la cadena de suministro de software (A03:2025)
+Evidencia: fastapi==0.115.0
+Confianza del modelo: 0.99
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+ADVERTENCIA DE ALCANCE
+----------------------------------------
+Los hallazgos reportados por VulnMiner son predicciones probabilísticas (hallazgos potenciales) que requieren verificación técnica o validación dinámica antes de considerarse vulnerabilidades confirmadas.
+La ausencia de hallazgos NO constituye garantía de seguridad: el modelo supervisado presenta limitaciones de generalización (F1 macro en test = 0.6710) y 8 de las 20 categorías OWASP permanecen declaradas como 'No evaluada' en v1.
+
+----------------------------------------
+REPORTES GENERADOS
+----------------------------------------
+reportes_seguridad/safe/analisis.json
+reportes_seguridad/safe/analisis.html
+========================================

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VulnMiner — Reporte de Seguridad (safe)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #1d4ed8;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --crit: #991b1b;
+      --high: #c2410c;
+      --med: #b45309;
+      --low: #0369a1;
+      --info: #475569;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1, h2, h3 { margin-top: 0; }
+    .header {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 20px 24px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .header small { color: #cbd5e1; }
+    .disclaimer {
+      background: var(--warn-bg);
+      border-left: 5px solid var(--warn-border);
+      padding: 14px 18px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .card .value { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+    .card .label { font-size: 0.85rem; color: var(--muted); }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; vertical-align: top; }
+    th { background: #f1f5f9; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .sev-Critica { background: #fee2e2; color: var(--crit); }
+    .sev-Alta { background: #ffedd5; color: var(--high); }
+    .sev-Media { background: #fef3c7; color: var(--med); }
+    .sev-Baja { background: #e0f2fe; color: var(--low); }
+    .sev-Informativa { background: #f1f5f9; color: var(--info); }
+    .status-no-eval { background: #e2e8f0; color: #475569; }
+    .status-eval { background: #dcfce7; color: #166534; }
+    code, pre {
+      background: #f1f5f9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.85rem;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>VulnMiner — Reporte de Análisis de Seguridad</h1>
+      <small>
+        Proyecto: <strong>safe</strong> |
+        Modelo: logreg_balanced_C5.0 (LogisticRegression (OvR)) |
+        Fecha UTC: 2026-12-01T16:41:37.788565+00:00
+      </small>
+    </div>
+
+    <div class="disclaimer">
+      <strong>Nota Metodológica Obligatoria:</strong><br />
+      Los hallazgos reportados por VulnMiner son predicciones probabilísticas (hallazgos potenciales) que requieren verificación técnica o validación dinámica antes de considerarse vulnerabilidades confirmadas.<br />
+      La ausencia de hallazgos NO constituye garantía de seguridad: el modelo supervisado presenta limitaciones de generalización (F1 macro en test = 0.6710) y 8 de las 20 categorías OWASP permanecen declaradas como &#39;No evaluada&#39; en v1.
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="value">1</div>
+        <div class="label">Microservicios identificados</div>
+      </div>
+      <div class="card">
+        <div class="value">2</div>
+        <div class="label">Archivos analizados</div>
+      </div>
+      <div class="card">
+        <div class="value">1</div>
+        <div class="label">Hallazgos potenciales</div>
+      </div>
+      <div class="card">
+        <div class="value">0</div>
+        <div class="label">Vulnerabilidades confirmadas (automáticas)</div>
+      </div>
+      <div class="card">
+        <div class="value">0</div>
+        <div class="label">Archivos omitidos / inválidos</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. Resumen por Microservicio</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Microservicio</th>
+            <th>Ruta</th>
+            <th>Lenguajes</th>
+            <th>Manifiestos</th>
+            <th>Hallazgos potenciales</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>user-service</strong></td>
+            <td><code>user-service</code></td>
+            <td>config, python</td>
+            <td>requirements.txt</td>
+            <td>1</td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    <section>
+      <h2>2. Cobertura por Categoría OWASP</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Estándar</th>
+            <th>Categoría</th>
+            <th>Estado</th>
+            <th>Hallazgos potenciales</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>A01:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Pérdida de control de acceso</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A02:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Configuración de seguridad incorrecta</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A03:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Fallas en la cadena de suministro de software</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>1</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A04:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Fallas criptográficas</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A05:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Inyección</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A06:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Diseño inseguro</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A07:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Fallas de autenticación</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A08:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Fallas en la integridad del software o de los datos</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A09:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Fallas en el registro, alerta y monitoreo de seguridad</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>A10:2025</strong></td>
+            <td>owasp2025</td>
+            <td>Manejo inadecuado de condiciones excepcionales</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API1:2023</strong></td>
+            <td>api2023</td>
+            <td>Autorización incorrecta a nivel de objeto</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API2:2023</strong></td>
+            <td>api2023</td>
+            <td>Autenticación incorrecta</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API3:2023</strong></td>
+            <td>api2023</td>
+            <td>Autorización incorrecta a nivel de propiedades del objeto</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API4:2023</strong></td>
+            <td>api2023</td>
+            <td>Consumo ilimitado de recursos</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>1</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API5:2023</strong></td>
+            <td>api2023</td>
+            <td>Autorización incorrecta a nivel de función</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API6:2023</strong></td>
+            <td>api2023</td>
+            <td>Acceso ilimitado a flujos de negocio sensibles</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API7:2023</strong></td>
+            <td>api2023</td>
+            <td>Falsificación de solicitudes del lado del servidor</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API8:2023</strong></td>
+            <td>api2023</td>
+            <td>Configuración de seguridad incorrecta</td>
+            <td>
+              <span class="badge status-eval">
+                Evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API9:2023</strong></td>
+            <td>api2023</td>
+            <td>Gestión inadecuada del inventario de API</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+          <tr>
+            <td><strong>API10:2023</strong></td>
+            <td>api2023</td>
+            <td>Consumo inseguro de API</td>
+            <td>
+              <span class="badge status-no-eval">
+                No evaluada
+              </span>
+            </td>
+            <td>0</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>3. Detalle de Hallazgos Potenciales</h2>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Ubicación</th>
+            <th>OWASP / CWE</th>
+            <th>Problema y Evidencia</th>
+            <th>Confianza / Severidad</th>
+            <th>Remediación y Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>VM-001</strong></td>
+            <td>
+              <strong>user-service</strong><br />
+              <code>user-service/requirements.txt</code><br />
+              Línea: 1
+            </td>
+            <td>
+              Top 10: A03:2025<br />
+              API: API4:2023<br />
+              CWE: No establecido
+            </td>
+            <td>
+              <strong>Posible Fallas en la cadena de suministro de software (A03:2025)</strong><br />
+              <code>fastapi==0.115.0</code>
+            </td>
+            <td>
+              Confianza: <strong>0.99</strong><br />
+              Severidad: <span class="badge sev-Alta">Alta</span><br />
+              <small>Dependencias sin fijar versión, imágenes mutables o repositorios HTTP permiten comprometer artefactos de build. (Severidad determinada por impacto de la categoría OWASP, independiente de la probabilidad del modelo).</small>
+            </td>
+            <td>
+              Fijar versiones exactas/hashes en pom.xml, requirements.txt y Dockerfile; exigir repositorios HTTPS verificados.<br />
+              <span class="badge">Requiere verificacion</span>
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+      
+    </section>
+
+    
+  </div>
+</body>
+</html>

@@ -1,0 +1,439 @@
+<unknown>:162: SyntaxWarning: invalid escape sequence '\.'
+========================================
+VULNMINER - SECURITY SCAN
+========================================
+
+Proyecto: VAmPI
+Microservicios identificados: 6
+Archivos analizados: 13
+Archivos omitidos/invalidos: 3
+Hallazgos potenciales: 26 (Confirmados automaticamente: 0)
+
+----------------------------------------
+HALLAZGO 001 (VM-001)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/books.py
+Linea: 12
+OWASP Top 10: A02:2025
+OWASP API: API4:2023, API8:2023
+CWE: No establecido
+Problema potencial:
+Posible Consumo ilimitado de recursos (API4:2023)
+Evidencia: def get_all_books():
+Confianza del modelo: 0.97
+Severidad estimada: Media
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 002 (VM-002)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/books.py
+Linea: 17
+OWASP Top 10: N/A
+OWASP API: N/A
+CWE: No establecido
+Problema potencial:
+Señal moderada sin evidencia suficiente para asignar categoría OWASP
+Evidencia: def add_new_book():
+Confianza del modelo: 0.38
+Severidad estimada: Informativa
+Estado: Pendiente de revision
+
+----------------------------------------
+HALLAZGO 003 (VM-003)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/books.py
+Linea: 45
+OWASP Top 10: A01:2025
+OWASP API: API1:2023
+CWE: No establecido
+Problema potencial:
+Posible Autorización incorrecta a nivel de objeto (API1:2023)
+Evidencia: def get_by_title(book_title):
+Confianza del modelo: 0.99
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 004 (VM-004)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/users.py
+Linea: 12
+OWASP Top 10: N/A
+OWASP API: N/A
+CWE: No establecido
+Problema potencial:
+Señal moderada sin evidencia suficiente para asignar categoría OWASP
+Evidencia: def error_message_helper(msg):
+Confianza del modelo: 0.39
+Severidad estimada: Informativa
+Estado: Pendiente de revision
+
+----------------------------------------
+HALLAZGO 005 (VM-005)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/users.py
+Linea: 19
+OWASP Top 10: A02:2025
+OWASP API: API4:2023, API8:2023
+CWE: No establecido
+Problema potencial:
+Posible Consumo ilimitado de recursos (API4:2023)
+Evidencia: def get_all_users():
+Confianza del modelo: 0.97
+Severidad estimada: Media
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 006 (VM-006)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/users.py
+Linea: 24
+OWASP Top 10: A02:2025
+OWASP API: API4:2023, API8:2023
+CWE: No establecido
+Problema potencial:
+Posible Configuración de seguridad incorrecta (API8:2023)
+Evidencia: def debug():
+Confianza del modelo: 0.93
+Severidad estimada: Media
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 007 (VM-007)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/users.py
+Linea: 45
+OWASP Top 10: A01:2025
+OWASP API: API1:2023
+CWE: No establecido
+Problema potencial:
+Posible Autorización incorrecta a nivel de objeto (API1:2023)
+Evidencia: def get_by_username(username):
+Confianza del modelo: 0.95
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 008 (VM-008)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/users.py
+Linea: 65
+OWASP Top 10: A04:2025, A07:2025
+OWASP API: API2:2023
+CWE: CWE-798
+Problema potencial:
+Posible Fallas criptográficas (A04:2025)
+Evidencia: user = User(username=request_data['username'], password=request_data['password'],
+Confianza del modelo: 0.99
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 009 (VM-009)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/users.py
+Linea: 85
+OWASP Top 10: A07:2025
+OWASP API: API2:2023
+CWE: No establecido
+Problema potencial:
+Posible Fallas de autenticación (A07:2025)
+Evidencia: def login_user():
+Confianza del modelo: 0.99
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 010 (VM-010)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/users.py
+Linea: 120
+OWASP Top 10: A04:2025, A07:2025
+OWASP API: API2:2023
+CWE: CWE-798
+Problema potencial:
+Posible Fallas criptográficas (A04:2025)
+Evidencia: auth_token = auth_header.split(" ")[1]
+Confianza del modelo: 0.99
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 011 (VM-011)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/users.py
+Linea: 132
+OWASP Top 10: N/A
+OWASP API: N/A
+CWE: No establecido
+Problema potencial:
+Señal moderada sin evidencia suficiente para asignar categoría OWASP
+Evidencia: def update_email(username):
+Confianza del modelo: 0.45
+Severidad estimada: Informativa
+Estado: Pendiente de revision
+
+----------------------------------------
+HALLAZGO 012 (VM-012)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/users.py
+Linea: 189
+OWASP Top 10: A04:2025, A07:2025
+OWASP API: API2:2023
+CWE: CWE-798
+Problema potencial:
+Posible Fallas de autenticación (A07:2025)
+Evidencia: user.password = request_data.get('password')
+Confianza del modelo: 0.77
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 013 (VM-013)
+----------------------------------------
+Servicio: api_views
+Archivo: api_views/users.py
+Linea: 206
+OWASP Top 10: A01:2025
+OWASP API: API1:2023
+CWE: No establecido
+Problema potencial:
+Posible Pérdida de control de acceso (A01:2025)
+Evidencia: def delete_user(username):
+Confianza del modelo: 0.72
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 014 (VM-014)
+----------------------------------------
+Servicio: models
+Archivo: models/user_model.py
+Linea: 24
+OWASP Top 10: A04:2025, A07:2025
+OWASP API: API2:2023
+CWE: CWE-798
+Problema potencial:
+Posible Fallas criptográficas (A04:2025)
+Evidencia: self.password = password
+Confianza del modelo: 0.83
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 015 (VM-015)
+----------------------------------------
+Servicio: models
+Archivo: models/user_model.py
+Linea: 27
+OWASP Top 10: A07:2025
+OWASP API: API2:2023, API8:2023
+CWE: No establecido
+Problema potencial:
+Posible Fallas de autenticación (A07:2025)
+Evidencia: def __repr__(self):
+Confianza del modelo: 0.71
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 016 (VM-016)
+----------------------------------------
+Servicio: models
+Archivo: models/user_model.py
+Linea: 48
+OWASP Top 10: A07:2025
+OWASP API: API2:2023
+CWE: CWE-347
+Problema potencial:
+Posible Fallas de autenticación (A07:2025)
+Evidencia: payload = jwt.decode(auth_token, vuln_app.app.config.get('SECRET_KEY'), algorithms=["HS256"])
+Confianza del modelo: 1.00
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 017 (VM-017)
+----------------------------------------
+Servicio: models
+Archivo: models/user_model.py
+Linea: 55
+OWASP Top 10: N/A
+OWASP API: API8:2023
+CWE: No establecido
+Problema potencial:
+Posible Configuración de seguridad incorrecta (API8:2023)
+Evidencia: def json(self):
+Confianza del modelo: 0.65
+Severidad estimada: Media
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 018 (VM-018)
+----------------------------------------
+Servicio: models
+Archivo: models/user_model.py
+Linea: 58
+OWASP Top 10: A02:2025, A07:2025
+OWASP API: API1:2023, API2:2023, API8:2023
+CWE: No establecido
+Problema potencial:
+Posible Fallas de autenticación (A07:2025)
+Evidencia: def json_debug(self):
+Confianza del modelo: 0.99
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 019 (VM-019)
+----------------------------------------
+Servicio: models
+Archivo: models/user_model.py
+Linea: 63
+OWASP Top 10: N/A
+OWASP API: API4:2023
+CWE: CWE-400
+Problema potencial:
+Posible Consumo ilimitado de recursos (API4:2023)
+Evidencia: return [User.json(user) for user in User.query.all()]
+Confianza del modelo: 1.00
+Severidad estimada: Media
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 020 (VM-020)
+----------------------------------------
+Servicio: models
+Archivo: models/user_model.py
+Linea: 67
+OWASP Top 10: N/A
+OWASP API: API4:2023
+CWE: CWE-400
+Problema potencial:
+Posible Consumo ilimitado de recursos (API4:2023)
+Evidencia: return [User.json_debug(user) for user in User.query.all()]
+Confianza del modelo: 1.00
+Severidad estimada: Media
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 021 (VM-021)
+----------------------------------------
+Servicio: models
+Archivo: models/user_model.py
+Linea: 72
+OWASP Top 10: A05:2025
+OWASP API: N/A
+CWE: CWE-89
+Problema potencial:
+Posible Inyección (A05:2025)
+Evidencia: user_query = f"SELECT * FROM users WHERE username = '{username}'"
+Confianza del modelo: 0.83
+Severidad estimada: Critica
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 022 (VM-022)
+----------------------------------------
+Servicio: models
+Archivo: models/user_model.py
+Linea: 85
+OWASP Top 10: A04:2025, A07:2025
+OWASP API: API2:2023
+CWE: CWE-798
+Problema potencial:
+Posible Fallas de autenticación (A07:2025)
+Evidencia: new_user = User(username=username, password=password, email=email, admin=admin)
+Confianza del modelo: 0.92
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 023 (VM-023)
+----------------------------------------
+Servicio: models
+Archivo: models/user_model.py
+Linea: 97
+OWASP Top 10: A07:2025
+OWASP API: API2:2023
+CWE: No establecido
+Problema potencial:
+Posible Fallas de autenticación (A07:2025)
+Evidencia: @staticmethod
+Confianza del modelo: 0.73
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 024 (VM-024)
+----------------------------------------
+Servicio: root-infra
+Archivo: docker-compose.yaml
+Linea: 1
+OWASP Top 10: N/A
+OWASP API: N/A
+CWE: No establecido
+Problema potencial:
+Señal moderada sin evidencia suficiente para asignar categoría OWASP
+Evidencia: services:
+Confianza del modelo: 0.41
+Severidad estimada: Informativa
+Estado: Pendiente de revision
+
+----------------------------------------
+HALLAZGO 025 (VM-025)
+----------------------------------------
+Servicio: root-infra
+Archivo: Dockerfile
+Linea: 1
+OWASP Top 10: A02:2025
+OWASP API: N/A
+CWE: No establecido
+Problema potencial:
+Posible Configuración de seguridad incorrecta (A02:2025)
+Evidencia: FROM python:3.11-alpine as builder
+Confianza del modelo: 0.95
+Severidad estimada: Media
+Estado: Requiere verificacion
+
+----------------------------------------
+HALLAZGO 026 (VM-026)
+----------------------------------------
+Servicio: root-infra
+Archivo: requirements.txt
+Linea: 1
+OWASP Top 10: A03:2025
+OWASP API: N/A
+CWE: No establecido
+Problema potencial:
+Posible Fallas en la cadena de suministro de software (A03:2025)
+Evidencia: connexion[swagger-ui]==2.14.2
+Confianza del modelo: 0.96
+Severidad estimada: Alta
+Estado: Requiere verificacion
+
+----------------------------------------
+ADVERTENCIA DE ALCANCE
+----------------------------------------
+Los hallazgos reportados por VulnMiner son predicciones probabilísticas (hallazgos potenciales) que requieren verificación técnica o validación dinámica antes de considerarse vulnerabilidades confirmadas.
+La ausencia de hallazgos NO constituye garantía de seguridad: el modelo supervisado presenta limitaciones de generalización (F1 macro en test = 0.6710) y 8 de las 20 categorías OWASP permanecen declaradas como 'No evaluada' en v1.
+
+----------------------------------------
+REPORTES GENERADOS
+----------------------------------------
+reportes_seguridad/vampi/analisis.json
+reportes_seguridad/vampi/analisis.html
+========================================
